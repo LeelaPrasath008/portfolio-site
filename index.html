@@ -1,40 +1,879 @@
+
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leelaprasath V | Full-Stack & AI Developer</title>
-<meta name="description" content="Leelaprasath V, CSE student at UCEK. Full-stack (MERN, Django), Java, cloud and agentic AI projects. Open to internships.">
-<meta property="og:title" content="Leelaprasath V – Portfolio"><meta property="og:description" content="Full-stack, backend, cloud and AI projects."><meta property="og:image" content="assets/images/profile/me.png">
-<link rel="canonical" href="https://leelaprasath008.github.io/portfolio-website/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Leelaprasath V","url":"https://leelaprasath008.github.io/portfolio-website/","sameAs":["https://github.com/LeelaPrasath008","https://www.linkedin.com/in/leelaprasathv-1877a8386"],"alumniOf":"University College of Engineering, Kancheepuram"}</script>
-</head><body>
-<div class="bar" id="bar"></div><div class="glow" id="glow"></div>
-<header class="nav"><a href="#top" class="logo">LV<span>.</span></a><nav id="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></nav><button class="burger" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button></header>
-<main id="top">
-<section class="hero"><div class="hero-t">
-<p class="tag"><b></b> Open to internships · Chennai, India</p>
-<h1><span>Leela</span><span class="o">prasath V</span></h1>
-<p class="sub">Computer Science Engineering Student | Full-Stack Development | Backend Development | Cloud Computing | AI Automation</p>
-<p class="type">&gt; building <span id="typed"></span><i class="caret"></i></p>
-<div class="cta"><a class="btn primary" href="#projects">View Projects ↗</a><a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="#contact">Contact Me</a></div>
-</div><div class="hero-p"><div class="ring"><img src="assets/images/profile/me.png" alt="Leelaprasath V" width="420" height="420" fetchpriority="high"></div></div><div id="floaters" aria-hidden="true"></div>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leelaprasath V | Full-Stack & AI Developer</title>
+
+    <meta
+        name="description"
+        content="Leelaprasath V, Computer Science Engineering student at UCEK, building full-stack, backend, cloud, and AI-powered applications."
+    >
+
+    <meta name="theme-color" content="#071a12">
+
+    <meta property="og:title" content="Leelaprasath V | Portfolio">
+    <meta
+        property="og:description"
+        content="Explore my background, career journey, full-stack, backend, cloud, and AI projects."
+    >
+    <meta
+        property="og:image"
+        content="assets/images/profile/me.png"
+    >
+    <meta
+        property="og:url"
+        content="https://leelaprasath008.github.io/portfolio-website/"
+    >
+    <meta property="og:type" content="website">
+
+    <link
+        rel="canonical"
+        href="https://leelaprasath008.github.io/portfolio-website/"
+    >
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Leelaprasath V",
+        "url": "https://leelaprasath008.github.io/portfolio-website/",
+        "sameAs": [
+            "https://github.com/LeelaPrasath008",
+            "https://www.linkedin.com/in/leelaprasathv-1877a8386"
+        ],
+        "alumniOf": "University College of Engineering, Kancheepuram"
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="glow" id="glow" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="nav">
+
+        <a href="#top" class="logo" aria-label="Leelaprasath home">
+            LV<span>.</span>
+        </a>
+
+        <nav id="links" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#journey">Career Path</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#certs">Certificates</a>
+            <a href="#github">GitHub</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button
+            class="burger"
+            id="menu"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="links"
+        >
+            <i></i>
+            <i></i>
+        </button>
+
+    </header>
+
+
+    <main id="top">
+
+        <!-- =========================================
+             1. HERO
+        ========================================== -->
+
+        <section class="hero" aria-label="Introduction">
+
+            <div class="hero-t">
+
+                <p class="tag">
+                    <b aria-hidden="true"></b>
+                    Open to internships · Chennai, India
+                </p>
+
+                <h1>
+                    <span>Leela</span>
+                    <span class="o">prasath V</span>
+                </h1>
+
+                <p class="sub">
+                    Computer Science Engineering Student |
+                    Full-Stack Development |
+                    Backend Development |
+                    Cloud Computing |
+                    AI Automation
+                </p>
+
+                <p class="type">
+                    &gt; building
+                    <span id="typed"></span>
+                    <i class="caret" aria-hidden="true"></i>
+                </p>
+
+                <div class="cta">
+
+                    <a class="btn primary" href="#projects">
+                        Explore Projects ↗
+                    </a>
+
+                    <a
+                        class="btn"
+                        href="assets/resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View Resume
+                    </a>
+
+                    <a class="btn" href="#contact">
+                        Contact Me
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-p">
+
+                <div class="ring">
+
+                    <img
+                        src="assets/images/profile/me.png"
+                        alt="Portrait of Leelaprasath V"
+                        width="420"
+                        height="420"
+                        fetchpriority="high"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Floating technology chips -->
+            <div id="floaters" aria-hidden="true"></div>
+
+
+            <!-- Scroll indicator -->
+            <a
+                href="#about"
+                class="scroll-cue"
+                aria-label="Scroll to discover more about me"
+            >
+                <span>SCROLL TO DISCOVER</span>
+                <span class="scroll-arrow">↓</span>
+            </a>
+
+        </section>
+
+
+        <!-- =========================================
+             2. ABOUT ME
+        ========================================== -->
+
+        
+
+<section class="about-section" id="about">
+
+    <div class="hanging-board">
+
+        <!-- Hanging ropes -->
+        <div class="rope rope-left">
+            <span class="rope-knot"></span>
+        </div>
+
+        <div class="rope rope-right">
+            <span class="rope-knot"></span>
+        </div>
+
+        <!-- Wooden board -->
+        <div class="wooden-board">
+
+            <div class="wood-plank plank-one"></div>
+            <div class="wood-plank plank-two"></div>
+            <div class="wood-plank plank-three"></div>
+            <div class="wood-plank plank-four"></div>
+            <div class="wood-plank plank-five"></div>
+
+            <!-- Board nails -->
+            <span class="wood-nail nail-one"></span>
+            <span class="wood-nail nail-two"></span>
+            <span class="wood-nail nail-three"></span>
+            <span class="wood-nail nail-four"></span>
+
+            <!-- Decorative foliage -->
+            <div class="board-foliage foliage-left">
+                <span class="leaf leaf-a"></span>
+                <span class="leaf leaf-b"></span>
+                <span class="leaf leaf-c"></span>
+                <span class="leaf leaf-d"></span>
+                <span class="flower flower-a">✿</span>
+            </div>
+
+            <div class="board-foliage foliage-right">
+                <span class="leaf leaf-a"></span>
+                <span class="leaf leaf-b"></span>
+                <span class="leaf leaf-c"></span>
+                <span class="flower flower-b">✿</span>
+            </div>
+
+            <!-- About content -->
+            <div class="about-content">
+
+                <div class="about-topline">
+                    <span>✦ A LITTLE ABOUT ME ✦</span>
+                    <span class="about-number">01 / ABOUT</span>
+                </div>
+
+                <h2>Getting to know<br>the person behind the code.</h2>
+
+                <p>
+                    I'm Leelaprasath, a Computer Science and Engineering
+                    student passionate about building meaningful digital
+                    experiences through technology.
+                </p>
+
+                <p>
+                    I enjoy exploring software development, web technologies,
+                    cloud computing and artificial intelligence. I believe
+                    in learning by building, experimenting with ideas and
+                    continuously improving my skills.
+                </p>
+
+                <div class="about-interests">
+                    <span>Web Development</span>
+                    <span>Cloud Computing</span>
+                    <span>Software Engineering</span>
+                    <span>Artificial Intelligence</span>
+                </div>
+
+                <div class="about-bottomline">
+                    <span>Curiosity • Creativity • Continuous Learning</span>
+                    <span>✦</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Rope ends -->
+        <div class="rope-tail rope-tail-left"></div>
+        <div class="rope-tail rope-tail-right"></div>
+
+    </div>
 </section>
-<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
-<section id="about"><p class="lbl">01 — About</p>
-<div class="bento">
-<div class="box wide"><h2>Turning ideas into working software.</h2><p>I'm a Computer Science Engineering student at the University College of Engineering, Kancheepuram (2025–2029). I enjoy building full-stack apps in MERN and Django, Java applications, and AI systems using retrieval-augmented generation and multi-agent workflows.</p><p>Over the past year I've completed four internships and built projects across web, backend and AI. I'm now strengthening software engineering fundamentals, data structures and algorithms, and cloud skills.</p></div>
-<div class="box photo"><img src="assets/images/profile/me.png" alt="Leelaprasath V" width="320" height="320"></div>
-<div id="statList" class="stats"></div>
-</div></section>
-<section id="skills"><p class="lbl">02 — Skills</p><div id="skillGrid"></div></section>
-<section id="experience"><p class="lbl">03 — Experience</p><div id="expList"></div></section>
-<section id="projects"><p class="lbl">04 — Projects</p><div class="cards" id="projList"></div></section>
-<section id="certs"><p class="lbl">05 — Certifications</p><div class="cards sm" id="certList"></div></section>
-<section id="github"><p class="lbl">06 — GitHub</p><div class="box"><div class="gh-top"><img id="ghAvatar" alt="" width="64" height="64" hidden><div><a id="ghName" href="https://github.com/LeelaPrasath008" target="_blank" rel="noopener">@LeelaPrasath008</a><p id="ghMeta" class="mut">Loading profile…</p></div></div><div id="ghLangs" class="chips"></div><div id="ghRepos" class="cards sm"></div><img class="chart" loading="lazy" alt="GitHub contribution graph" src="https://ghchart.rshah.org/ff7a3d/LeelaPrasath008"></div></section>
-<section id="contact"><p class="lbl">07 — Contact</p>
-<h2 class="big">Let's build<br>something <em>together.</em></h2>
-<form class="box" id="form"><label>Name<input name="n" required></label><label>Email<input type="email" name="e" required></label><label>Message<textarea name="m" rows="4" required></textarea></label><button class="btn primary" type="submit">Send message</button><p id="formMsg" class="mut" role="status"></p></form></div></section>
-</main><footer>© <span id="yr"></span> Leelaprasath V · Built with HTML, CSS &amp; JS</footer>
-<script src="js/main.js" defer></script></body></html>
+
+
+
+        <!-- =========================================
+             3. CAREER PATH — GROWING VINE
+        ========================================== -->
+
+        <section
+            id="journey"
+            class="journey-section"
+            aria-label="My career journey"
+        >
+
+            <div class="journey-heading">
+
+                <p class="lbl">02 — MY STORY · MY GROWTH</p>
+
+                <h2>
+                    Every journey
+                    <em>starts somewhere.</em>
+                </h2>
+
+                <p>
+                    From my first steps in education to building
+                    real-world technology, every experience has
+                    helped me grow.
+                </p>
+
+                <span class="journey-hint">
+                    ↓ KEEP SCROLLING TO WATCH MY JOURNEY GROW
+                </span>
+
+            </div>
+
+
+            <div class="growth-scene">
+
+
+                <!-- Growing Plant -->
+                <div
+                    class="plant-stage"
+                    id="plantStage"
+                    aria-hidden="true"
+                >
+
+                    <div class="plant-ground"></div>
+
+                    <div class="plant-glow"></div>
+
+
+                    <!-- Stem grows with scroll -->
+                    <div class="plant-stem" id="plantStem">
+
+
+                        <!-- Branch 1 -->
+                        <div class="plant-branch branch-left">
+
+                            <span class="plant-leaf leaf-one"></span>
+                            <span class="plant-leaf leaf-two"></span>
+
+                        </div>
+
+
+                        <!-- Branch 2 -->
+                        <div class="plant-branch branch-right">
+
+                            <span class="plant-leaf leaf-three"></span>
+                            <span class="plant-leaf leaf-four"></span>
+
+                        </div>
+
+
+                        <!-- Branch 3 -->
+                        <div class="plant-branch branch-left branch-high">
+
+                            <span class="plant-leaf leaf-five"></span>
+                            <span class="plant-leaf leaf-six"></span>
+
+                        </div>
+
+
+                        <!-- Top leaves -->
+                        <div class="plant-top">
+
+                            <span class="plant-leaf leaf-seven"></span>
+                            <span class="plant-leaf leaf-eight"></span>
+                            <span class="plant-leaf leaf-nine"></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Roots -->
+                    <div class="plant-roots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+
+                    <!-- Decorative particles -->
+                    <div class="plant-particles"></div>
+
+                </div>
+
+
+                <!-- Career Milestones -->
+                <div class="journey-timeline">
+
+
+                    <!-- STAGE 1 — SCHOOL -->
+                    <article
+                        class="journey-card left"
+                        data-stage="1"
+                    >
+
+                        <span class="journey-number">01</span>
+
+                        <span class="journey-date">
+                            THE BEGINNING
+                        </span>
+
+                        <div class="journey-icon">🌱</div>
+
+                        <h3>The First Seed</h3>
+
+                        <p class="journey-category">
+                            School Education
+                        </p>
+
+                        <p>
+                            Every great journey begins with a
+                            first step. This is where my academic
+                            journey started, building the foundation
+                            for everything that followed.
+                        </p>
+
+                        <div class="journey-tags">
+                            <span>School</span>
+                            <span>Learning</span>
+                            <span>Foundations</span>
+                        </div>
+
+                        <p class="journey-detail">
+                            Add your school name, location and
+                            education years here.
+                        </p>
+
+                    </article>
+
+
+                    <!-- STAGE 2 — COLLEGE -->
+                    <article
+                        class="journey-card right"
+                        data-stage="2"
+                    >
+
+                        <span class="journey-number">02</span>
+
+                        <span class="journey-date">
+                            A NEW CHAPTER
+                        </span>
+
+                        <div class="journey-icon">🎓</div>
+
+                        <h3>Growing Through Technology</h3>
+
+                        <p class="journey-category">
+                            College · Computer Science Engineering
+                        </p>
+
+                        <p>
+                            Started my B.E. Computer Science and
+                            Engineering journey at University College
+                            of Engineering, Kancheepuram.
+                        </p>
+
+                        <div class="journey-tags">
+                            <span>C Programming</span>
+                            <span>C++</span>
+                            <span>Java</span>
+                            <span>Problem Solving</span>
+                        </div>
+
+                        <p class="journey-detail">
+                            2025 – 2029 · Currently in second year
+                        </p>
+
+                    </article>
+
+
+                    <!-- STAGE 3 — TECHNICAL LEARNING -->
+                    <article
+                        class="journey-card left"
+                        data-stage="3"
+                    >
+
+                        <span class="journey-number">03</span>
+
+                        <span class="journey-date">
+                            EXPANDING MY ROOTS
+                        </span>
+
+                        <div class="journey-icon">💻</div>
+
+                        <h3>Exploring the Tech World</h3>
+
+                        <p class="journey-category">
+                            Technical Learning & Development
+                        </p>
+
+                        <p>
+                            Started exploring how real applications
+                            work, moving beyond classroom concepts
+                            into practical software development.
+                        </p>
+
+                        <div class="journey-tags">
+                            <span>Web Development</span>
+                            <span>Backend</span>
+                            <span>Python</span>
+                            <span>Cloud</span>
+                            <span>AI</span>
+                        </div>
+
+                        <p class="journey-detail">
+                            Learning through experimentation,
+                            building, and solving problems.
+                        </p>
+
+                    </article>
+
+
+                    <!-- STAGE 4 — INTERNSHIPS AND TRAINING -->
+                    <article
+                        class="journey-card right"
+                        data-stage="4"
+                    >
+
+                        <span class="journey-number">04</span>
+
+                        <span class="journey-date">
+                            BRANCHING OUT
+                        </span>
+
+                        <div class="journey-icon">🌿</div>
+
+                        <h3>Learning Through Experience</h3>
+
+                        <p class="journey-category">
+                            Internships & Training Programs
+                        </p>
+
+                        <p>
+                            Began applying my knowledge through
+                            internship tasks, technical programs,
+                            and hands-on development experiences.
+                        </p>
+
+                        <div class="journey-tags">
+                            <span>CodeAlpha</span>
+                            <span>Oasis Infobyte</span>
+                            <span>Future Agents</span>
+                            <span>InternCircle</span>
+                        </div>
+
+                        <p class="journey-detail">
+                            Exploring backend development,
+                            data science, AI, and automation.
+                        </p>
+
+                    </article>
+
+
+                    <!-- STAGE 5 — PROJECTS -->
+                    <article
+                        class="journey-card left"
+                        data-stage="5"
+                    >
+
+                        <span class="journey-number">05</span>
+
+                        <span class="journey-date">
+                            NEW BRANCHES
+                        </span>
+
+                        <div class="journey-icon">🚀</div>
+
+                        <h3>Turning Ideas Into Projects</h3>
+
+                        <p class="journey-category">
+                            Practical Application Building
+                        </p>
+
+                        <p>
+                            Transforming ideas into working
+                            applications and exploring different
+                            technologies through personal and
+                            internship projects.
+                        </p>
+
+                        <div class="journey-tags">
+                            <span>Cardio RAG Assistant</span>
+                            <span>CareerForge AI</span>
+                            <span>Java Banking System</span>
+                            <span>AgentSphere</span>
+                        </div>
+
+                        <p class="journey-detail">
+                            Each project is another opportunity
+                            to improve my engineering skills.
+                        </p>
+
+                    </article>
+
+
+                    <!-- STAGE 6 — CURRENT -->
+                    <article
+                        class="journey-card right current"
+                        data-stage="6"
+                    >
+
+                        <span class="journey-number">06</span>
+
+                        <span class="journey-date">
+                            CURRENTLY GROWING
+                        </span>
+
+                        <div class="journey-icon">✨</div>
+
+                        <h3>The Journey Continues</h3>
+
+                        <p class="journey-category">
+                            Present · Second-Year CSE Student
+                        </p>
+
+                        <p>
+                            Currently strengthening my software
+                            engineering fundamentals while
+                            exploring AI, cloud computing,
+                            full-stack development, and agentic AI.
+                        </p>
+
+                        <div class="journey-tags">
+                            <span>Software Engineering</span>
+                            <span>Full-Stack</span>
+                            <span>Cloud Computing</span>
+                            <span>Agentic AI</span>
+                        </div>
+
+                        <p class="journey-detail">
+                            Still learning. Still building.
+                            Always growing.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <div class="journey-ending">
+
+                <span class="ending-star">✦</span>
+
+                <h3>Not the destination.</h3>
+
+                <p>
+                    Just another milestone in a journey
+                    that has only begun.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             4. TECHNOLOGY MARQUEE
+        ========================================== -->
+
+        <div class="marquee" aria-hidden="true">
+            <div id="mq"></div>
+        </div>
+
+
+        <!-- =========================================
+             5. SKILLS
+        ========================================== -->
+
+        <section id="skills">
+
+            <p class="lbl">03 — SKILLS</p>
+
+            <div id="skillGrid"></div>
+
+        </section>
+
+
+        <!-- =========================================
+             6. EXPERIENCE
+        ========================================== -->
+
+        <section id="experience">
+
+            <p class="lbl">04 — EXPERIENCE</p>
+
+            <div id="expList"></div>
+
+        </section>
+
+
+        <!-- =========================================
+             7. PROJECTS
+        ========================================== -->
+
+        <section id="projects">
+
+            <p class="lbl">05 — PROJECTS</p>
+
+            <div class="cards" id="projList"></div>
+
+        </section>
+
+
+        <!-- =========================================
+             8. CERTIFICATIONS
+        ========================================== -->
+
+        <section id="certs">
+
+            <p class="lbl">06 — CERTIFICATIONS</p>
+
+            <div class="cards sm" id="certList"></div>
+
+        </section>
+
+
+        <!-- =========================================
+             9. GITHUB
+        ========================================== -->
+
+        <section id="github">
+
+            <p class="lbl">07 — GITHUB</p>
+
+            <div class="box">
+
+                <div class="gh-top">
+
+                    <img
+                        id="ghAvatar"
+                        alt="GitHub profile avatar"
+                        width="64"
+                        height="64"
+                        loading="lazy"
+                        hidden
+                    >
+
+                    <div>
+
+                        <a
+                            id="ghName"
+                            href="https://github.com/LeelaPrasath008"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            @LeelaPrasath008
+                        </a>
+
+                        <p id="ghMeta" class="mut">
+                            Loading GitHub profile…
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="ghLangs" class="chips"></div>
+
+                <div id="ghRepos" class="cards sm"></div>
+
+
+                <img
+                    class="chart"
+                    loading="lazy"
+                    alt="GitHub contribution activity graph"
+                    src="https://ghchart.rshah.org/ff7a3d/LeelaPrasath008"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             10. CONTACT
+        ========================================== -->
+
+        <section id="contact">
+
+            <p class="lbl">08 — CONTACT</p>
+
+            <h2 class="big">
+                Let's build<br>
+                something <em>together.</em>
+            </h2>
+
+
+            <form class="box" id="form">
+
+                <label for="contactName">
+                    Name
+
+                    <input
+                        id="contactName"
+                        type="text"
+                        name="n"
+                        autocomplete="name"
+                        required
+                    >
+                </label>
+
+
+                <label for="contactEmail">
+                    Email
+
+                    <input
+                        id="contactEmail"
+                        type="email"
+                        name="e"
+                        autocomplete="email"
+                        required
+                    >
+                </label>
+
+
+                <label for="contactMessage">
+                    Message
+
+                    <textarea
+                        id="contactMessage"
+                        name="m"
+                        rows="4"
+                        required
+                    ></textarea>
+                </label>
+
+
+                <button class="btn primary" type="submit">
+                    Send Message
+                </button>
+
+
+                <p
+                    id="formMsg"
+                    class="mut"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+        © <span id="yr"></span> Leelaprasath V
+        · Built with HTML, CSS &amp; JavaScript
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js" defer></script>
+
+</body>
+</html>

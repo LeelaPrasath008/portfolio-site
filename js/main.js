@@ -663,89 +663,102 @@ function initializeFireflies() {
 }
 
 
+
+
 function initializeJourney() {
-  const scene = document.querySelector('.growth-scene');
-  const path = document.querySelector('.journey-path-progress');
-  const timeline = scene?.querySelector('.journey-timeline');
+  const scene = document.querySelector(".growth-scene");
+  const path = scene?.querySelector(".journey-path-progress");
+  const cards = [
+    ...(scene?.querySelectorAll(".journey-card") || [])
+  ];
+  const markers = [
+    ...(scene?.querySelectorAll("[data-marker]") || [])
+  ];
 
-  if (!scene || !path || !timeline) return;
-
-  const cards = [...timeline.querySelectorAll('.journey-card')];
-  const markers = [...scene.querySelectorAll('[data-marker]')];
+  if (!scene || !path || !cards.length) return;
 
   const totalLength = path.getTotalLength();
 
-  const clamp = (value, min = 0, max = 1) =>
-    Math.max(min, Math.min(max, value));
+  const positions = [
+    0.055, 0.235, 0.415,
+    0.595, 0.775, 0.955
+  ];
 
-  let ticking = false;
-
-  // Position the glowing milestone markers along the curved path.
-  const markerStops = [0.055, 0.235, 0.415, 0.595, 0.775, 0.955];
-
-  markers.forEach((marker, index) => {
-    const point = path.getPointAtLength(
-      totalLength * markerStops[index]
-    );
-
-    marker.setAttribute('cx', point.x);
-    marker.setAttribute('cy', point.y);
-    marker.classList.remove('active');
+  // Alternating left and right placement.
+  cards.forEach((card, index) => {
+    card.style.left = index % 2 === 0 ? "25%" : "75%";
+    card.style.top = `${7 + index * 17.2}%`;
   });
 
-  // Initially hide the glowing trail.
-  path.style.strokeDasharray = `${totalLength}`;
-  path.style.strokeDashoffset = `${totalLength}`;
+  // Place the six glowing markers on the central trail.
+  markers.forEach((marker, index) => {
+    const point = path.getPointAtLength(
+      totalLength * positions[index]
+    );
+
+    marker.setAttribute("cx", point.x);
+    marker.setAttribute("cy", point.y);
+  });
+
+  path.style.strokeDasharray = totalLength;
+  path.style.strokeDashoffset = totalLength;
+
+  const clamp = (v, min = 0, max = 1) =>
+    Math.max(min, Math.min(max, v));
+
+  let ticking = false;
 
   function updateJourney() {
     ticking = false;
 
     const rect = scene.getBoundingClientRect();
-    const viewport = window.innerHeight;
 
-    // Progressively draw the path as the visitor scrolls.
     const progress = clamp(
-      (viewport * 0.72 - rect.top) /
-      (rect.height - viewport * 0.28)
+      (window.innerHeight * 0.75 - rect.top) /
+      (rect.height - window.innerHeight * 0.25)
     );
 
+    // Draw the magical trail progressively.
     path.style.strokeDashoffset =
-      `${totalLength * (1 - progress)}`;
+      totalLength * (1 - progress);
 
-    // Activate milestone markers one by one.
-    markers.forEach((marker, index) => {
-      marker.classList.toggle(
-        'active',
-        progress >= markerStops[index] * 0.94
+    cards.forEach((card, index) => {
+      const active = progress >= positions[index];
+
+      card.classList.toggle("visible", active);
+
+      card.classList.toggle(
+        "active",
+        active &&
+        (index === cards.length - 1 ||
+         progress < positions[index + 1])
       );
     });
 
-    // Reveal the milestone cards in journey order.
-    cards.forEach((card, index) => {
-      const threshold = (index + 0.55) / cards.length;
-
-      card.classList.toggle(
-        'visible',
-        progress >= threshold
+    markers.forEach((marker, index) => {
+      marker.classList.toggle(
+        "active",
+        progress >= positions[index]
       );
     });
   }
 
   function requestUpdate() {
     if (ticking) return;
-
     ticking = true;
     requestAnimationFrame(updateJourney);
   }
 
-  window.addEventListener('scroll', requestUpdate, {
+  window.addEventListener("scroll", requestUpdate, {
     passive: true
   });
 
-  window.addEventListener('resize', requestUpdate);
+  window.addEventListener("resize", requestUpdate);
 
   requestUpdate();
 }
+
+
   // =========================================================
   // 7. IMAGE LIGHTBOX
   // =========================================================

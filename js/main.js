@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -254,39 +253,156 @@
 
 
     // -------------------------------------------------------
-    // CERTIFICATES
+    // CERTIFICATES — FOREST COLLECTION
     // -------------------------------------------------------
 
-    if (certificates && $("#certList")) {
+    const certificateSection = $("#certs");
+    const categoryGrid = $("#certCategories");
+    const certificateGrid = $("#certList");
+    const collectionView = $("#certCollectionView");
+    const collectionTitle = $("#certCollectionTitle");
+    const collectionDescription = $("#certCollectionDescription");
+    const collectionCount = $("#certCollectionCount");
+    const backButton = $("#certBack");
 
-      $("#certList").innerHTML =
-        certificates.map(certificate => `
-          <article class="card rv">
+    const certificateCategories = {
+      cloud: {
+        title: "Cloud & Platforms",
+        description: "Cloud foundations, infrastructure and platform learning.",
+        icon: "☁",
+        tone: "cloud"
+      },
+      ai: {
+        title: "AI & Emerging Technology",
+        description: "Artificial intelligence, generative AI, prompting and agentic systems.",
+        icon: "✧",
+        tone: "ai"
+      },
+      data: {
+        title: "Data Science & Analytics",
+        description: "Data engineering, analysis, science and visualization.",
+        icon: "⌁",
+        tone: "data"
+      },
+      software: {
+        title: "Software & Development",
+        description: "Programming, full-stack development, engineering and testing.",
+        icon: "⌘",
+        tone: "software"
+      },
+      simulation: {
+        title: "Industry Job Simulations",
+        description: "Practical, role-based simulations from industry organizations.",
+        icon: "◈",
+        tone: "simulation"
+      },
+      professional: {
+        title: "Professional Learning",
+        description: "Additional learning and skills development.",
+        icon: "✦",
+        tone: "professional"
+      }
+    };
 
-            <div
-              class="img cert"
-              data-f="certificates"
-              data-id="${esc(certificate.id)}"
-              data-a="${esc(certificate.title)}">
+    function loadCertificateImages(root = certificateGrid) {
+      if (!root) return;
 
-              ★
+      $$(".cert-image", root).forEach(async element => {
+        if (element.dataset.imageLoading === "true") return;
+        element.dataset.imageLoading = "true";
 
-            </div>
+        const url = await findImg("certificates", element.dataset.id);
+        if (!url || !element.isConnected) return;
 
-            <div class="body">
-
-              <h3>${esc(certificate.title)}</h3>
-
-              <p>${esc(certificate.issuer || "")}</p>
-
-            </div>
-
-          </article>
-        `).join("");
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = element.dataset.a || "Certificate";
+        img.loading = "lazy";
+        img.decoding = "async";
+        element.replaceChildren(img);
+      });
     }
 
+    function showCertificateCategory(categoryKey) {
+      const category = certificateCategories[categoryKey];
+      if (!category || !Array.isArray(certificates)) return;
 
-    // -------------------------------------------------------
+      const items = certificates.filter(item =>
+        (item.category || "professional") === categoryKey
+      );
+
+      if (!items.length) return;
+
+      categoryGrid.hidden = true;
+      collectionView.hidden = false;
+      collectionTitle.textContent = category.title;
+      collectionDescription.textContent = category.description;
+      collectionCount.textContent = `${items.length} ${items.length === 1 ? "certificate" : "certificates"}`;
+
+      certificateGrid.innerHTML = items.map(certificate => `
+        <article class="card cert-card rv">
+          <div
+            class="img cert cert-image"
+            data-f="certificates"
+            data-id="${esc(certificate.id)}"
+            data-a="${esc(certificate.title)}"
+            role="button"
+            tabindex="0"
+            aria-label="Enlarge ${esc(certificate.title)}">
+            <span class="cert-placeholder">✦</span>
+          </div>
+          <div class="body">
+            <span class="cert-issuer">${esc(certificate.issuer || "Certificate")}</span>
+            <h3>${esc(certificate.title)}</h3>
+            <p class="cert-view-hint">Select the certificate image to view it larger</p>
+          </div>
+        </article>
+      `).join("");
+
+      loadCertificateImages();
+      $$(".rv", certificateGrid).forEach(element => revealObserver.observe(element));
+    }
+
+    if (Array.isArray(certificates) && categoryGrid && collectionView && certificateGrid) {
+      const availableCategories = Object.keys(certificateCategories)
+        .map(key => ({
+          key,
+          ...certificateCategories[key],
+          items: certificates.filter(item => (item.category || "professional") === key)
+        }))
+        .filter(category => category.items.length > 0);
+
+      categoryGrid.innerHTML = availableCategories.map(category => `
+        <button class="cert-category-card ${category.tone}" type="button" data-category="${category.key}">
+          <span class="cert-category-icon" aria-hidden="true">${category.icon}</span>
+          <span class="cert-category-copy">
+            <strong>${esc(category.title)}</strong>
+            <span>${esc(category.description)}</span>
+          </span>
+          <span class="cert-category-count">${category.items.length} ${category.items.length === 1 ? "certificate" : "certificates"}</span>
+          <span class="cert-category-arrow" aria-hidden="true">↗</span>
+        </button>
+      `).join("");
+
+      categoryGrid.addEventListener("click", event => {
+        const button = event.target.closest("[data-category]");
+        if (button) showCertificateCategory(button.dataset.category);
+      });
+
+      backButton?.addEventListener("click", () => {
+        collectionView.hidden = true;
+        categoryGrid.hidden = false;
+        certificateGrid.innerHTML = "";
+        categoryGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // Keep the collection overview as the initial state.
+      categoryGrid.hidden = false;
+      collectionView.hidden = true;
+    } else if (categoryGrid) {
+      categoryGrid.innerHTML = '<p class="mut">Certificates are temporarily unavailable.</p>';
+    }
+        // -------------------------------------------------------
     // PROJECT AND CERTIFICATE IMAGES
     // -------------------------------------------------------
 
@@ -486,183 +602,193 @@
   // 6. CAREER JOURNEY - GROWING VINE
   // =========================================================
 
-  function initializeJourney() {
 
-    const scene = $(".growth-scene");
-    const stem = $("#plantStem");
+function initializeJourney() {
+    const scene = document.querySelector(".growth-scene");
+    const stem = document.querySelector("#plantStem");
 
     if (!scene || !stem) return;
 
-    const timeline = $(".journey-timeline", scene);
-
+    const timeline = scene.querySelector(".journey-timeline");
     const cards = timeline
-      ? $$(".journey-card", timeline)
-      : [];
+        ? [...timeline.querySelectorAll(".journey-card")]
+        : [];
 
-    const leaves = $$(".plant-leaf", stem);
-    const branches = $$(".plant-branch", stem);
-
-    if (!cards.length) return;
-
-
-    // IMPORTANT:
-    // Cards are arranged in reverse visual order through CSS:
-    // Current -> Projects -> Experience -> Learning -> College -> School
-    //
-    // The DOM order remains:
-    // School -> College -> Learning -> Experience -> Projects -> Current
-    //
-    // We map each leaf to a card by visual stage.
-
-
-    // Use a scroll progress value to grow the vine.
+    const leaves = [...stem.querySelectorAll(".plant-leaf")];
+    const branches = [...stem.querySelectorAll(".plant-branch")];
+    const topShoot = stem.querySelector(".plant-top");
 
     let ticking = false;
 
+    const clamp = (value, min = 0, max = 1) =>
+        Math.max(min, Math.min(max, value));
+
     function updateJourney() {
+        ticking = false;
 
-      ticking = false;
+        const sceneRect = scene.getBoundingClientRect();
+        const stemRect = stem.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
 
-      const rect = scene.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
+        /*
+         * Overall progress:
+         * 0 = journey starts entering viewport
+         * 1 = journey has almost completely passed viewport
+         */
+        const progress = clamp(
+            (viewportHeight - sceneRect.top) /
+            (sceneRect.height + viewportHeight)
+        );
 
-      // Progress starts when the journey scene enters the viewport
-      // and finishes as the visitor scrolls through it.
+        /*
+         * Grow the vine from its bottom towards its top.
+         */
+        const growth = clamp(progress * 1.25);
 
-      const totalDistance = rect.height + viewportHeight;
+        stem.style.setProperty("--growth", growth);
+        stem.style.setProperty(
+            "--growth-cut",
+            `${(1 - growth) * 100}%`
+        );
 
-      const travelled = viewportHeight - rect.top;
+        /*
+         * Reveal leaves according to their actual vertical
+         * position on the stem, not their array index.
+         */
+        leaves.forEach(leaf => {
+            const leafRect = leaf.getBoundingClientRect();
 
-      const progress = Math.max(
-        0,
-        Math.min(1, travelled / totalDistance)
-      );
+            const leafPosition = clamp(
+                (stemRect.bottom - leafRect.top - leafRect.height / 2) /
+                stemRect.height
+            );
 
+            const shouldShow = growth >= leafPosition;
 
-      // Grow the stem from its bottom.
+            leaf.classList.toggle("visible", shouldShow);
+        });
 
-      stem.style.setProperty(
-        "--growth",
-        progress.toFixed(3)
-      );
+        /*
+         * Reveal branches at the same physical growth position.
+         */
+        branches.forEach(branch => {
+            const branchRect = branch.getBoundingClientRect();
 
+            const branchPosition = clamp(
+                (stemRect.bottom - branchRect.top - branchRect.height / 2) /
+                stemRect.height
+            );
 
-      // Reveal cards in their visual order.
-      // Because CSS uses column-reverse, the last DOM card
-      // is the first visible card.
+            branch.classList.toggle(
+                "visible",
+                growth >= branchPosition
+            );
+        });
 
-      const visualCards = [...cards].reverse();
+        /*
+         * Reveal timeline cards based on their position.
+         * Bottom cards appear first as the vine grows upwards.
+         */
+        cards.forEach(card => {
+            const cardRect = card.getBoundingClientRect();
 
-      visualCards.forEach((card, index) => {
+            const cardPosition = clamp(
+                (sceneRect.bottom -
+                    (cardRect.top + cardRect.height / 2)) /
+                sceneRect.height
+            );
 
-        const threshold = (index + 1) / visualCards.length;
+            card.classList.toggle(
+                "visible",
+                progress >= cardPosition * 0.85
+            );
+        });
 
-        if (progress >= threshold * 0.75) {
-          card.classList.add("visible");
+        /*
+         * Reveal the final young shoot.
+         */
+        if (topShoot) {
+            topShoot.classList.toggle("visible", growth >= 0.96);
         }
-
-      });
-
-
-      // Unfold leaves one by one.
-
-      leaves.forEach((leaf, index) => {
-
-        const threshold = (index + 1) / leaves.length;
-
-        if (progress >= threshold * 0.7) {
-
-          leaf.classList.add("visible");
-
-          const branch = leaf.closest(".plant-branch");
-
-          if (branch) {
-            branch.classList.add("visible");
-          }
-        }
-
-      });
-
-
-      // Reveal the top leaves when the vine approaches completion.
-
-      if (progress > 0.9) {
-        $(".plant-top", stem)?.classList.add("visible");
-      }
-
     }
-
 
     function requestJourneyUpdate() {
+        if (ticking) return;
 
-      if (ticking) return;
-
-      ticking = true;
-
-      requestAnimationFrame(updateJourney);
+        ticking = true;
+        requestAnimationFrame(updateJourney);
     }
 
-
-    // Initial state.
-
+    /*
+     * Reset the animation.
+     */
     stem.style.setProperty("--growth", "0");
+    stem.style.setProperty("--growth-cut", "100%");
 
-    cards.forEach(card => card.classList.remove("visible"));
     leaves.forEach(leaf => leaf.classList.remove("visible"));
     branches.forEach(branch => branch.classList.remove("visible"));
+    cards.forEach(card => card.classList.remove("visible"));
 
+    if (topShoot) topShoot.classList.remove("visible");
 
+    /*
+     * Update when the visitor scrolls or resizes.
+     */
     window.addEventListener("scroll", requestJourneyUpdate, {
-      passive: true
+        passive: true
     });
 
     window.addEventListener("resize", requestJourneyUpdate);
 
     requestJourneyUpdate();
-
-  }
-
-
+}
   // =========================================================
   // 7. IMAGE LIGHTBOX
   // =========================================================
 
   function initializeLightbox() {
 
-    document.addEventListener("click", event => {
-
-      const image = event.target.closest(
-        ".card .img img, .tl img"
-      );
-
+    function openLightbox(image) {
       if (!image) return;
 
+      $(".lb")?.remove();
       const overlay = document.createElement("div");
-
       overlay.className = "lb";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-label", "Certificate image preview");
 
       const enlargedImage = document.createElement("img");
-
       enlargedImage.src = image.src;
       enlargedImage.alt = image.alt;
-
       overlay.append(enlargedImage);
 
-      overlay.addEventListener("click", () => {
-        overlay.remove();
-      });
-
+      overlay.addEventListener("click", () => overlay.remove());
       document.body.append(overlay);
+    }
 
-    });
-
-
-    document.addEventListener("keydown", event => {
-
-      if (event.key === "Escape") {
-        $(".lb")?.remove();
+    document.addEventListener("click", event => {
+      const image = event.target.closest(".card .img img, .tl img");
+      if (image) {
+        openLightbox(image);
+        return;
       }
 
+      const certificateTrigger = event.target.closest(".cert-image[role='button']");
+      if (certificateTrigger) {
+        openLightbox($("img", certificateTrigger));
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") $(".lb")?.remove();
+
+      if (event.key === "Enter" || event.key === " ") {
+        const trigger = event.target.closest?.(".cert-image[role='button']");
+        if (!trigger) return;
+        event.preventDefault();
+        openLightbox($("img", trigger));
+      }
     });
   }
 
@@ -855,9 +981,7 @@
     }
 
   }
-
-
-  // =========================================================
+    // =========================================================
   // 11. CONTACT FORM
   // =========================================================
 

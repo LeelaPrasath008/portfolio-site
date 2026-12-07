@@ -50,6 +50,43 @@
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
 
+
+    <!-- Forest-frame About board and navigation helpers -->
+    <style>
+        html { scroll-behavior: smooth; }
+        .forest-board {
+            position: relative; width: min(950px, 100%); aspect-ratio: 740 / 480;
+            margin-inline: auto; background: url("assets/images/forest-board.webp") center / 100% 100% no-repeat;
+            display: flex; align-items: center; justify-content: center;
+            filter: drop-shadow(0 18px 28px rgba(0,0,0,.42));
+        }
+        .forest-board-content {
+            width: 69%; max-height: 72%; overflow-y: auto; padding: 12px 18px;
+            text-align: center; color: #f2f4d9; scrollbar-width: thin;
+            scrollbar-color: #78985e transparent;
+        }
+        .about-eyebrow { display:block; margin-bottom:16px; color:#f0dda1; font-size:12px; font-weight:800; letter-spacing:3px; text-shadow:0 2px 5px #183016; }
+        .forest-board-content h2 { margin:0 0 16px; color:#fff8dc; font-family:Georgia,serif; font-size:clamp(23px,3.6vw,42px); line-height:1.12; text-shadow:0 2px 8px rgba(0,0,0,.8); }
+        .forest-board-content p { margin:10px 0; color:#f5f5df; font-size:clamp(11px,1.35vw,15px); line-height:1.6; text-shadow:0 2px 5px rgba(0,0,0,.9); }
+        .about-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin-top:16px; }
+        .about-tags span { padding:6px 10px; border:1px solid rgba(226,239,185,.65); border-radius:20px; background:rgba(20,57,27,.82); color:#f4f6df; font-size:10px; }
+        .about-signature { margin-top:14px; color:#f0dda1; font:italic 12px Georgia,serif; text-shadow:0 2px 5px #183016; }
+        .scroll-to-top { position:fixed; right:25px; bottom:25px; z-index:9999; width:48px; height:48px; display:grid; place-items:center; border:1px solid rgba(190,225,155,.55); border-radius:50%; background:rgba(7,35,19,.92); color:#d8efb4; font-size:25px; text-decoration:none; box-shadow:0 5px 18px rgba(0,0,0,.4); transition:transform .25s, background .25s; }
+        .scroll-to-top:hover { transform:translateY(-4px); background:#28532f; }
+        @media(max-width:600px) {
+            .forest-board { width:100%; aspect-ratio:740 / 480; }
+            .forest-board-content { width:67%; max-height:69%; padding:4px; }
+            .about-eyebrow { font-size:8px; letter-spacing:1.5px; margin-bottom:7px; }
+            .forest-board-content h2 { font-size:clamp(16px,4vw,22px); margin-bottom:6px; }
+            .forest-board-content p { font-size:8px; line-height:1.38; margin:5px 0; }
+            .about-tags { gap:4px; margin-top:7px; }
+            .about-tags span { padding:3px 5px; font-size:7px; }
+            .about-signature { margin-top:6px; font-size:8px; }
+            .scroll-to-top { right:15px; bottom:15px; width:42px; height:42px; }
+        }
+        @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    </style>
+
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
@@ -81,7 +118,7 @@
 
         <nav id="links" aria-label="Main navigation">
             <a href="#about">About</a>
-            <a href="#journey">Career Path</a>
+            <a href="#journey-end">Career Path</a>
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
@@ -198,100 +235,42 @@
 
 
         <!-- =========================================
-             2. ABOUT ME
+             2. ABOUT ME — FOREST FRAME
         ========================================== -->
 
-        
+        <section class="about-section" id="about" aria-labelledby="about-title">
+            <div class="forest-board">
+                <div class="forest-board-content">
+                    <span class="about-eyebrow">✦ A LITTLE ABOUT ME ✦</span>
 
-<section class="about-section" id="about">
+                    <h2 id="about-title">The Person Behind the Code</h2>
 
-    <div class="hanging-board">
+                    <p>
+                        I'm Leelaprasath, a Computer Science and Engineering
+                        student passionate about building meaningful digital
+                        experiences through technology.
+                    </p>
 
-        <!-- Hanging ropes -->
-        <div class="rope rope-left">
-            <span class="rope-knot"></span>
-        </div>
+                    <p>
+                        I enjoy exploring software development, web technologies,
+                        cloud computing and artificial intelligence. I believe
+                        in learning by building, experimenting with ideas and
+                        continuously improving my skills.
+                    </p>
 
-        <div class="rope rope-right">
-            <span class="rope-knot"></span>
-        </div>
+                    <div class="about-tags" aria-label="Areas of interest">
+                        <span>Web Development</span>
+                        <span>Cloud Computing</span>
+                        <span>Software Engineering</span>
+                        <span>Artificial Intelligence</span>
+                    </div>
 
-        <!-- Wooden board -->
-        <div class="wooden-board">
-
-            <div class="wood-plank plank-one"></div>
-            <div class="wood-plank plank-two"></div>
-            <div class="wood-plank plank-three"></div>
-            <div class="wood-plank plank-four"></div>
-            <div class="wood-plank plank-five"></div>
-
-            <!-- Board nails -->
-            <span class="wood-nail nail-one"></span>
-            <span class="wood-nail nail-two"></span>
-            <span class="wood-nail nail-three"></span>
-            <span class="wood-nail nail-four"></span>
-
-            <!-- Decorative foliage -->
-            <div class="board-foliage foliage-left">
-                <span class="leaf leaf-a"></span>
-                <span class="leaf leaf-b"></span>
-                <span class="leaf leaf-c"></span>
-                <span class="leaf leaf-d"></span>
-                <span class="flower flower-a">✿</span>
-            </div>
-
-            <div class="board-foliage foliage-right">
-                <span class="leaf leaf-a"></span>
-                <span class="leaf leaf-b"></span>
-                <span class="leaf leaf-c"></span>
-                <span class="flower flower-b">✿</span>
-            </div>
-
-            <!-- About content -->
-            <div class="about-content">
-
-                <div class="about-topline">
-                    <span>✦ A LITTLE ABOUT ME ✦</span>
-                    <span class="about-number">01 / ABOUT</span>
+                    <div class="about-signature">
+                        Curiosity · Creativity · Continuous Learning
+                    </div>
                 </div>
-
-                <h2>Getting to know<br>the person behind the code.</h2>
-
-                <p>
-                    I'm Leelaprasath, a Computer Science and Engineering
-                    student passionate about building meaningful digital
-                    experiences through technology.
-                </p>
-
-                <p>
-                    I enjoy exploring software development, web technologies,
-                    cloud computing and artificial intelligence. I believe
-                    in learning by building, experimenting with ideas and
-                    continuously improving my skills.
-                </p>
-
-                <div class="about-interests">
-                    <span>Web Development</span>
-                    <span>Cloud Computing</span>
-                    <span>Software Engineering</span>
-                    <span>Artificial Intelligence</span>
-                </div>
-
-                <div class="about-bottomline">
-                    <span>Curiosity • Creativity • Continuous Learning</span>
-                    <span>✦</span>
-                </div>
-
             </div>
-        </div>
-
-        <!-- Rope ends -->
-        <div class="rope-tail rope-tail-left"></div>
-        <div class="rope-tail rope-tail-right"></div>
-
-    </div>
-</section>
-
+        </section>
 
 
         <!-- =========================================
@@ -436,8 +415,7 @@
                         </div>
 
                         <p class="journey-detail">
-                            Add your school name, location and
-                            education years here.
+                            T.J.S. Public School [CBSE]
                         </p>
 
                     </article>
@@ -654,7 +632,7 @@
             </div>
 
 
-            <div class="journey-ending">
+            <div class="journey-ending" id="journey-end" tabindex="-1">
 
                 <span class="ending-star">✦</span>
 
@@ -722,11 +700,33 @@
              8. CERTIFICATIONS
         ========================================== -->
 
-        <section id="certs">
+        <section id="certs" class="certifications-section">
 
             <p class="lbl">06 — CERTIFICATIONS</p>
+            <div class="cert-heading">
+                <div>
+                    <h2>Forest Certificate Collection</h2>
+                    <p>Explore the knowledge gathered along my learning journey.</p>
+                </div>
+                <span class="cert-total-note">A collection of learning milestones</span>
+            </div>
 
-            <div class="cards sm" id="certList"></div>
+            <div class="cert-category-grid" id="certCategories" aria-label="Certificate categories"></div>
+
+            <div class="cert-collection-view" id="certCollectionView" hidden>
+                <button class="cert-back-button" id="certBack" type="button">
+                    <span aria-hidden="true">←</span> All collections
+                </button>
+                <div class="cert-collection-heading">
+                    <div>
+                        <p class="cert-collection-kicker">SELECTED COLLECTION</p>
+                        <h3 id="certCollectionTitle"></h3>
+                        <p id="certCollectionDescription"></p>
+                    </div>
+                    <span class="cert-collection-count" id="certCollectionCount"></span>
+                </div>
+                <div class="cards sm cert-grid" id="certList"></div>
+            </div>
 
         </section>
 
@@ -860,6 +860,10 @@
         </section>
 
     </main>
+
+
+    <!-- Floating return-to-top control -->
+    <a class="scroll-to-top" id="scrollToTop" href="#top" aria-label="Scroll back to top" title="Back to top">↑</a>
 
 
     <!-- =========================================

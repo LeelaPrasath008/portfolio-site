@@ -2799,3 +2799,653 @@ body::after {
         font-size: 9px;
     }
 }
+
+
+
+/* =========================================================
+   CAREER JOURNEY — SYNCHRONIZED BOTANICAL VINE OVERRIDES
+   This block intentionally comes last so it overrides older
+   experimental plant styles without changing other sections.
+   ========================================================= */
+
+/* Keep the vine centered behind the timeline cards. */
+.growth-scene {
+    position: relative;
+    isolation: isolate;
+}
+
+.plant-stage {
+    z-index: 1;
+    overflow: visible;
+}
+
+.plant-stem {
+    width: 6px;
+    border-radius: 100% 100% 30% 30%;
+    transform: translateX(-50%) scaleY(var(--growth, 0));
+    transform-origin: center bottom;
+    transition: transform .12s linear;
+    background:
+        linear-gradient(
+            90deg,
+            #244c2b 0%,
+            #477c3d 28%,
+            #8fbd67 68%,
+            #c0df8b 100%
+        );
+    box-shadow:
+        0 0 7px rgba(126, 194, 103, .42),
+        0 0 18px rgba(126, 194, 103, .2);
+}
+
+/* Each branch gets its own height on the stem.
+   First branch is lowest; the final branch is highest. */
+.plant-stem > .plant-branch:nth-child(1) {
+    top: 78%;
+    left: 0;
+    width: 76px;
+    height: 4px;
+    transform: rotate(-28deg);
+    transform-origin: left center;
+}
+
+.plant-stem > .plant-branch:nth-child(2) {
+    top: 55%;
+    right: 0;
+    left: auto;
+    width: 76px;
+    height: 4px;
+    transform: rotate(28deg);
+    transform-origin: right center;
+}
+
+.plant-stem > .plant-branch:nth-child(3) {
+    top: 32%;
+    left: 0;
+    width: 76px;
+    height: 4px;
+    transform: rotate(-28deg);
+    transform-origin: left center;
+}
+
+/* Branches should grow out from the stem, not fade in detached. */
+.plant-branch {
+    opacity: 0;
+    transform: scaleX(0);
+    transition:
+        opacity .35s ease,
+        transform .65s cubic-bezier(.2, .8, .2, 1);
+}
+
+.plant-branch.visible {
+    opacity: 1;
+    transform: scaleX(1) rotate(var(--branch-angle, 0deg));
+}
+
+.plant-stem > .plant-branch:nth-child(1) {
+    --branch-angle: -28deg;
+}
+
+.plant-stem > .plant-branch:nth-child(2) {
+    --branch-angle: 28deg;
+}
+
+.plant-stem > .plant-branch:nth-child(3) {
+    --branch-angle: -28deg;
+}
+
+/* Keep the leaves attached at their branch tips. */
+.plant-branch .plant-leaf {
+    position: absolute;
+    width: 42px;
+    height: 25px;
+    opacity: 0;
+    transform: scale(.05) rotate(-18deg);
+    transform-origin: 0% 50%;
+    transition:
+        opacity .38s ease,
+        transform .55s cubic-bezier(.2, .8, .2, 1);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .28));
+}
+
+/* Two leaves grow from each branch, alternating their direction. */
+.plant-branch .leaf-one,
+.plant-branch .leaf-five {
+    left: 15px;
+    top: -22px;
+    transform-origin: 100% 50%;
+}
+
+.plant-branch .leaf-two,
+.plant-branch .leaf-six {
+    left: 37px;
+    top: 2px;
+    transform-origin: 0% 50%;
+}
+
+.plant-branch .leaf-three {
+    right: 15px;
+    left: auto;
+    top: -22px;
+    transform-origin: 0% 50%;
+}
+
+.plant-branch .leaf-four {
+    right: 37px;
+    left: auto;
+    top: 2px;
+    transform-origin: 100% 50%;
+}
+
+.plant-leaf.visible {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.plant-branch .leaf-one.visible,
+.plant-branch .leaf-five.visible {
+    transform: scale(1) rotate(-24deg);
+}
+
+.plant-branch .leaf-two.visible,
+.plant-branch .leaf-six.visible {
+    transform: scale(1) rotate(18deg);
+}
+
+.plant-branch .leaf-three.visible {
+    transform: scale(1) rotate(24deg);
+}
+
+.plant-branch .leaf-four.visible {
+    transform: scale(1) rotate(-18deg);
+}
+
+/* Fine leaf vein. */
+.plant-leaf::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    width: 84%;
+    height: 1px;
+    background: rgba(232, 255, 204, .62);
+    transform: rotate(-8deg);
+    transform-origin: center;
+}
+
+/* Top shoot is positioned at the tip of the stem. */
+.plant-top {
+    top: -8px;
+    left: 50%;
+    width: 90px;
+    height: 65px;
+    opacity: 0;
+    transform: translateX(-50%) scale(.35);
+    transform-origin: center bottom;
+    transition:
+        opacity .5s ease,
+        transform .65s cubic-bezier(.2, .8, .2, 1);
+}
+
+.plant-top.visible {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+.plant-top .plant-leaf {
+    opacity: 0;
+}
+
+.plant-top .plant-leaf.visible {
+    opacity: 1;
+}
+
+/* Card reveal stays soft and consistent with the vine. */
+.journey-card {
+    transition:
+        opacity .65s ease,
+        filter .65s ease,
+        transform .65s cubic-bezier(.2, .8, .2, 1),
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.journey-card.visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* Mobile: move the vine to the left rail and keep leaves visible
+   within the available width. */
+@media (max-width: 860px) {
+    .plant-stage {
+        left: 28px;
+        width: 80px;
+        transform: none;
+    }
+
+    .plant-stem {
+        left: 28px;
+    }
+
+    .plant-stem > .plant-branch:nth-child(1),
+    .plant-stem > .plant-branch:nth-child(3) {
+        left: 0;
+        width: 48px;
+    }
+
+    .plant-stem > .plant-branch:nth-child(2) {
+        right: 0;
+        width: 48px;
+    }
+
+    .plant-branch .plant-leaf {
+        width: 32px;
+        height: 20px;
+    }
+
+    .plant-branch .leaf-one,
+    .plant-branch .leaf-five {
+        left: 7px;
+    }
+
+    .plant-branch .leaf-two,
+    .plant-branch .leaf-six {
+        left: 22px;
+    }
+
+    .plant-branch .leaf-three {
+        right: 7px;
+    }
+
+    .plant-branch .leaf-four {
+        right: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .plant-stage {
+        left: 12px;
+        width: 65px;
+    }
+
+    .plant-stem {
+        left: 28px;
+    }
+
+    .plant-stem > .plant-branch:nth-child(1),
+    .plant-stem > .plant-branch:nth-child(3) {
+        width: 42px;
+    }
+
+    .plant-stem > .plant-branch:nth-child(2) {
+        width: 42px;
+    }
+
+    .plant-branch .plant-leaf {
+        width: 28px;
+        height: 18px;
+    }
+}
+
+/* Scroll-to-top control, if enabled by the JavaScript. */
+#scrollToTop {
+    position: fixed;
+    right: 26px;
+    bottom: 26px;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(174, 220, 137, .5);
+    border-radius: 50%;
+    background: rgba(8, 37, 21, .94);
+    color: #d4efad;
+    font-size: 25px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .25s ease, visibility .25s ease,
+                transform .25s ease, background .25s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .35);
+}
+
+#scrollToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#scrollToTop:hover {
+    background: #244b2d;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    #scrollToTop {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+
+/* =========================================================
+   19. FOREST CERTIFICATE COLLECTION
+   ========================================================= */
+
+.certifications-section {
+    position: relative;
+}
+
+.certifications-section [hidden] {
+    display: none !important;
+}
+
+.cert-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin: 0 0 2rem;
+}
+
+.cert-heading h2 {
+    margin-bottom: .65rem;
+    color: #e8f1df;
+    font-size: clamp(1.45rem, 3vw, 2.25rem);
+    line-height: 1.2;
+}
+
+.cert-heading p,
+.cert-collection-heading > div > p:last-child {
+    max-width: 42rem;
+    color: var(--mut);
+}
+
+.cert-total-note {
+    flex: 0 0 auto;
+    padding: .55rem .9rem;
+    border: 1px solid rgba(213, 189, 118, .28);
+    border-radius: 999px;
+    color: #d5bd76;
+    background: rgba(64, 69, 38, .18);
+    font: 500 .7rem 'JetBrains Mono', monospace;
+    letter-spacing: .04em;
+}
+
+.cert-category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.cert-category-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    min-height: 142px;
+    padding: 1.25rem 1.35rem;
+    overflow: hidden;
+    text-align: left;
+    color: var(--ink);
+    border: 1px solid rgba(174, 220, 181, .17);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 0 0, rgba(112, 157, 91, .16), transparent 60%),
+        linear-gradient(135deg, rgba(17, 52, 34, .96), rgba(8, 29, 19, .96));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .16);
+    cursor: pointer;
+    font: inherit;
+    transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+
+.cert-category-card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(213, 189, 118, .08);
+    border-radius: 13px;
+    pointer-events: none;
+}
+
+.cert-category-card::after {
+    content: "✧";
+    position: absolute;
+    right: 18px;
+    top: 10px;
+    color: rgba(213, 189, 118, .22);
+    font-size: 2.5rem;
+    pointer-events: none;
+}
+
+.cert-category-card:hover,
+.cert-category-card:focus-visible {
+    transform: translateY(-5px);
+    border-color: rgba(132, 196, 133, .62);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .25), 0 0 25px rgba(93, 160, 99, .09);
+}
+
+.cert-category-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(213, 189, 118, .3);
+    border-radius: 16px 16px 16px 5px;
+    color: #e4d39c;
+    background: linear-gradient(145deg, rgba(105, 150, 87, .22), rgba(26, 68, 43, .3));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .06);
+    font-size: 1.65rem;
+}
+
+.cert-category-copy {
+    display: flex;
+    flex-direction: column;
+    gap: .42rem;
+    min-width: 0;
+}
+
+.cert-category-copy strong {
+    font: 700 1rem/1.35 'DM Sans', sans-serif;
+    color: #edf5e6;
+}
+
+.cert-category-copy > span {
+    max-width: 28rem;
+    color: #a9bba6;
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+.cert-category-count {
+    grid-column: 2;
+    justify-self: start;
+    padding: .28rem .65rem;
+    border: 1px solid rgba(174, 220, 181, .16);
+    border-radius: 999px;
+    color: #c4d9b9;
+    background: rgba(4, 21, 13, .34);
+    font: 500 .68rem 'JetBrains Mono', monospace;
+}
+
+.cert-category-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+    color: #d5bd76;
+    font-size: 1.15rem;
+    transition: transform .25s ease;
+}
+
+.cert-category-card:hover .cert-category-arrow {
+    transform: translate(3px, -3px);
+}
+
+.cert-collection-view {
+    animation: reveal .4s ease both;
+}
+
+.cert-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0 0 1.6rem;
+    padding: .65rem 1rem;
+    color: #dcebd5;
+    border: 1px solid rgba(174, 220, 181, .2);
+    border-radius: 999px;
+    background: rgba(19, 55, 35, .58);
+    cursor: pointer;
+    font: 600 .82rem 'DM Sans', sans-serif;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.cert-back-button:hover {
+    transform: translateX(-3px);
+    border-color: var(--a);
+    background: rgba(35, 83, 49, .7);
+}
+
+.cert-collection-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1.3rem 1.45rem;
+    border-left: 3px solid #b6c985;
+    border-radius: 0 16px 16px 0;
+    background: linear-gradient(90deg, rgba(55, 91, 48, .3), rgba(16, 43, 30, .08));
+}
+
+.cert-collection-kicker {
+    margin-bottom: .35rem;
+    color: #d5bd76 !important;
+    font: 500 .68rem 'JetBrains Mono', monospace;
+    letter-spacing: .12em;
+}
+
+.cert-collection-heading h3 {
+    margin-bottom: .4rem;
+    color: #eff5e8;
+    font: 800 clamp(1.2rem, 2.5vw, 1.7rem) 'Unbounded', sans-serif;
+}
+
+.cert-collection-count {
+    flex: 0 0 auto;
+    color: #d5bd76;
+    font: 500 .75rem 'JetBrains Mono', monospace;
+}
+
+.cert-grid {
+    align-items: stretch;
+}
+
+.cert-card {
+    min-width: 0;
+    background: linear-gradient(155deg, rgba(28, 66, 43, .88), rgba(8, 28, 19, .96));
+}
+
+.cert-card .img {
+    aspect-ratio: 16 / 10;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(180, 198, 119, .12), transparent 55%),
+        linear-gradient(145deg, #173c28, #081b12);
+}
+
+.cert-card .img img {
+    object-fit: contain !important;
+    padding: .45rem;
+}
+
+.cert-placeholder {
+    color: rgba(216, 224, 174, .65);
+    font-size: 2.2rem;
+}
+
+.cert-issuer {
+    color: #d5bd76;
+    font: 500 .68rem 'JetBrains Mono', monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.cert-card h3 {
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.cert-view-hint {
+    margin-top: auto;
+    padding-top: .25rem;
+    font-size: .75rem !important;
+    color: #8fa68f !important;
+}
+
+@media (max-width: 760px) {
+    .cert-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cert-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cert-total-note {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 480px) {
+    .cert-category-card {
+        grid-template-columns: 46px minmax(0, 1fr) auto;
+        gap: .75rem;
+        min-height: 126px;
+        padding: 1rem;
+    }
+
+    .cert-category-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px 13px 13px 4px;
+        font-size: 1.35rem;
+    }
+
+    .cert-category-copy strong {
+        font-size: .9rem;
+    }
+
+    .cert-category-copy > span {
+        font-size: .76rem;
+    }
+
+    .cert-category-arrow {
+        font-size: .95rem;
+    }
+
+    .cert-collection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cert-category-card,
+    .cert-category-arrow,
+    .cert-back-button {
+        transition: none;
+    }
+
+    .cert-collection-view {
+        animation: none;
+    }
+}

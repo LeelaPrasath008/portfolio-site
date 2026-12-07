@@ -3449,3 +3449,455 @@ body::after {
         animation: none;
     }
 }
+#about {
+    background-image: url("../assets/images/about.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+#projects {
+    background-image: url("../assets/images/projects-bg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+#certifications {
+    background-image: url("../assets/images/cave.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* =========================================================
+   27. VISUAL REFINEMENT — COMPACT, BALANCED FOREST PORTFOLIO
+   This section intentionally overrides oversized elements while
+   preserving the original layout, components and JavaScript hooks.
+   ========================================================= */
+
+:root {
+    --section-space: clamp(4.25rem, 7vw, 6.5rem);
+    --card-radius: 18px;
+    --surface: rgba(5, 22, 13, .78);
+}
+
+/* More intentional vertical rhythm */
+section {
+    padding-top: var(--section-space);
+    padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+section > .lbl {
+    margin-bottom: 1.15rem;
+}
+
+/* HERO — keep the name as the focal point, not the portrait */
+.hero {
+    min-height: min(790px, 88vh);
+    grid-template-columns: minmax(0, 1.18fr) minmax(260px, .82fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+    padding-bottom: 3rem;
+}
+
+.hero-t {
+    max-width: 690px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem, 6.1vw, 6.1rem);
+    line-height: 1.04;
+}
+
+.hero .sub {
+    max-width: 38rem;
+    font-size: clamp(.92rem, 1.25vw, 1.02rem);
+    line-height: 1.75;
+}
+
+.hero-p {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+}
+
+.hero .ring {
+    position: relative;
+    width: clamp(220px, 27vw, 330px);
+    aspect-ratio: 1;
+    padding: 9px;
+    border-radius: 50%;
+    isolation: isolate;
+    background: linear-gradient(145deg, rgba(184, 218, 151, .9), rgba(201, 173, 103, .8), rgba(57, 131, 83, .85));
+    box-shadow: 0 18px 65px rgba(0, 0, 0, .38), 0 0 45px rgba(105, 189, 130, .13);
+}
+
+.hero .ring::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    z-index: -1;
+    border: 1px solid rgba(242, 232, 184, .65);
+    border-radius: inherit;
+}
+
+.hero .ring img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 4px solid rgba(5, 25, 14, .92);
+}
+
+/* PROJECTS — three compact cards on wide screens */
+#projList.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(.85rem, 1.5vw, 1.2rem);
+    max-width: 1080px;
+    margin-inline: auto;
+}
+
+#projList .card {
+    min-width: 0;
+    border-radius: var(--card-radius);
+    background: linear-gradient(155deg, rgba(12, 42, 25, .94), rgba(5, 20, 12, .94));
+    border-color: rgba(174, 220, 181, .16);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+
+#projList .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, .28), 0 0 22px rgba(91, 174, 111, .09);
+}
+
+#projList .card .img {
+    aspect-ratio: 16 / 9;
+    max-height: 158px;
+    min-height: 118px;
+    border-bottom: 1px solid rgba(174, 220, 181, .12);
+    font-size: 2.2rem;
+}
+
+#projList .card .img img {
+    object-fit: cover;
+}
+
+#projList .card .body {
+    gap: .48rem;
+    padding: 1rem 1.05rem 1.1rem;
+}
+
+#projList .card h3 {
+    font-size: .98rem;
+    line-height: 1.4;
+}
+
+#projList .card p {
+    font-size: .84rem;
+    line-height: 1.6;
+}
+
+#projList .card .chips {
+    gap: .35rem;
+}
+
+#projList .card .chips span {
+    padding: .16rem .55rem;
+    font-size: .68rem;
+}
+
+#projList .card .row {
+    gap: .45rem;
+    padding-top: .55rem;
+}
+
+#projList .card .row .btn {
+    padding: .43rem .82rem;
+    font-size: .76rem;
+}
+
+/* Section backgrounds — use only image files already present in the project */
+.hero,
+.about-section,
+#journey,
+#skills,
+#experience,
+#projects,
+#certs,
+#github,
+#contact {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before,
+.about-section::before,
+#journey::before,
+#skills::before,
+#experience::before,
+#projects::before,
+#certs::before,
+#github::before,
+#contact::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+    opacity: .42;
+}
+
+.hero::before {
+    background-image: linear-gradient(90deg, rgba(4, 18, 10, .84), rgba(4, 18, 10, .48)), url("../assets/images/bg.jpg");
+    opacity: .48;
+}
+
+.about-section::before {
+    background-image: linear-gradient(rgba(4, 18, 10, .62), rgba(4, 18, 10, .78)), url("../assets/images/about.jpg");
+}
+
+#journey::before,
+#skills::before,
+#experience::before,
+#github::before,
+#contact::before {
+    background-image: linear-gradient(rgba(4, 18, 10, .78), rgba(4, 18, 10, .84)), url("../assets/images/bg.jpg");
+}
+
+#projects::before {
+    background-image: linear-gradient(rgba(4, 18, 10, .78), rgba(4, 18, 10, .86)), url("../assets/images/projects-bg.jpg");
+}
+
+#certs::before {
+    background-image: linear-gradient(rgba(4, 18, 10, .78), rgba(4, 18, 10, .86)), url("../assets/images/cave.jpg");
+}
+
+/* Keep the content readable above scenic images */
+#skills > *,
+#experience > *,
+#projects > *,
+#certs > *,
+#github > *,
+#contact > * {
+    position: relative;
+}
+
+/* Make other generated cards slightly calmer without changing certificate layout */
+#ghRepos .card,
+.cert-grid .card {
+    border-radius: 17px;
+}
+
+/* Tablet */
+@media (max-width: 980px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(220px, .72fr);
+    }
+
+    .hero .ring {
+        width: clamp(210px, 29vw, 285px);
+    }
+
+    #projList.cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+    section {
+        padding-top: 3.8rem;
+        padding-bottom: 2.8rem;
+    }
+
+    .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+        padding-top: 2rem;
+        text-align: center;
+    }
+
+    .hero-p {
+        order: -1;
+    }
+
+    .hero .ring {
+        width: min(218px, 58vw);
+        padding: 7px;
+    }
+
+    .hero-t {
+        align-items: center;
+        margin-inline: auto;
+    }
+
+    .hero .tag {
+        justify-content: center;
+        font-size: .7rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.55rem, 11vw, 4.2rem);
+    }
+
+    .hero .sub {
+        margin-top: 1rem;
+        font-size: .9rem;
+    }
+
+    .hero .type {
+        font-size: .82rem;
+    }
+
+    .cta {
+        justify-content: center;
+    }
+
+    #projList.cards {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 440px;
+    }
+
+    #projList .card .img {
+        max-height: 180px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .about-section::before,
+    #journey::before,
+    #skills::before,
+    #experience::before,
+    #projects::before,
+    #certs::before,
+    #github::before,
+    #contact::before {
+        animation: none !important;
+    }
+}
+
+
+/* =========================================================
+   ENCHANTED FOREST UPDATE — CONTINUOUS ATMOSPHERE + MAGIC PATH
+   ========================================================= */
+
+/* Use one uninterrupted forest atmosphere. Remove section-specific image panels. */
+.hero::before, .about-section::before, #journey::before, #skills::before,
+#experience::before, #projects::before, #certs::before, #github::before,
+#contact::before { display: none !important; }
+
+/* Floating fireflies are placed in one fixed page-wide layer by main.js. */
+#fireflyField {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+.firefly {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    opacity: .2;
+    background: radial-gradient(circle, #fff9cf 0 12%, #f4dc91 28%, rgba(151, 231, 164, .55) 52%, transparent 74%);
+    box-shadow: 0 0 7px 2px rgba(244, 222, 145, .45), 0 0 19px 5px rgba(111, 219, 157, .2);
+    animation: fireflyDrift var(--duration) ease-in-out var(--delay) infinite alternate;
+    will-change: transform, opacity;
+}
+@keyframes fireflyDrift {
+    0% { transform: translate3d(0, 0, 0) scale(.65); opacity: .12; }
+    25% { opacity: .72; }
+    55% { transform: translate3d(var(--dx), var(--dy), 0) scale(1.15); opacity: .95; }
+    100% { transform: translate3d(calc(var(--dx) * -.55), calc(var(--dy) * .7), 0) scale(.75); opacity: .22; }
+}
+
+/* Career path layout */
+.growth-scene { position: relative; isolation: isolate; }
+.journey-path-layer {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    left: 50%;
+    width: min(100%, 920px);
+    height: 100%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    opacity: .95;
+}
+.journey-path-svg { width: 100%; height: 100%; overflow: visible; }
+.journey-path-halo, .journey-path-base, .journey-path-progress {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.journey-path-halo { stroke: rgba(98, 225, 172, .16); stroke-width: 42; filter: blur(18px); }
+.journey-path-base { stroke: rgba(174, 207, 171, .23); stroke-width: 15; }
+.journey-path-progress {
+    stroke: url(#journeyPathGradient);
+    stroke-width: 8;
+    filter: url(#journeyPathGlow);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset .18s linear;
+}
+.journey-path-markers circle {
+    fill: #10291e;
+    stroke: rgba(192, 232, 164, .45);
+    stroke-width: 8;
+    opacity: .42;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity .55s ease, fill .55s ease, stroke .55s ease, filter .55s ease, transform .55s ease;
+}
+.journey-path-markers circle.active {
+    opacity: 1;
+    fill: #bde9a2;
+    stroke: #e7f7c9;
+    filter: drop-shadow(0 0 10px rgba(181, 240, 167, .95)) drop-shadow(0 0 25px rgba(85, 224, 175, .7));
+    transform: scale(1.13);
+}
+.journey-timeline {
+    position: relative;
+    z-index: 2;
+    gap: clamp(3.4rem, 6vw, 5.5rem);
+}
+.journey-card { width: calc(50% - 105px); }
+.journey-card.left { margin-left: 0; }
+.journey-card.right { margin-right: 0; }
+.journey-card.visible { border-color: rgba(150, 222, 164, .38); }
+.journey-card.current.visible {
+    border-color: rgba(220, 202, 126, .7);
+    box-shadow: 0 0 35px rgba(118, 213, 155, .13), 0 15px 45px rgba(0,0,0,.24);
+}
+.journey-number { color: #d7eeb9; text-shadow: 0 0 14px rgba(149, 230, 162, .5); }
+
+@media (max-width: 860px) {
+    .journey-path-layer { left: 38px; width: 76px; transform: none; }
+    .journey-timeline { padding-left: 100px; gap: 2.8rem; }
+    .journey-card, .journey-card.left, .journey-card.right { width: 100%; }
+}
+@media (max-width: 480px) {
+    .journey-path-layer { left: 25px; width: 58px; }
+    .journey-timeline { padding-left: 76px; gap: 2.3rem; }
+    .journey-card { padding: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .firefly { animation: none !important; }
+    .journey-path-progress, .journey-path-markers circle { transition: none !important; }
+}

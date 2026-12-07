@@ -299,7 +299,7 @@
                 </p>
 
                 <span class="journey-hint">
-                    ↓ KEEP SCROLLING TO WATCH MY JOURNEY GROW
+                    ↓ FOLLOW THE LIGHTS TO EXPLORE MY JOURNEY
                 </span>
 
             </div>
@@ -308,74 +308,30 @@
             <div class="growth-scene">
 
 
-                <!-- Growing Plant -->
-                <div
-                    class="plant-stage"
-                    id="plantStage"
-                    aria-hidden="true"
-                >
-
-                    <div class="plant-ground"></div>
-
-                    <div class="plant-glow"></div>
-
-
-                    <!-- Stem grows with scroll -->
-                    <div class="plant-stem" id="plantStem">
-
-
-                        <!-- Branch 1 -->
-                        <div class="plant-branch branch-left">
-
-                            <span class="plant-leaf leaf-one"></span>
-                            <span class="plant-leaf leaf-two"></span>
-
-                        </div>
-
-
-                        <!-- Branch 2 -->
-                        <div class="plant-branch branch-right">
-
-                            <span class="plant-leaf leaf-three"></span>
-                            <span class="plant-leaf leaf-four"></span>
-
-                        </div>
-
-
-                        <!-- Branch 3 -->
-                        <div class="plant-branch branch-left branch-high">
-
-                            <span class="plant-leaf leaf-five"></span>
-                            <span class="plant-leaf leaf-six"></span>
-
-                        </div>
-
-
-                        <!-- Top leaves -->
-                        <div class="plant-top">
-
-                            <span class="plant-leaf leaf-seven"></span>
-                            <span class="plant-leaf leaf-eight"></span>
-                            <span class="plant-leaf leaf-nine"></span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Roots -->
-                    <div class="plant-roots">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-
-
-                    <!-- Decorative particles -->
-                    <div class="plant-particles"></div>
-
+                <!-- Magical winding path: its progress is drawn by main.js -->
+                <div class="journey-path-layer" aria-hidden="true">
+                    <svg class="journey-path-svg" viewBox="0 0 1000 1600" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="journeyPathGradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#b6e6a0" />
+                                <stop offset="48%" stop-color="#62d8b0" />
+                                <stop offset="100%" stop-color="#e5c77e" />
+                            </linearGradient>
+                            <filter id="journeyPathGlow" x="-80%" y="-30%" width="260%" height="160%">
+                                <feGaussianBlur stdDeviation="12" result="blur" />
+                                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                        </defs>
+                        <path class="journey-path-halo" d="M500 0 C500 120 180 120 180 260 S820 400 820 540 S180 680 180 820 S820 960 820 1100 S180 1240 180 1380 S500 1480 500 1600" />
+                        <path class="journey-path-base" d="M500 0 C500 120 180 120 180 260 S820 400 820 540 S180 680 180 820 S820 960 820 1100 S180 1240 180 1380 S500 1480 500 1600" />
+                        <path class="journey-path-progress" d="M500 0 C500 120 180 120 180 260 S820 400 820 540 S180 680 180 820 S820 960 820 1100 S180 1240 180 1380 S500 1480 500 1600" />
+                        <g class="journey-path-markers">
+                            <circle cx="500" cy="110" r="35" data-marker="1"/><circle cx="500" cy="380" r="35" data-marker="2"/>
+                            <circle cx="500" cy="650" r="35" data-marker="3"/><circle cx="500" cy="920" r="35" data-marker="4"/>
+                            <circle cx="500" cy="1190" r="35" data-marker="5"/><circle cx="500" cy="1480" r="35" data-marker="6"/>
+                        </g>
+                    </svg>
                 </div>
-
 
                 <!-- Career Milestones -->
                 <div class="journey-timeline">
@@ -393,7 +349,7 @@
                             THE BEGINNING
                         </span>
 
-                        <div class="journey-icon">🌱</div>
+                        <div class="journey-icon">✧</div>
 
                         <h3>The First Seed</h3>
 
@@ -515,7 +471,7 @@
                             BRANCHING OUT
                         </span>
 
-                        <div class="journey-icon">🌿</div>
+                        <div class="journey-icon">✦</div>
 
                         <h3>Learning Through Experience</h3>
 
@@ -705,7 +661,7 @@
             <p class="lbl">06 — CERTIFICATIONS</p>
             <div class="cert-heading">
                 <div>
-                    <h2>Forest Certificate Collection</h2>
+                    <h2>My Certificate Collection</h2>
                     <p>Explore the knowledge gathered along my learning journey.</p>
                 </div>
                 <span class="cert-total-note">A collection of learning milestones</span>

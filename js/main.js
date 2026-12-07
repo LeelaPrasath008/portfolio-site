@@ -602,145 +602,149 @@
   // 6. CAREER JOURNEY - GROWING VINE
   // =========================================================
 
+function initializeFireflies() {
+  if (document.querySelector('#fireflyField')) return;
+
+  const field = document.createElement('div');
+
+  field.id = 'fireflyField';
+  field.setAttribute('aria-hidden', 'true');
+
+  document.body.append(field);
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  const count = reducedMotion ? 10 : 34;
+
+  for (let i = 0; i < count; i++) {
+    const fly = document.createElement('span');
+
+    fly.className = 'firefly';
+
+    fly.style.setProperty(
+      '--x',
+      `${(Math.random() * 96 + 2).toFixed(2)}%`
+    );
+
+    fly.style.setProperty(
+      '--y',
+      `${(Math.random() * 96 + 2).toFixed(2)}%`
+    );
+
+    fly.style.setProperty(
+      '--size',
+      `${(Math.random() * 3.5 + 2).toFixed(1)}px`
+    );
+
+    fly.style.setProperty(
+      '--dx',
+      `${(Math.random() * 130 - 65).toFixed(0)}px`
+    );
+
+    fly.style.setProperty(
+      '--dy',
+      `${(Math.random() * 150 - 75).toFixed(0)}px`
+    );
+
+    fly.style.setProperty(
+      '--duration',
+      `${(Math.random() * 9 + 8).toFixed(1)}s`
+    );
+
+    fly.style.setProperty(
+      '--delay',
+      `${(-Math.random() * 18).toFixed(1)}s`
+    );
+
+    field.append(fly);
+  }
+}
+
 
 function initializeJourney() {
-    const scene = document.querySelector(".growth-scene");
-    const stem = document.querySelector("#plantStem");
+  const scene = document.querySelector('.growth-scene');
+  const path = document.querySelector('.journey-path-progress');
+  const timeline = scene?.querySelector('.journey-timeline');
 
-    if (!scene || !stem) return;
+  if (!scene || !path || !timeline) return;
 
-    const timeline = scene.querySelector(".journey-timeline");
-    const cards = timeline
-        ? [...timeline.querySelectorAll(".journey-card")]
-        : [];
+  const cards = [...timeline.querySelectorAll('.journey-card')];
+  const markers = [...scene.querySelectorAll('[data-marker]')];
 
-    const leaves = [...stem.querySelectorAll(".plant-leaf")];
-    const branches = [...stem.querySelectorAll(".plant-branch")];
-    const topShoot = stem.querySelector(".plant-top");
+  const totalLength = path.getTotalLength();
 
-    let ticking = false;
+  const clamp = (value, min = 0, max = 1) =>
+    Math.max(min, Math.min(max, value));
 
-    const clamp = (value, min = 0, max = 1) =>
-        Math.max(min, Math.min(max, value));
+  let ticking = false;
 
-    function updateJourney() {
-        ticking = false;
+  // Position the glowing milestone markers along the curved path.
+  const markerStops = [0.055, 0.235, 0.415, 0.595, 0.775, 0.955];
 
-        const sceneRect = scene.getBoundingClientRect();
-        const stemRect = stem.getBoundingClientRect();
-        const viewportHeight = window.innerHeight;
+  markers.forEach((marker, index) => {
+    const point = path.getPointAtLength(
+      totalLength * markerStops[index]
+    );
 
-        /*
-         * Overall progress:
-         * 0 = journey starts entering viewport
-         * 1 = journey has almost completely passed viewport
-         */
-        const progress = clamp(
-            (viewportHeight - sceneRect.top) /
-            (sceneRect.height + viewportHeight)
-        );
+    marker.setAttribute('cx', point.x);
+    marker.setAttribute('cy', point.y);
+    marker.classList.remove('active');
+  });
 
-        /*
-         * Grow the vine from its bottom towards its top.
-         */
-        const growth = clamp(progress * 1.25);
+  // Initially hide the glowing trail.
+  path.style.strokeDasharray = `${totalLength}`;
+  path.style.strokeDashoffset = `${totalLength}`;
 
-        stem.style.setProperty("--growth", growth);
-        stem.style.setProperty(
-            "--growth-cut",
-            `${(1 - growth) * 100}%`
-        );
+  function updateJourney() {
+    ticking = false;
 
-        /*
-         * Reveal leaves according to their actual vertical
-         * position on the stem, not their array index.
-         */
-        leaves.forEach(leaf => {
-            const leafRect = leaf.getBoundingClientRect();
+    const rect = scene.getBoundingClientRect();
+    const viewport = window.innerHeight;
 
-            const leafPosition = clamp(
-                (stemRect.bottom - leafRect.top - leafRect.height / 2) /
-                stemRect.height
-            );
+    // Progressively draw the path as the visitor scrolls.
+    const progress = clamp(
+      (viewport * 0.72 - rect.top) /
+      (rect.height - viewport * 0.28)
+    );
 
-            const shouldShow = growth >= leafPosition;
+    path.style.strokeDashoffset =
+      `${totalLength * (1 - progress)}`;
 
-            leaf.classList.toggle("visible", shouldShow);
-        });
-
-        /*
-         * Reveal branches at the same physical growth position.
-         */
-        branches.forEach(branch => {
-            const branchRect = branch.getBoundingClientRect();
-
-            const branchPosition = clamp(
-                (stemRect.bottom - branchRect.top - branchRect.height / 2) /
-                stemRect.height
-            );
-
-            branch.classList.toggle(
-                "visible",
-                growth >= branchPosition
-            );
-        });
-
-        /*
-         * Reveal timeline cards based on their position.
-         * Bottom cards appear first as the vine grows upwards.
-         */
-        cards.forEach(card => {
-            const cardRect = card.getBoundingClientRect();
-
-            const cardPosition = clamp(
-                (sceneRect.bottom -
-                    (cardRect.top + cardRect.height / 2)) /
-                sceneRect.height
-            );
-
-            card.classList.toggle(
-                "visible",
-                progress >= cardPosition * 0.85
-            );
-        });
-
-        /*
-         * Reveal the final young shoot.
-         */
-        if (topShoot) {
-            topShoot.classList.toggle("visible", growth >= 0.96);
-        }
-    }
-
-    function requestJourneyUpdate() {
-        if (ticking) return;
-
-        ticking = true;
-        requestAnimationFrame(updateJourney);
-    }
-
-    /*
-     * Reset the animation.
-     */
-    stem.style.setProperty("--growth", "0");
-    stem.style.setProperty("--growth-cut", "100%");
-
-    leaves.forEach(leaf => leaf.classList.remove("visible"));
-    branches.forEach(branch => branch.classList.remove("visible"));
-    cards.forEach(card => card.classList.remove("visible"));
-
-    if (topShoot) topShoot.classList.remove("visible");
-
-    /*
-     * Update when the visitor scrolls or resizes.
-     */
-    window.addEventListener("scroll", requestJourneyUpdate, {
-        passive: true
+    // Activate milestone markers one by one.
+    markers.forEach((marker, index) => {
+      marker.classList.toggle(
+        'active',
+        progress >= markerStops[index] * 0.94
+      );
     });
 
-    window.addEventListener("resize", requestJourneyUpdate);
+    // Reveal the milestone cards in journey order.
+    cards.forEach((card, index) => {
+      const threshold = (index + 0.55) / cards.length;
 
-    requestJourneyUpdate();
+      card.classList.toggle(
+        'visible',
+        progress >= threshold
+      );
+    });
+  }
+
+  function requestUpdate() {
+    if (ticking) return;
+
+    ticking = true;
+    requestAnimationFrame(updateJourney);
+  }
+
+  window.addEventListener('scroll', requestUpdate, {
+    passive: true
+  });
+
+  window.addEventListener('resize', requestUpdate);
+
+  requestUpdate();
 }
   // =========================================================
   // 7. IMAGE LIGHTBOX
@@ -1089,6 +1093,8 @@ function initializeJourney() {
     initializeMobileMenu();
 
     initializeCursorEffects();
+
+    initializeFireflies();
 
     initializeJourney();
 

@@ -3518,3 +3518,33 @@ section > .lbl{
         font-size: 14px;
     }
 }
+
+/* ABOUT SECTION — MOBILE LAYOUT FIX */
+@media (max-width: 768px) {
+
+  #about {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    padding: 70px 20px !important;
+  }
+
+  #about .container,
+  #about .about-content,
+  #about .about-card {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #about p {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+}

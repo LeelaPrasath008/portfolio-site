@@ -7,84 +7,187 @@
 
     <title>Leelaprasath V | Full-Stack & AI Developer</title>
 
-    <meta
-        name="description"
-        content="Leelaprasath V, Computer Science Engineering student at UCEK, building full-stack, backend, cloud, and AI-powered applications."
-    >
-
+    <meta name="description" content="Leelaprasath V, Computer Science Engineering student at UCEK, building full-stack, backend, cloud, and AI-powered applications.">
     <meta name="theme-color" content="#071a12">
 
     <meta property="og:title" content="Leelaprasath V | Portfolio">
-    <meta
-        property="og:description"
-        content="Explore my background, career journey, full-stack, backend, cloud, and AI projects."
-    >
-    <meta
-        property="og:image"
-        content="assets/images/profile/me.png"
-    >
-    <meta
-        property="og:url"
-        content="https://leelaprasath008.github.io/portfolio-website/"
-    >
+    <meta property="og:description" content="Explore my background, career journey, full-stack, backend, cloud, and AI projects.">
+    <meta property="og:image" content="assets/images/profile/me.png">
+    <meta property="og:url" content="https://leelaprasath008.github.io/portfolio-website/">
     <meta property="og:type" content="website">
 
-    <link
-        rel="canonical"
-        href="https://leelaprasath008.github.io/portfolio-website/"
-    >
+    <link rel="canonical" href="https://leelaprasath008.github.io/portfolio-website/">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
 
-
-    <!-- Forest-frame About board and navigation helpers -->
+    <!-- Existing Forest About Board and Navigation Styles -->
     <style>
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
+
         .forest-board {
-            position: relative; width: min(950px, 100%); aspect-ratio: 740 / 480;
-            margin-inline: auto; background: url("assets/images/forest-board.webp") center / 100% 100% no-repeat;
-            display: flex; align-items: center; justify-content: center;
+            position: relative;
+            width: min(950px, 100%);
+            aspect-ratio: 740 / 480;
+            margin-inline: auto;
+            background: url("assets/images/forest-board.webp") center / 100% 100% no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             filter: drop-shadow(0 18px 28px rgba(0,0,0,.42));
         }
+
         .forest-board-content {
-            width: 69%; max-height: 72%; overflow-y: auto; padding: 12px 18px;
-            text-align: center; color: #f2f4d9; scrollbar-width: thin;
+            width: 69%;
+            max-height: 72%;
+            overflow-y: auto;
+            padding: 12px 18px;
+            text-align: center;
+            color: #f2f4d9;
+            scrollbar-width: thin;
             scrollbar-color: #78985e transparent;
         }
-        .about-eyebrow { display:block; margin-bottom:16px; color:#f0dda1; font-size:12px; font-weight:800; letter-spacing:3px; text-shadow:0 2px 5px #183016; }
-        .forest-board-content h2 { margin:0 0 16px; color:#fff8dc; font-family:Georgia,serif; font-size:clamp(23px,3.6vw,42px); line-height:1.12; text-shadow:0 2px 8px rgba(0,0,0,.8); }
-        .forest-board-content p { margin:10px 0; color:#f5f5df; font-size:clamp(11px,1.35vw,15px); line-height:1.6; text-shadow:0 2px 5px rgba(0,0,0,.9); }
-        .about-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin-top:16px; }
-        .about-tags span { padding:6px 10px; border:1px solid rgba(226,239,185,.65); border-radius:20px; background:rgba(20,57,27,.82); color:#f4f6df; font-size:10px; }
-        .about-signature { margin-top:14px; color:#f0dda1; font:italic 12px Georgia,serif; text-shadow:0 2px 5px #183016; }
-        .scroll-to-top { position:fixed; right:25px; bottom:25px; z-index:9999; width:48px; height:48px; display:grid; place-items:center; border:1px solid rgba(190,225,155,.55); border-radius:50%; background:rgba(7,35,19,.92); color:#d8efb4; font-size:25px; text-decoration:none; box-shadow:0 5px 18px rgba(0,0,0,.4); transition:transform .25s, background .25s; }
-        .scroll-to-top:hover { transform:translateY(-4px); background:#28532f; }
-        @media(max-width:600px) {
-            .forest-board { width:100%; aspect-ratio:740 / 480; }
-            .forest-board-content { width:67%; max-height:69%; padding:4px; }
-            .about-eyebrow { font-size:8px; letter-spacing:1.5px; margin-bottom:7px; }
-            .forest-board-content h2 { font-size:clamp(16px,4vw,22px); margin-bottom:6px; }
-            .forest-board-content p { font-size:8px; line-height:1.38; margin:5px 0; }
-            .about-tags { gap:4px; margin-top:7px; }
-            .about-tags span { padding:3px 5px; font-size:7px; }
-            .about-signature { margin-top:6px; font-size:8px; }
-            .scroll-to-top { right:15px; bottom:15px; width:42px; height:42px; }
+
+        .about-eyebrow {
+            display: block;
+            margin-bottom: 16px;
+            color: #f0dda1;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 5px #183016;
         }
-        @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+        .forest-board-content h2 {
+            margin: 0 0 16px;
+            color: #fff8dc;
+            font-family: Georgia, serif;
+            font-size: clamp(23px, 3.6vw, 42px);
+            line-height: 1.12;
+            text-shadow: 0 2px 8px rgba(0,0,0,.8);
+        }
+
+        .forest-board-content p {
+            margin: 10px 0;
+            color: #f5f5df;
+            font-size: clamp(11px, 1.35vw, 15px);
+            line-height: 1.6;
+            text-shadow: 0 2px 5px rgba(0,0,0,.9);
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 16px;
+        }
+
+        .about-tags span {
+            padding: 6px 10px;
+            border: 1px solid rgba(226,239,185,.65);
+            border-radius: 20px;
+            background: rgba(20,57,27,.82);
+            color: #f4f6df;
+            font-size: 10px;
+        }
+
+        .about-signature {
+            margin-top: 14px;
+            color: #f0dda1;
+            font: italic 12px Georgia, serif;
+            text-shadow: 0 2px 5px #183016;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 9999;
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(190,225,155,.55);
+            border-radius: 50%;
+            background: rgba(7,35,19,.92);
+            color: #d8efb4;
+            font-size: 25px;
+            text-decoration: none;
+            box-shadow: 0 5px 18px rgba(0,0,0,.4);
+            transition: transform .25s, background .25s;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-4px);
+            background: #28532f;
+        }
+
+        @media(max-width:600px) {
+            .forest-board {
+                width: 100%;
+                aspect-ratio: 740 / 480;
+            }
+
+            .forest-board-content {
+                width: 67%;
+                max-height: 69%;
+                padding: 4px;
+            }
+
+            .about-eyebrow {
+                font-size: 8px;
+                letter-spacing: 1.5px;
+                margin-bottom: 7px;
+            }
+
+            .forest-board-content h2 {
+                font-size: clamp(16px, 4vw, 22px);
+                margin-bottom: 6px;
+            }
+
+            .forest-board-content p {
+                font-size: 8px;
+                line-height: 1.38;
+                margin: 5px 0;
+            }
+
+            .about-tags {
+                gap: 4px;
+                margin-top: 7px;
+            }
+
+            .about-tags span {
+                padding: 3px 5px;
+                font-size: 7px;
+            }
+
+            .about-signature {
+                margin-top: 6px;
+                font-size: 8px;
+            }
+
+            .scroll-to-top {
+                right: 15px;
+                bottom: 15px;
+                width: 42px;
+                height: 42px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
     </style>
 
     <!-- Structured Data -->
@@ -127,27 +230,19 @@
             <a href="#contact">Contact</a>
         </nav>
 
-        <button
-            class="burger"
-            id="menu"
-            type="button"
+        <button class="burger" id="menu" type="button"
             aria-label="Toggle navigation"
             aria-expanded="false"
-            aria-controls="links"
-        >
+            aria-controls="links">
             <i></i>
             <i></i>
         </button>
 
     </header>
 
-
     <main id="top">
 
-        <!-- =========================================
-             1. HERO
-        ========================================== -->
-
+        <!-- 1. HERO -->
         <section class="hero" aria-label="Introduction">
 
             <div class="hero-t">
@@ -177,70 +272,45 @@
                 </p>
 
                 <div class="cta">
+                    <a class="btn primary" href="#projects">Explore Projects ↗</a>
 
-                    <a class="btn primary" href="#projects">
-                        Explore Projects ↗
-                    </a>
-
-                    <a
-                        class="btn"
-                        href="assets/resume.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                    <a class="btn" href="assets/resume.pdf"
+                        target="_blank" rel="noopener noreferrer">
                         View Resume
                     </a>
 
-                    <a class="btn" href="#contact">
-                        Contact Me
-                    </a>
-
+                    <a class="btn" href="#contact">Contact Me</a>
                 </div>
 
             </div>
-
 
             <div class="hero-p">
-
                 <div class="ring">
-
-                    <img
-                        src="assets/images/profile/me.png"
+                    <img src="assets/images/profile/me.png"
                         alt="Portrait of Leelaprasath V"
-                        width="420"
-                        height="420"
-                        fetchpriority="high"
-                    >
-
+                        width="420" height="420"
+                        fetchpriority="high">
                 </div>
-
             </div>
 
-
-            <!-- Floating technology chips -->
             <div id="floaters" aria-hidden="true"></div>
 
-
-            <!-- Scroll indicator -->
-            <a
-                href="#about"
-                class="scroll-cue"
-                aria-label="Scroll to discover more about me"
-            >
+            <a href="#about" class="scroll-cue"
+                aria-label="Scroll to discover more about me">
                 <span>SCROLL TO DISCOVER</span>
                 <span class="scroll-arrow">↓</span>
             </a>
 
         </section>
 
+        <!-- 2. ABOUT ME -->
+        <section class="about-section" id="about"
+            aria-labelledby="about-title">
 
-        <!-- =========================================
-             2. ABOUT ME — FOREST FRAME
-        ========================================== -->
-
-        <section class="about-section" id="about" aria-labelledby="about-title">
             <div class="forest-board">
-                <div class="forest-board-content">
+
+                <div class="forest-board-content" id="aboutContent">
+
                     <span class="about-eyebrow">✦ A LITTLE ABOUT ME ✦</span>
 
                     <h2 id="about-title">The Person Behind the Code</h2>
@@ -268,20 +338,15 @@
                     <div class="about-signature">
                         Curiosity · Creativity · Continuous Learning
                     </div>
+
                 </div>
+
             </div>
         </section>
 
-
-        <!-- =========================================
-             3. CAREER PATH — GROWING VINE
-        ========================================== -->
-
-        <section
-            id="journey"
-            class="journey-section"
-            aria-label="My career journey"
-        >
+        <!-- 3. CAREER PATH -->
+        <section id="journey" class="journey-section"
+            aria-label="My career journey">
 
             <div class="journey-heading">
 
@@ -304,214 +369,204 @@
 
             </div>
 
-
             <div class="growth-scene">
 
-
-                <!-- Magical winding path: its progress is drawn by main.js -->
+                <!-- Existing Winding Career Path -->
                 <div class="journey-path-layer" aria-hidden="true">
-                    <svg class="journey-path-svg" viewBox="0 0 1000 1600" preserveAspectRatio="none">
+
+                    <svg class="journey-path-svg"
+                        viewBox="0 0 1000 1600"
+                        preserveAspectRatio="none">
+
                         <defs>
-                            <linearGradient id="journeyPathGradient" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#b6e6a0" />
-                                <stop offset="48%" stop-color="#62d8b0" />
-                                <stop offset="100%" stop-color="#e5c77e" />
+                            <linearGradient id="journeyPathGradient"
+                                x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#b6e6a0"/>
+                                <stop offset="48%" stop-color="#62d8b0"/>
+                                <stop offset="100%" stop-color="#e5c77e"/>
                             </linearGradient>
-                            <filter id="journeyPathGlow" x="-80%" y="-30%" width="260%" height="160%">
-                                <feGaussianBlur stdDeviation="12" result="blur" />
-                                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+
+                            <filter id="journeyPathGlow"
+                                x="-80%" y="-30%" width="260%" height="160%">
+                                <feGaussianBlur stdDeviation="12" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
                             </filter>
                         </defs>
-                        <path class="journey-path-halo" d="M500 0 C500 120 330 120 330 260 S670 400 670 540 S330 680 330 820 S670 960 670 1100 S330 1240 330 1380 S500 1480 500 1600" />
-                        <path class="journey-path-base" d="M500 0 C500 120 330 120 330 260 S670 400 670 540 S330 680 330 820 S670 960 670 1100 S330 1240 330 1380 S500 1480 500 1600" />
-                        <path class="journey-path-progress" d="M500 0 C500 120 330 120 330 260 S670 400 670 540 S330 680 330 820 S670 960 670 1100 S330 1240 330 1380 S500 1480 500 1600" />
+
+                        <path class="journey-path-halo"
+                            d="M500 0 C500 120 330 120 330 260 S670 400 670 540 S330 680 330 820 S670 960 670 1100 S330 1240 330 1380 S500 1480 500 1600"/>
+
+                        <path class="journey-path-base"
+                            d="M500 0 C500 120 330 120 330 260 S670 400 670 540 S330 680 330 820 S670 960 670 1100 S330 1240 330 1380 S500 1480 500 1600"/>
+
+                        <path class="journey-path-progress"
+                            d="M500 0 C500 120 330 120 330 260 S670 400 670 540 S330 680 330 820 S670 960 670 1100 S330 1240 330 1380 S500 1480 500 1600"/>
+
                         <g class="journey-path-markers">
-                            <circle cx="500" cy="110" r="35" data-marker="1"/><circle cx="500" cy="380" r="35" data-marker="2"/>
-                            <circle cx="500" cy="650" r="35" data-marker="3"/><circle cx="500" cy="920" r="35" data-marker="4"/>
-                            <circle cx="500" cy="1190" r="35" data-marker="5"/><circle cx="500" cy="1480" r="35" data-marker="6"/>
+                            <circle cx="500" cy="110" r="35" data-marker="1"/>
+                            <circle cx="500" cy="380" r="35" data-marker="2"/>
+                            <circle cx="500" cy="650" r="35" data-marker="3"/>
+                            <circle cx="500" cy="920" r="35" data-marker="4"/>
+                            <circle cx="500" cy="1190" r="35" data-marker="5"/>
+                            <circle cx="500" cy="1480" r="35" data-marker="6"/>
                         </g>
+
                     </svg>
                 </div>
 
-                <!-- Career Milestones -->
-                <div class="journey-timeline">
+                <!-- Career Milestones Container -->
+                <div class="journey-timeline" id="journeyTimeline">
 
+                    <!-- Existing milestones retained as fallback.
+                         The future career renderer will replace these
+                         using data/career.json. -->
 
-                    <!-- STAGE 1 — SCHOOL -->
-                    
-<article class="journey-card" data-stage="1">
-  <div class="journey-number">01</div>
-  <div class="journey-date">2023 – 2025</div>
-  <div class="journey-icon">🎓</div>
-  <h3>School Education</h3>
-  <div class="journey-category">T.J.S. Public School [CBSE]</div>
-  <p>Completed higher secondary education with strong academic performance.</p>
-  <div class="journey-tags">
-    <span>Class 10 · 96.4%</span>
-    <span>Class 12 · 92.2%</span>
-  </div>
-  <div class="journey-detail">Class 10: 2023 · Class 12: 2025</div>
-</article>
+                    <article class="journey-card" data-stage="1">
+                        <div class="journey-number">01</div>
+                        <div class="journey-date">2023 – 2025</div>
+                        <div class="journey-icon">🎓</div>
+                        <h3>School Education</h3>
+                        <div class="journey-category">T.J.S. Public School [CBSE]</div>
+                        <p>Completed higher secondary education with strong academic performance.</p>
+                        <div class="journey-tags">
+                            <span>Class 10 · 96.4%</span>
+                            <span>Class 12 · 92.2%</span>
+                        </div>
+                        <div class="journey-detail">Class 10: 2023 · Class 12: 2025</div>
+                    </article>
 
-<article class="journey-card" data-stage="2">
-  <div class="journey-number">02</div>
-  <div class="journey-date">2025 – 2029</div>
-  <div class="journey-icon">🏛️</div>
-  <h3>Undergraduate Education</h3>
-  <div class="journey-category">University College of Engineering, Kancheepuram</div>
-  <p>B.E. Computer Science and Engineering. Currently pursuing second year.</p>
-  <div class="journey-tags">
-    <span>Computer Science</span>
-    <span>Undergraduate</span>
-  </div>
-  <div class="journey-detail">Expected graduation: 2029</div>
-</article>
+                    <article class="journey-card" data-stage="2">
+                        <div class="journey-number">02</div>
+                        <div class="journey-date">2025 – 2029</div>
+                        <div class="journey-icon">🏛️</div>
+                        <h3>Undergraduate Education</h3>
+                        <div class="journey-category">University College of Engineering, Kancheepuram</div>
+                        <p>B.E. Computer Science and Engineering. Currently pursuing second year.</p>
+                        <div class="journey-tags">
+                            <span>Computer Science</span>
+                            <span>Undergraduate</span>
+                        </div>
+                        <div class="journey-detail">Expected graduation: 2029</div>
+                    </article>
 
-<article class="journey-card" data-stage="3">
-  <div class="journey-number">03</div>
-  <div class="journey-date">2026</div>
-  <div class="journey-icon">💻</div>
-  <h3>Backend Development Intern</h3>
-  <div class="journey-category">CodeAlpha</div>
-  <p>Worked on backend development using Python, Flask, Django, REST APIs and SQLite.</p>
-  <div class="journey-tags">
-    <span>Python</span>
-    <span>Flask</span>
-    <span>Django</span>
-  </div>
-  <div class="journey-detail">Practical backend application development</div>
-</article>
+                    <article class="journey-card" data-stage="3">
+                        <div class="journey-number">03</div>
+                        <div class="journey-date">2026</div>
+                        <div class="journey-icon">💻</div>
+                        <h3>Backend Development Intern</h3>
+                        <div class="journey-category">CodeAlpha</div>
+                        <p>Worked on backend development using Python, Flask, Django, REST APIs and SQLite.</p>
+                        <div class="journey-tags">
+                            <span>Python</span>
+                            <span>Flask</span>
+                            <span>Django</span>
+                        </div>
+                        <div class="journey-detail">Practical backend application development</div>
+                    </article>
 
-<article class="journey-card" data-stage="4">
-  <div class="journey-number">04</div>
-  <div class="journey-date">2026</div>
-  <div class="journey-icon">📊</div>
-  <h3>Full Stack Development Intern</h3>
-  <div class="journey-category">Elevance Skills</div>
-  <p>Completed practical full stack development tasks involving web development and database management.</p>
-  <div class="journey-tags">
-    <span>HTML</span>
-    <span>CSS</span>
-    <span>JavaScript</span>
-    <span>Django</span>
-  </div>
-  <div class="journey-detail">Built Book My Show Application <br>using Django and SQLite</div>
-  </div>
-</article>
+                    <article class="journey-card" data-stage="4">
+                        <div class="journey-number">04</div>
+                        <div class="journey-date">2026</div>
+                        <div class="journey-icon">📊</div>
+                        <h3>Full Stack Development Intern</h3>
+                        <div class="journey-category">Elevance Skills</div>
+                        <p>Completed practical full stack development tasks involving web development and database management.</p>
+                        <div class="journey-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>Django</span>
+                        </div>
+                        <div class="journey-detail">Built Book My Show Application using Django and SQLite</div>
+                    </article>
 
-<article class="journey-card" data-stage="5">
-  <div class="journey-number">05</div>
-  <div class="journey-date">2026</div>
-  <div class="journey-icon">🤖</div>
-  <h3>MERN Stack Development Intern</h3>
-  <div class="journey-category">Emertxe Information Technologies</div>
-  <div class="journey-detail">Built Homely Hub a MERN Stack application <br>using React, Node.js,<br> Express, and MongoDB</div>
-</article>
+                    <article class="journey-card" data-stage="5">
+                        <div class="journey-number">05</div>
+                        <div class="journey-date">2026</div>
+                        <div class="journey-icon">🤖</div>
+                        <h3>MERN Stack Development Intern</h3>
+                        <div class="journey-category">Emertxe Information Technologies</div>
+                        <p>Built Homely Hub, a MERN Stack application using React, Node.js, Express, and MongoDB.</p>
+                        <div class="journey-tags">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                        </div>
+                    </article>
 
-<article class="journey-card" data-stage="6">
-  <div class="journey-number">06</div>
-  <div class="journey-date">2026</div>
-  <div class="journey-icon">🤖</div>
-  <h3>Agentic AI Training</h3>
-  <div class="journey-category">Future Agents</div>
-  <p>Explored AI automation and built practical agents for email and LinkedIn workflows.</p>
-  <div class="journey-tags">
-    <span>AI Agents</span>
-    <span>Automation</span>
-    <span>Voice AI</span>
-  </div>
-  <div class="journey-detail">Explored email, LinkedIn, WhatsApp and voice agents</div>
-</article>
+                    <article class="journey-card" data-stage="6">
+                        <div class="journey-number">06</div>
+                        <div class="journey-date">2026</div>
+                        <div class="journey-icon">🤖</div>
+                        <h3>Agentic AI Training</h3>
+                        <div class="journey-category">Future Agents</div>
+                        <p>Explored AI automation and built practical agents for email and LinkedIn workflows.</p>
+                        <div class="journey-tags">
+                            <span>AI Agents</span>
+                            <span>Automation</span>
+                            <span>Voice AI</span>
+                        </div>
+                        <div class="journey-detail">Explored email, LinkedIn, WhatsApp and voice agents</div>
+                    </article>
 
-<article class="journey-card" data-stage="7">
-  <div class="journey-number">07</div>
-  <div class="journey-date">2026</div>
-  <div class="journey-icon">🧠</div>
-  <h3>Data Science & AI Intern</h3>
-  <div class="journey-category">InternCircle</div>
-  <p>Working on practical data science and AI projects, beginning with exploratory data analysis.</p>
-  <div class="journey-tags">
-    <span>Data Science</span>
-    <span>AI</span>
-    <span>Google Colab</span>
-  </div>
-  <div class="journey-detail">Project-based learning and implementation</div>
-</article>
+                    <article class="journey-card" data-stage="7">
+                        <div class="journey-number">07</div>
+                        <div class="journey-date">2026</div>
+                        <div class="journey-icon">🧠</div>
+                        <h3>Data Science & AI Intern</h3>
+                        <div class="journey-category">InternCircle</div>
+                        <p>Working on practical data science and AI projects, beginning with exploratory data analysis.</p>
+                        <div class="journey-tags">
+                            <span>Data Science</span>
+                            <span>AI</span>
+                            <span>Google Colab</span>
+                        </div>
+                        <div class="journey-detail">Project-based learning and implementation</div>
+                    </article>
+
+                </div>
 
             </div>
 
-
             <div class="journey-ending" id="journey-end" tabindex="-1">
-
                 <span class="ending-star">✦</span>
-
                 <h3>Not the destination.</h3>
-
-                <p>
-                    Just another milestone in a journey
-                    that has only begun.
-                </p>
-
+                <p>Just another milestone in a journey that has only begun.</p>
             </div>
 
         </section>
 
-
-        <!-- =========================================
-             4. TECHNOLOGY MARQUEE
-        ========================================== -->
-
+        <!-- 4. TECHNOLOGY MARQUEE -->
         <div class="marquee" aria-hidden="true">
             <div id="mq"></div>
         </div>
 
-
-        <!-- =========================================
-             5. SKILLS
-        ========================================== -->
-
+        <!-- 5. SKILLS -->
         <section id="skills">
-
             <p class="lbl">03 — SKILLS</p>
-
             <div id="skillGrid"></div>
-
         </section>
 
-
-        <!-- =========================================
-             6. EXPERIENCE
-        ========================================== -->
-
+        <!-- 6. EXPERIENCE -->
         <section id="experience">
-
             <p class="lbl">04 — EXPERIENCE</p>
-
             <div id="expList"></div>
-
         </section>
 
-
-        <!-- =========================================
-             7. PROJECTS
-        ========================================== -->
-
+        <!-- 7. PROJECTS -->
         <section id="projects">
-
             <p class="lbl">05 — PROJECTS</p>
-
             <div class="cards" id="projList"></div>
-
         </section>
 
-
-        <!-- =========================================
-             8. CERTIFICATIONS
-        ========================================== -->
-
+        <!-- 8. CERTIFICATIONS -->
         <section id="certs" class="certifications-section">
 
             <p class="lbl">06 — CERTIFICATIONS</p>
+
             <div class="cert-heading">
                 <div>
                     <h2>My Certificate Collection</h2>
@@ -520,30 +575,33 @@
                 <span class="cert-total-note">A collection of learning milestones</span>
             </div>
 
-            <div class="cert-category-grid" id="certCategories" aria-label="Certificate categories"></div>
+            <div class="cert-category-grid"
+                id="certCategories"
+                aria-label="Certificate categories">
+            </div>
 
             <div class="cert-collection-view" id="certCollectionView" hidden>
+
                 <button class="cert-back-button" id="certBack" type="button">
                     <span aria-hidden="true">←</span> All collections
                 </button>
+
                 <div class="cert-collection-heading">
                     <div>
                         <p class="cert-collection-kicker">SELECTED COLLECTION</p>
                         <h3 id="certCollectionTitle"></h3>
                         <p id="certCollectionDescription"></p>
                     </div>
+
                     <span class="cert-collection-count" id="certCollectionCount"></span>
                 </div>
-                <div class="cards sm cert-grid" id="certList"></div>
-            </div>
 
+                <div class="cards sm cert-grid" id="certList"></div>
+
+            </div>
         </section>
 
-
-        <!-- =========================================
-             9. GITHUB
-        ========================================== -->
-
+        <!-- 9. GITHUB -->
         <section id="github">
 
             <p class="lbl">07 — GITHUB</p>
@@ -552,56 +610,39 @@
 
                 <div class="gh-top">
 
-                    <img
-                        id="ghAvatar"
+                    <img id="ghAvatar"
                         alt="GitHub profile avatar"
-                        width="64"
-                        height="64"
-                        loading="lazy"
-                        hidden
-                    >
+                        width="64" height="64"
+                        loading="lazy" hidden>
 
                     <div>
-
-                        <a
-                            id="ghName"
+                        <a id="ghName"
                             href="https://github.com/LeelaPrasath008"
                             target="_blank"
-                            rel="noopener noreferrer"
-                        >
+                            rel="noopener noreferrer">
                             @LeelaPrasath008
                         </a>
 
                         <p id="ghMeta" class="mut">
                             Loading GitHub profile…
                         </p>
-
                     </div>
 
                 </div>
-
 
                 <div id="ghLangs" class="chips"></div>
 
                 <div id="ghRepos" class="cards sm"></div>
 
-
-                <img
-                    class="chart"
+                <img class="chart"
                     loading="lazy"
                     alt="GitHub contribution activity graph"
-                    src="https://ghchart.rshah.org/ff7a3d/LeelaPrasath008"
-                >
+                    src="https://ghchart.rshah.org/ff7a3d/LeelaPrasath008">
 
             </div>
-
         </section>
 
-
-        <!-- =========================================
-             10. CONTACT
-        ========================================== -->
-
+        <!-- 10. CONTACT -->
         <section id="contact">
 
             <p class="lbl">08 — CONTACT</p>
@@ -611,79 +652,59 @@
                 something <em>together.</em>
             </h2>
 
-
             <form class="box" id="form">
 
                 <label for="contactName">
                     Name
-
-                    <input
-                        id="contactName"
+                    <input id="contactName"
                         type="text"
                         name="n"
                         autocomplete="name"
-                        required
-                    >
+                        required>
                 </label>
-
 
                 <label for="contactEmail">
                     Email
-
-                    <input
-                        id="contactEmail"
+                    <input id="contactEmail"
                         type="email"
                         name="e"
                         autocomplete="email"
-                        required
-                    >
+                        required>
                 </label>
-
 
                 <label for="contactMessage">
                     Message
-
-                    <textarea
-                        id="contactMessage"
+                    <textarea id="contactMessage"
                         name="m"
                         rows="4"
-                        required
-                    ></textarea>
+                        required></textarea>
                 </label>
-
 
                 <button class="btn primary" type="submit">
                     Send Message
                 </button>
 
-
-                <p
-                    id="formMsg"
-                    class="mut"
+                <p id="formMsg" class="mut"
                     role="status"
-                    aria-live="polite"
-                ></p>
+                    aria-live="polite"></p>
 
             </form>
-
         </section>
 
     </main>
 
+    <!-- Return to Top -->
+    <a class="scroll-to-top"
+        id="scrollToTop"
+        href="#top"
+        aria-label="Scroll back to top"
+        title="Back to top">↑</a>
 
-    <!-- Floating return-to-top control -->
-    <a class="scroll-to-top" id="scrollToTop" href="#top" aria-label="Scroll back to top" title="Back to top">↑</a>
-
-
-    <!-- =========================================
-         FOOTER
-    ========================================== -->
-
+    <!-- Footer -->
     <footer>
         © <span id="yr"></span> Leelaprasath V
         · Built with HTML, CSS &amp; JavaScript
     </footer>
-
 
     <!-- Main JavaScript -->
     <script src="js/main.js" defer></script>

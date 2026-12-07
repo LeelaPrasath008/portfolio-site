@@ -1,0 +1,87 @@
+
+[
+  {
+    "id": "school",
+    "type": "education",
+    "title": "School Education",
+    "period": "2023–2025",
+    "organization": "T.J.S. Public School",
+    "subtitle": "CBSE",
+    "highlights": [
+      "Class 10: 96.4%",
+      "Class 12: 92.2%"
+    ]
+  },
+  {
+    "id": "undergraduate",
+    "type": "education",
+    "title": "Undergraduate Education",
+    "period": "2025–2029",
+    "organization": "University College of Engineering, Kancheepuram",
+    "subtitle": "B.E. Computer Science and Engineering",
+    "highlights": [
+      "Currently pursuing second year",
+      "Expected graduation: 2029"
+    ]
+  },
+  {
+    "id": "codealpha",
+    "type": "internship",
+    "title": "Backend Development Intern",
+    "period": "2026",
+    "organization": "CodeAlpha",
+    "subtitle": "Backend Development",
+    "highlights": [
+      "Worked with Python, Flask and Django",
+      "Explored REST APIs and SQLite"
+    ]
+  },
+  {
+    "id": "elevance",
+    "type": "internship",
+    "title": "Full Stack Development Intern",
+    "period": "2026",
+    "organization": "Elevance Skills",
+    "subtitle": "Full Stack Development",
+    "highlights": [
+      "Worked with HTML, CSS, JavaScript and Django",
+      "Developed a Book My Show application using Django and SQLite"
+    ]
+  },
+  {
+    "id": "emertxe",
+    "type": "internship",
+    "title": "MERN Stack Development Intern",
+    "period": "2026",
+    "organization": "Emertxe Information Technologies",
+    "subtitle": "MERN Stack Development",
+    "highlights": [
+      "Worked on the Homely Hub project",
+      "Explored React, Node.js, Express and MongoDB"
+    ]
+  },
+  {
+    "id": "future-agents",
+    "type": "training",
+    "title": "Agentic AI Training",
+    "period": "2026",
+    "organization": "Future Agents",
+    "subtitle": "AI Automation and Agentic Systems",
+    "highlights": [
+      "Built email and LinkedIn post agents",
+      "Learned WhatsApp and voice agent workflows"
+    ]
+  },
+  {
+    "id": "interncircle",
+    "type": "internship",
+    "title": "Data Science & AI Intern",
+    "period": "2026",
+    "organization": "InternCircle",
+    "subtitle": "Data Science and Artificial Intelligence",
+    "highlights": [
+      "Project-based learning in Data Science and AI",
+      "Practicing exploratory data analysis using Google Colab"
+    ]
+  }
+]

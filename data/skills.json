@@ -1,1 +1,48 @@
-{"Languages":["C","C++","Java","Python","JavaScript"],"Web":["HTML","CSS","React","Node.js","Express.js","Django"],"Backend":["Flask","Spring Boot","REST APIs"],"Databases":["MySQL","MongoDB","SQLite"],"Cloud":["AWS","Google Cloud"],"AI":["Gemini","RAG","Prompt Engineering","Machine Learning","AI Automation"]}
+
+{
+  "Programming Languages": [
+    "C",
+    "C++",
+    "Java",
+    "Python",
+    "JavaScript"
+  ],
+  "Web Development": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "Express.js",
+    "Django",
+    "Flask"
+  ],
+  "Databases": [
+    "MySQL",
+    "SQLite",
+    "MongoDB",
+    "Firebase Firestore"
+  ],
+  "Cloud & Tools": [
+    "AWS",
+    "Git",
+    "GitHub",
+    "VS Code",
+    "Google Colab",
+    "XAMPP"
+  ],
+  "AI & Data Science": [
+    "Generative AI",
+    "RAG",
+    "Gemini",
+    "Machine Learning",
+    "Pandas",
+    "Scikit-learn"
+  ],
+  "Core Concepts": [
+    "Object-Oriented Programming",
+    "Data Structures",
+    "REST APIs",
+    "Database Management Systems"
+  ]
+}

@@ -304,24 +304,69 @@
       }
     };
 
-    function loadCertificateImages(root = certificateGrid) {
-      if (!root) return;
+    
+async function loadCertificateImages(root = certificateGrid) {
+  if (!root) return;
 
-      $$(".cert-image", root).forEach(async element => {
-        if (element.dataset.imageLoading === "true") return;
-        element.dataset.imageLoading = "true";
+  const elements = $$(".cert-image", root);
 
-        const url = await findImg("certificates", element.dataset.id);
-        if (!url || !element.isConnected) return;
+  for (const element of elements) {
+    if (element.dataset.imageLoading === "true") continue;
 
-        const img = document.createElement("img");
-        img.src = url;
-        img.alt = element.dataset.a || "Certificate";
-        img.loading = "lazy";
-        img.decoding = "async";
-        element.replaceChildren(img);
-      });
+    element.dataset.imageLoading = "true";
+
+    const id = element.dataset.id;
+    const title = element.dataset.a || "Certificate";
+
+    if (!id) continue;
+
+    const url = await findImg("certificates", id);
+
+    // The card may have been removed while the image was loading.
+    if (!element.isConnected) continue;
+
+    if (!url) {
+      element.classList.add("cert-image-missing");
+      element.setAttribute(
+        "aria-label",
+        `${title} image is unavailable`
+      );
+
+      element.replaceChildren();
+
+      const placeholder = document.createElement("span");
+      placeholder.className = "cert-placeholder";
+      placeholder.textContent = "Image unavailable";
+
+      element.append(placeholder);
+      continue;
     }
+
+    const img = document.createElement("img");
+
+    img.src = url;
+    img.alt = title;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    img.onerror = () => {
+      if (!element.isConnected) return;
+
+      element.classList.add("cert-image-missing");
+      element.replaceChildren();
+
+      const placeholder = document.createElement("span");
+      placeholder.className = "cert-placeholder";
+      placeholder.textContent = "Image unavailable";
+
+      element.append(placeholder);
+    };
+
+    element.replaceChildren(img);
+    element.classList.add("cert-image-loaded");
+  }
+}
+
 
     function showCertificateCategory(categoryKey) {
       const category = certificateCategories[categoryKey];
@@ -406,7 +451,7 @@
     // PROJECT AND CERTIFICATE IMAGES
     // -------------------------------------------------------
 
-    $$(".card .img").forEach(async element => {
+    $$(".card .img[data-f='projects']").forEach(async element => {
 
       const url = await findImg(
         element.dataset.f,
@@ -668,43 +713,51 @@ function initializeFireflies() {
 function initializeJourney() {
   const scene = document.querySelector(".growth-scene");
   const path = scene?.querySelector(".journey-path-progress");
-  const cards = [
-    ...(scene?.querySelectorAll(".journey-card") || [])
-  ];
-  const markers = [
-    ...(scene?.querySelectorAll("[data-marker]") || [])
-  ];
+  const cards = [...(scene?.querySelectorAll(".journey-card") || [])];
+  const markers = [...(scene?.querySelectorAll("[data-marker]") || [])];
 
   if (!scene || !path || !cards.length) return;
 
+  // The milestone count comes from the actual HTML cards. This keeps
+  // every card inside the scene, whether there are 4, 7, or 12 items.
   const totalLength = path.getTotalLength();
+  const count = cards.length;
+  const firstProgress = count === 1 ? 0.5 : 0.045;
+  const lastProgress = count === 1 ? 0.5 : 0.955;
+  const positions = cards.map((_, index) =>
+    count === 1
+      ? 0.5
+      : firstProgress + (index / (count - 1)) * (lastProgress - firstProgress)
+  );
 
-  const positions = [
-    0.055, 0.235, 0.415,
-    0.595, 0.775, 0.955
-  ];
-
-  // Alternating left and right placement.
+  // Place cards in alternating rails and distribute them evenly from
+  // the top to the bottom of the existing winding path.
   cards.forEach((card, index) => {
+    const verticalPosition = count === 1
+      ? 50
+      : 5 + (index / (count - 1)) * 90;
+
     card.style.left = index % 2 === 0 ? "25%" : "75%";
-    card.style.top = `${7 + index * 17.2}%`;
+    card.style.top = `${verticalPosition}%`;
+    card.style.zIndex = String(10 + index);
   });
 
-  // Place the six glowing markers on the central trail.
+  // The stylesheet currently hides the small SVG markers. If they are
+  // enabled later, position as many as are actually present.
   markers.forEach((marker, index) => {
-    const point = path.getPointAtLength(
-      totalLength * positions[index]
-    );
-
+    const progressPosition = positions[
+      Math.min(index, positions.length - 1)
+    ];
+    const point = path.getPointAtLength(totalLength * progressPosition);
     marker.setAttribute("cx", point.x);
     marker.setAttribute("cy", point.y);
   });
 
-  path.style.strokeDasharray = totalLength;
-  path.style.strokeDashoffset = totalLength;
+  path.style.strokeDasharray = String(totalLength);
+  path.style.strokeDashoffset = String(totalLength);
 
-  const clamp = (v, min = 0, max = 1) =>
-    Math.max(min, Math.min(max, v));
+  const clamp = (value, min = 0, max = 1) =>
+    Math.max(min, Math.min(max, value));
 
   let ticking = false;
 
@@ -712,33 +765,32 @@ function initializeJourney() {
     ticking = false;
 
     const rect = scene.getBoundingClientRect();
-
-    const progress = clamp(
-      (window.innerHeight * 0.75 - rect.top) /
-      (rect.height - window.innerHeight * 0.25)
+    const availableDistance = Math.max(
+      1,
+      rect.height - window.innerHeight * 0.25
     );
 
-    // Draw the magical trail progressively.
-    path.style.strokeDashoffset =
-      totalLength * (1 - progress);
+    const progress = clamp(
+      (window.innerHeight * 0.75 - rect.top) / availableDistance
+    );
+
+    path.style.strokeDashoffset = String(totalLength * (1 - progress));
 
     cards.forEach((card, index) => {
       const active = progress >= positions[index];
+      const isCurrent = active && (
+        index === cards.length - 1 ||
+        progress < positions[index + 1]
+      );
 
       card.classList.toggle("visible", active);
-
-      card.classList.toggle(
-        "active",
-        active &&
-        (index === cards.length - 1 ||
-         progress < positions[index + 1])
-      );
+      card.classList.toggle("active", isCurrent);
     });
 
     markers.forEach((marker, index) => {
       marker.classList.toggle(
         "active",
-        progress >= positions[index]
+        progress >= positions[Math.min(index, positions.length - 1)]
       );
     });
   }
@@ -749,12 +801,8 @@ function initializeJourney() {
     requestAnimationFrame(updateJourney);
   }
 
-  window.addEventListener("scroll", requestUpdate, {
-    passive: true
-  });
-
+  window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", requestUpdate);
-
   requestUpdate();
 }
 

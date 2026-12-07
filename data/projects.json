@@ -1,8 +1,59 @@
+
 [
-{"id":"agentsphere","title":"AgentSphere","desc":"AI multi-agent collaboration platform for software development, built with Spring Boot, MySQL and Gemini AI.","tech":["Spring Boot","MySQL","Gemini"],"github":"https://github.com/LeelaPrasath008","demo":""},
-{"id":"careerforge-ai","title":"CareerForge AI","desc":"AI-powered career guidance platform.","tech":["AI"],"github":"https://github.com/LeelaPrasath008","demo":""},
-{"id":"cardio-rag","title":"Cardio RAG Assistant","desc":"Healthcare chatbot using retrieval-augmented generation with BioMistral and PubMedBERT.","tech":["RAG","BioMistral","PubMedBERT"],"github":"https://github.com/LeelaPrasath008","demo":""},
-{"id":"homelyhub","title":"HomelyHub","desc":"Full-stack property booking platform with REST APIs, authentication and a responsive React interface.","tech":["MongoDB","Express","React","Node.js"],"github":"https://github.com/LeelaPrasath008","demo":""},
-{"id":"banking-information-system","title":"Banking Information System","desc":"Java application with account management, deposits, withdrawals, balance inquiry and file storage.","tech":["Java","OOP","File Handling"],"github":"https://github.com/LeelaPrasath008","demo":""},
-{"id":"cinema-ticket-booking","title":"Cinema Ticket Booking System","desc":"C++ application for movie ticket booking and seat management.","tech":["C++"],"github":"https://github.com/LeelaPrasath008","demo":""}
+  {
+    "id": "cinema-ticket-booking",
+    "title": "Cinema Ticket Booking System",
+    "desc": "A C++ application developed to practice object-oriented programming through a cinema ticket booking workflow.",
+    "tech": ["C++", "OOP"],
+    "github": "https://github.com/LeelaPrasath008",
+    "demo": ""
+  },
+  {
+    "id": "cardio-rag-assistant",
+    "title": "Cardio RAG Assistant",
+    "desc": "A retrieval-augmented generation assistant that answers heart-health questions using a supplied medical PDF as its knowledge source.",
+    "tech": ["Python", "Google Colab", "BioMistral", "PubMedBERT", "RAG"],
+    "github": "https://github.com/LeelaPrasath008/cardio-rag-assistant.git",
+    "demo": ""
+  },
+  {
+    "id": "careerforge-ai",
+    "title": "CareerForge AI",
+    "desc": "An AI-powered career application built with Google AI Studio, Gemini and Firebase services.",
+    "tech": ["Google AI Studio", "Gemini", "Firebase Auth", "Firestore"],
+    "github": "https://github.com/LeelaPrasath008/careerforge-ai.git",
+    "demo": ""
+  },
+  {
+    "id": "java-banking-system",
+    "title": "Java Banking Information System",
+    "desc": "A Core Java desktop banking application with a Swing interface and file-based account storage.",
+    "tech": ["Java", "Swing", "File Handling"],
+    "github": "https://github.com/LeelaPrasath008/Core-Java-Banking-System",
+    "demo": ""
+  },
+  {
+    "id": "homelyhub",
+    "title": "HomelyHub",
+    "desc": "A MERN stack project developed as part of full-stack development internship work.",
+    "tech": ["MongoDB", "Express.js", "React", "Node.js"],
+    "github": "https://github.com/LeelaPrasath008/homelyhub-wsa-internship.git",
+    "demo": "https://homelyhubb8.netlify.app/"
+  },
+  {
+    "id": "agentsphere",
+    "title": "AgentSphere",
+    "desc": "An AI multi-agent application exploring coordinated Manager, Backend, Frontend and QA agent workflows.",
+    "tech": ["Java", "Spring Boot", "MySQL", "Gemini"],
+    "github": "https://github.com/LeelaPrasath008/AgentSphere.git",
+    "demo": ""
+  },
+  {
+    "id": "airwise",
+    "title": "AirWise",
+    "desc": "An AI-powered urban air quality assistant helping families and communities navigate pollution through personalized daily routines, indoor air quality guidance, sustainable choices, and real-time AQI insights.",
+    "tech": ["TypeScript", "Gemini"],
+    "github": "https://github.com/LeelaPrasath008/airwise-urban-air-quality-assistant.git",
+    "demo": "https://airwise-urban-air-quality-assistant.onrender.com/"
+  }
 ]

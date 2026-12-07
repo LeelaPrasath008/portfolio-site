@@ -1,3 +1,4 @@
+
 [
   {
     "id": "aws-cloud-quest",
@@ -124,5 +125,11 @@
     "title": "AI in Action Job Simulation",
     "issuer": "Vista",
     "category": "simulation"
+  },
+  {
+    "id": "java_foundation_certification",
+    "title": "Java Foundation Certification",
+    "issuer": "Infosys Springboard",
+    "category": "software"
   }
 ]

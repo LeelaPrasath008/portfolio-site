@@ -3548,3 +3548,106 @@ section > .lbl{
   }
 
 }
+
+/* =========================================
+   PORTFOLIO SEARCH & FILTER
+========================================= */
+
+.portfolio-filter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 22px 0 26px;
+}
+
+.filter-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 220px;
+    padding: 0 16px;
+    min-height: 48px;
+    border: 1px solid var(--border, rgba(255,255,255,.15));
+    border-radius: 12px;
+    background: var(--surface, rgba(255,255,255,.04));
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.filter-search:focus-within {
+    border-color: var(--accent, #8b7cff);
+    box-shadow: 0 0 0 3px rgba(139,124,255,.12);
+}
+
+.filter-search span {
+    font-size: 23px;
+    opacity: .65;
+}
+
+.filter-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+}
+
+.filter-search input::placeholder {
+    color: inherit;
+    opacity: .5;
+}
+
+.portfolio-filter select {
+    min-height: 48px;
+    min-width: 175px;
+    padding: 0 38px 0 14px;
+    border: 1px solid var(--border, rgba(255,255,255,.15));
+    border-radius: 12px;
+    background: var(--surface, rgba(255,255,255,.04));
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.portfolio-filter select:focus {
+    border-color: var(--accent, #8b7cff);
+}
+
+.portfolio-filter select option {
+    background: #171717;
+    color: white;
+}
+
+.filter-empty {
+    padding: 24px 12px;
+    text-align: center;
+    opacity: .65;
+    font-size: 14px;
+}
+
+.filter-empty[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .portfolio-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-search,
+    .portfolio-filter select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+/* Ensure search and category filters can hide elements */
+[hidden] {
+    display: none !important;
+}

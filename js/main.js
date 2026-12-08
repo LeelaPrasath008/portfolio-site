@@ -95,20 +95,22 @@
 
     if (skills && $("#skillGrid")) {
 
-      $("#skillGrid").innerHTML =
-        Object.entries(skills).map(([category, items]) => `
-          <div class="sk rv">
-            <h3>${esc(category)}</h3>
+     
+$("#skillGrid").innerHTML =
+    Object.entries(skills).map(([category, items]) => `
+      <div class="sk rv" data-category="${esc(category)}">
+        <h3>${esc(category)}</h3>
 
-            <div class="chips">
-              ${items.map((skill, index) => `
-                <span style="--i:${index}">
-                  ${esc(skill)}
-                </span>
-              `).join("")}
-            </div>
-          </div>
-        `).join("");
+        <div class="chips">
+          ${items.map((skill, index) => `
+            <span style="--i:${index}">
+              ${esc(skill)}
+            </span>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+
 
 
       const technologies = [
@@ -198,7 +200,7 @@
 
       $("#projList").innerHTML =
         projects.map(project => `
-          <article class="card rv">
+  <article class="card rv" data-category="${esc(project.category || "Other")}">
 
             <div
               class="img"
@@ -1189,3 +1191,116 @@ function initializeJourney() {
   }
 
 })();
+
+/* =========================================
+   SKILLS & PROJECTS SEARCH AND FILTER
+========================================= */
+
+function initializePortfolioFilters() {
+
+    function setupFilter(config) {
+        const container = document.getElementById(config.container);
+        const searchInput = document.getElementById(config.search);
+        const categorySelect = document.getElementById(config.category);
+        const emptyMessage = document.getElementById(config.empty);
+
+        if (!container || !searchInput || !categorySelect) return;
+
+        function getCards() {
+            return Array.from(container.children).filter(
+                element => element.nodeType === 1
+            );
+        }
+
+        function populateCategories() {
+            const categories = [
+                ...new Set(
+                    getCards()
+                        .map(card => card.dataset.category?.trim())
+                        .filter(Boolean)
+                )
+            ].sort((a, b) => a.localeCompare(b));
+
+            categorySelect.innerHTML =
+                '<option value="all">All Categories</option>';
+
+            categories.forEach(category => {
+                const option = document.createElement("option");
+                option.value = category.toLowerCase();
+                option.textContent = category;
+                categorySelect.appendChild(option);
+            });
+        }
+
+        function applyFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            const selectedCategory = categorySelect.value.toLowerCase();
+
+            let visibleCount = 0;
+
+            getCards().forEach(card => {
+                const searchableText = card.textContent.toLowerCase();
+                const cardCategory =
+                    (card.dataset.category || "").toLowerCase();
+
+                const matchesSearch = searchableText.includes(query);
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    cardCategory === selectedCategory;
+
+                const visible = matchesSearch && matchesCategory;
+
+                card.hidden = !visible;
+
+                if (visible) visibleCount++;
+            });
+
+            if (emptyMessage) {
+                emptyMessage.hidden = visibleCount !== 0;
+            }
+        }
+
+        searchInput.addEventListener("input", applyFilters);
+        categorySelect.addEventListener("change", applyFilters);
+
+        // Rebuild categories after the existing renderer loads cards.
+        populateCategories();
+        applyFilters();
+
+        // Refresh filters when the existing section renders new cards.
+        const observer = new MutationObserver(() => {
+            const previousValue = categorySelect.value;
+            populateCategories();
+
+            if (
+                [...categorySelect.options].some(
+                    option => option.value === previousValue
+                )
+            ) {
+                categorySelect.value = previousValue;
+            }
+
+            applyFilters();
+        });
+
+        observer.observe(container, { childList: true });
+    }
+
+    setupFilter({
+        container: "skillGrid",
+        search: "skillSearch",
+        category: "skillCategory",
+        empty: "skillEmpty"
+    });
+
+    setupFilter({
+        container: "projList",
+        search: "projectSearch",
+        category: "projectCategory",
+        empty: "projectEmpty"
+    });
+}
+
+// Your main.js uses defer, so the HTML is already parsed here.
+initializePortfolioFilters();

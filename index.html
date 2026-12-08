@@ -547,7 +547,26 @@
         <!-- 5. SKILLS -->
         <section id="skills">
             <p class="lbl">03 — SKILLS</p>
-            <div id="skillGrid"></div>
+            <div class="portfolio-filter" id="skillFilters">
+    <div class="filter-search">
+        <span>⌕</span>
+        <input
+            type="search"
+            id="skillSearch"
+            placeholder="Search skills..."
+            aria-label="Search skills"
+        >
+    </div>
+
+    <select id="skillCategory" aria-label="Filter skills by category">
+        <option value="all">All Categories</option>
+    </select>
+</div>
+
+<div id="skillGrid"></div>
+<p class="filter-empty" id="skillEmpty" hidden>
+    No skills found. Try another search.
+</p>
         </section>
 
         <!-- 6. EXPERIENCE -->
@@ -559,7 +578,26 @@
         <!-- 7. PROJECTS -->
         <section id="projects">
             <p class="lbl">05 — PROJECTS</p>
-            <div class="cards" id="projList"></div>
+            <div class="portfolio-filter" id="projectFilters">
+    <div class="filter-search">
+        <span>⌕</span>
+        <input
+            type="search"
+            id="projectSearch"
+            placeholder="Search projects or technologies..."
+            aria-label="Search projects"
+        >
+    </div>
+
+    <select id="projectCategory" aria-label="Filter projects by category">
+        <option value="all">All Categories</option>
+    </select>
+</div>
+
+<div id="projList"></div>
+<p class="filter-empty" id="projectEmpty" hidden>
+    No projects found. Try another search.
+</p>
         </section>
 
         <!-- 8. CERTIFICATIONS -->

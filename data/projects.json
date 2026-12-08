@@ -1,5 +1,12 @@
 
-[
+[  {
+    "id": "quiz",
+    "title": "Online Quiz System",
+    "desc": "A system for creating and taking online quizzes with a focus on user-friendly interfaces.",
+    "tech": ["Java", "Spring Boot", "MySQL"],
+    "github": "https://github.com/LeelaPrasath008/online-quiz.git",
+    "demo": ""
+  },
   {
     "id": "cinema-ticket-booking",
     "title": "Cinema Ticket Booking System",
@@ -7,6 +14,14 @@
     "tech": ["C++", "OOP"],
     "github": "https://github.com/LeelaPrasath008",
     "demo": ""
+  },
+  {
+    "id": "savora",
+    "title": "Savora - Restaurant Management System",
+    "desc": "A system for managing restaurant operations, including menu management, order processing, and inventory control.",
+    "tech": ["Python", "Django", "SQLite"],
+    "github": "https://github.com/LeelaPrasath008/Restaurant_Management_System.git",
+    "demo": "https://savora-x9vc.onrender.com/"
   },
   {
     "id": "cardio-rag-assistant",

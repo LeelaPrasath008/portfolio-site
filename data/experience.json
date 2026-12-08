@@ -1,5 +1,14 @@
 
-[
+[ {
+    "id": "upskill",
+    "role": "Core Java Intern",
+    "company": "UniConverge Technologies",
+    "period": "2026",
+    "points": [
+      "Strengthened skills in Core Java, OOP, Exception Handling, and File Handling.",
+      "Developed a Banking Information System using Java."
+    ]
+  },
   {
     "id": "codealpha",
     "role": "Backend Development Intern",

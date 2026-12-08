@@ -27,102 +27,225 @@
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Existing Forest About Board and Navigation Styles -->
+    <!-- Additional Page Styles -->
     <style>
         html {
             scroll-behavior: smooth;
         }
 
-        .forest-board {
+        /* =====================================
+           ABOUT SECTION — PREMIUM DESIGN
+        ===================================== */
+
+        .about-section {
             position: relative;
-            width: min(950px, 100%);
-            aspect-ratio: 740 / 480;
-            margin-inline: auto;
-            background: url("assets/images/forest-board.webp") center / 100% 100% no-repeat;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            filter: drop-shadow(0 18px 28px rgba(0,0,0,.42));
+            height: auto !important;
+            min-height: auto !important;
+            overflow: visible !important;
+            padding: 100px 0;
         }
 
-        .forest-board-content {
-            width: 69%;
-            max-height: 72%;
-            overflow-y: auto;
-            padding: 12px 18px;
-            text-align: center;
-            color: #f2f4d9;
-            scrollbar-width: thin;
-            scrollbar-color: #78985e transparent;
+        .about-container {
+            position: relative;
+            width: min(900px, 100%);
+            margin-inline: auto;
+            padding: 45px;
+
+            background: linear-gradient(
+                145deg,
+                rgba(142, 196, 146, .09),
+                rgba(255, 255, 255, .015)
+            );
+
+            border: 1px solid var(--bd);
+            border-radius: 26px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .16),
+                inset 0 1px 0 rgba(255, 255, 255, .04);
         }
 
         .about-eyebrow {
             display: block;
-            margin-bottom: 16px;
-            color: #f0dda1;
-            font-size: 12px;
+            margin-bottom: 15px;
+
+            color: #d6c78e;
+            font-size: 11px;
             font-weight: 800;
             letter-spacing: 3px;
-            text-shadow: 0 2px 5px #183016;
         }
 
-        .forest-board-content h2 {
-            margin: 0 0 16px;
-            color: #fff8dc;
-            font-family: Georgia, serif;
-            font-size: clamp(23px, 3.6vw, 42px);
-            line-height: 1.12;
-            text-shadow: 0 2px 8px rgba(0,0,0,.8);
+        .about-header {
+            margin-bottom: 28px;
         }
 
-        .forest-board-content p {
-            margin: 10px 0;
-            color: #f5f5df;
-            font-size: clamp(11px, 1.35vw, 15px);
-            line-height: 1.6;
-            text-shadow: 0 2px 5px rgba(0,0,0,.9);
+        .about-header h2 {
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(25px, 4vw, 38px);
+            font-weight: 800;
+            line-height: 1.45;
+        }
+
+        .about-header h2 span {
+            color: var(--a);
+        }
+
+        .about-description {
+            max-width: 780px;
+        }
+
+        .about-description p {
+            color: var(--mut);
+            font-size: 15px;
+            line-height: 1.9;
+            margin: 0 0 17px;
+        }
+
+        .about-focus {
+            margin-top: 30px;
+            padding-top: 23px;
+            border-top: 1px solid var(--bd);
+        }
+
+        .about-focus h3 {
+            margin-bottom: 15px;
+            font-size: 15px;
+            font-weight: 700;
         }
 
         .about-tags {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 7px;
-            margin-top: 16px;
+            gap: 9px;
+            margin-top: 12px;
         }
 
         .about-tags span {
-            padding: 6px 10px;
-            border: 1px solid rgba(226,239,185,.65);
-            border-radius: 20px;
-            background: rgba(20,57,27,.82);
-            color: #f4f6df;
-            font-size: 10px;
+            padding: 8px 13px;
+
+            border: 1px solid rgba(226, 239, 185, .25);
+            border-radius: 30px;
+
+            background: rgba(20, 57, 27, .55);
+            color: #e5edcf;
+
+            font-size: 11px;
+            transition: transform .25s, border-color .25s;
+        }
+
+        .about-tags span:hover {
+            border-color: var(--a);
+            transform: translateY(-3px);
         }
 
         .about-signature {
-            margin-top: 14px;
-            color: #f0dda1;
-            font: italic 12px Georgia, serif;
-            text-shadow: 0 2px 5px #183016;
+            margin-top: 30px;
+            color: #d6c78e;
+            font: italic 14px Georgia, serif;
+            letter-spacing: .4px;
+            line-height: 1.7;
         }
+
+        /* =====================================
+           ABOUT SECTION — MOBILE
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .about-section {
+                padding: 65px 0;
+            }
+
+            .about-container {
+                width: 100%;
+                padding: 28px 22px;
+                border-radius: 20px;
+            }
+
+            .about-header {
+                margin-bottom: 22px;
+            }
+
+            .about-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+                margin-bottom: 12px;
+            }
+
+            .about-header h2 {
+                font-size: clamp(23px, 6vw, 30px);
+                line-height: 1.5;
+            }
+
+            .about-description p {
+                font-size: 15px;
+                line-height: 1.85;
+                margin-bottom: 16px;
+            }
+
+            .about-focus {
+                margin-top: 24px;
+                padding-top: 20px;
+            }
+
+            .about-focus h3 {
+                font-size: 14px;
+            }
+
+            .about-tags {
+                gap: 8px;
+            }
+
+            .about-tags span {
+                font-size: 10px;
+                padding: 7px 11px;
+            }
+
+            .about-signature {
+                font-size: 12px;
+                margin-top: 24px;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .about-container {
+                padding: 23px 17px;
+            }
+
+            .about-description p {
+                font-size: 14px;
+                line-height: 1.85;
+            }
+        }
+
+        /* =====================================
+           SCROLL TO TOP
+        ===================================== */
 
         .scroll-to-top {
             position: fixed;
             right: 25px;
             bottom: 25px;
             z-index: 9999;
+
             width: 48px;
             height: 48px;
+
             display: grid;
             place-items: center;
-            border: 1px solid rgba(190,225,155,.55);
+
+            border: 1px solid rgba(190, 225, 155, .55);
             border-radius: 50%;
-            background: rgba(7,35,19,.92);
+
+            background: rgba(7, 35, 19, .92);
             color: #d8efb4;
+
             font-size: 25px;
             text-decoration: none;
-            box-shadow: 0 5px 18px rgba(0,0,0,.4);
+
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .4);
+
             transition: transform .25s, background .25s;
         }
 
@@ -131,50 +254,7 @@
             background: #28532f;
         }
 
-        @media(max-width:600px) {
-            .forest-board {
-                width: 100%;
-                aspect-ratio: 740 / 480;
-            }
-
-            .forest-board-content {
-                width: 67%;
-                max-height: 69%;
-                padding: 4px;
-            }
-
-            .about-eyebrow {
-                font-size: 8px;
-                letter-spacing: 1.5px;
-                margin-bottom: 7px;
-            }
-
-            .forest-board-content h2 {
-                font-size: clamp(16px, 4vw, 22px);
-                margin-bottom: 6px;
-            }
-
-            .forest-board-content p {
-                font-size: 8px;
-                line-height: 1.38;
-                margin: 5px 0;
-            }
-
-            .about-tags {
-                gap: 4px;
-                margin-top: 7px;
-            }
-
-            .about-tags span {
-                padding: 3px 5px;
-                font-size: 7px;
-            }
-
-            .about-signature {
-                margin-top: 6px;
-                font-size: 8px;
-            }
-
+        @media (max-width: 600px) {
             .scroll-to-top {
                 right: 15px;
                 bottom: 15px;
@@ -183,7 +263,7 @@
             }
         }
 
-        @media(prefers-reduced-motion:reduce) {
+        @media (prefers-reduced-motion: reduce) {
             html {
                 scroll-behavior: auto;
             }
@@ -307,41 +387,93 @@
         <section class="about-section" id="about"
             aria-labelledby="about-title">
 
-            <div class="forest-board">
+            <p class="lbl">ABOUT ME — THE PERSON BEHIND THE CODE</p>
 
-                <div class="forest-board-content" id="aboutContent">
+            <div class="about-container" id="aboutContent">
 
-                    <span class="about-eyebrow">✦ A LITTLE ABOUT ME ✦</span>
+                <div class="about-header">
 
-                    <h2 id="about-title">The Person Behind the Code</h2>
+                    <span class="about-eyebrow">
+                        ✦ A LITTLE INTRODUCTION
+                    </span>
+
+                    <h2 id="about-title">
+                        Building with curiosity.<br>
+                        <span>Growing with every experience.</span>
+                    </h2>
+
+                </div>
+
+                <div class="about-description">
 
                     <p>
                         I'm Leelaprasath, a Computer Science and Engineering
-                        student passionate about building meaningful digital
-                        experiences through technology.
+                        undergraduate who enjoys exploring technology,
+                        solving problems, and turning ideas into practical
+                        digital solutions. I believe the best way to understand
+                        technology is to experiment, build, make mistakes,
+                        and keep improving.
                     </p>
 
                     <p>
-                        I enjoy exploring software development, web technologies,
-                        cloud computing and artificial intelligence. I believe
-                        in learning by building, experimenting with ideas and
-                        continuously improving my skills.
+                        My journey so far has taken me through software
+                        development, backend engineering, full-stack
+                        applications, and artificial intelligence.
+                        Working on projects and gaining practical experience
+                        have helped me understand how different technologies
+                        come together to create useful applications.
                     </p>
 
-                    <div class="about-tags" aria-label="Areas of interest">
-                        <span>Web Development</span>
-                        <span>Cloud Computing</span>
-                        <span>Software Engineering</span>
-                        <span>Artificial Intelligence</span>
-                    </div>
+                    <p>
+                        I enjoy building things that go beyond the classroom.
+                        Each project gives me an opportunity to explore
+                        unfamiliar concepts, strengthen my technical
+                        foundations, and develop a better approach to
+                        solving real-world problems.
+                    </p>
 
-                    <div class="about-signature">
-                        Curiosity · Creativity · Continuous Learning
+                    <p>
+                        I'm particularly interested in software engineering,
+                        web development, cloud computing, and AI.
+                        I enjoy learning new tools, exploring different
+                        approaches, and challenging myself to build
+                        increasingly meaningful projects.
+                    </p>
+
+                    <p>
+                        I believe becoming a good engineer is about more
+                        than knowing programming languages. It involves
+                        understanding problems, thinking logically,
+                        writing maintainable code, and continuously
+                        improving through experience.
+                    </p>
+
+                </div>
+
+                <div class="about-focus">
+
+                    <h3>What I'm Exploring</h3>
+
+                    <div class="about-tags"
+                        aria-label="Areas of interest">
+
+                        <span>Software Engineering</span>
+                        <span>Full-Stack Development</span>
+                        <span>Backend Development</span>
+                        <span>Cloud Computing</span>
+                        <span>Artificial Intelligence</span>
+                        <span>Problem Solving</span>
+
                     </div>
 
                 </div>
 
+                <div class="about-signature">
+                    Always learning. Always building. Always evolving.
+                </div>
+
             </div>
+
         </section>
 
         <!-- 3. CAREER PATH -->
@@ -415,14 +547,11 @@
                         </g>
 
                     </svg>
+
                 </div>
 
                 <!-- Career Milestones Container -->
                 <div class="journey-timeline" id="journeyTimeline">
-
-                    <!-- Existing milestones retained as fallback.
-                         The future career renderer will replace these
-                         using data/career.json. -->
 
                     <article class="journey-card" data-stage="1">
                         <div class="journey-number">01</div>
@@ -464,7 +593,7 @@
                             <span>Flask</span>
                             <span>Django</span>
                         </div>
-                        <div class="journey-detail">Practical backend application development</div>
+                        <div class="journey-detail">Practical backend <br>application development</div>
                     </article>
 
                     <article class="journey-card" data-stage="4">
@@ -480,7 +609,7 @@
                             <span>JavaScript</span>
                             <span>Django</span>
                         </div>
-                        <div class="journey-detail">Built Book My Show Application using Django and SQLite</div>
+                        <div class="journey-detail">Built Book My Show Application <br>using Django and SQLite</div>
                     </article>
 
                     <article class="journey-card" data-stage="5">
@@ -489,7 +618,7 @@
                         <div class="journey-icon">🤖</div>
                         <h3>MERN Stack Development Intern</h3>
                         <div class="journey-category">Emertxe Information Technologies</div>
-                        <p>Built Homely Hub, a MERN Stack application using React, Node.js, Express, and MongoDB.</p>
+                        <div class="journey-detail">Built Homely Hub, a MERN Stack <br>application using <br>React, Node.js, Express, and<br> MongoDB.</div>
                         <div class="journey-tags">
                             <span>React</span>
                             <span>Node.js</span>
@@ -509,7 +638,7 @@
                             <span>Automation</span>
                             <span>Voice AI</span>
                         </div>
-                        <div class="journey-detail">Explored email, LinkedIn, WhatsApp and voice agents</div>
+                        <div class="journey-detail">Explored email, LinkedIn, WhatsApp and<br> voice agents</div>
                     </article>
 
                     <article class="journey-card" data-stage="7">
@@ -518,23 +647,54 @@
                         <div class="journey-icon">🧠</div>
                         <h3>Data Science & AI Intern</h3>
                         <div class="journey-category">InternCircle</div>
-                        <p>Working on practical data science and AI projects, beginning with exploratory data analysis.</p>
+                        <div class="journey-detail">Working on practical data science and AI projects, beginning with exploratory <br>data analysis.</div>
                         <div class="journey-tags">
                             <span>Data Science</span>
                             <span>AI</span>
                             <span>Google Colab</span>
                         </div>
-                        <div class="journey-detail">Project-based learning and implementation</div>
                     </article>
 
                 </div>
 
             </div>
 
+            <!-- Journey Ending -->
             <div class="journey-ending" id="journey-end" tabindex="-1">
+
                 <span class="ending-star">✦</span>
+
                 <h3>Not the destination.</h3>
-                <p>Just another milestone in a journey that has only begun.</p>
+
+                <hr>
+
+                <p>
+                    Every step, every challenge, every late night, and every lesson
+                    has been part of a journey that is still unfolding.
+                </p>
+
+                <p>
+                    What once felt impossible has become experience.
+                    What once seemed distant is slowly becoming reality.
+                    There is still so much to learn, build, explore, and achieve.
+                </p>
+
+                <p>
+                    This is not a moment to settle or look back for too long.
+                    It is a reminder of how far the journey has brought me
+                    and how much further I aspire to go.
+                </p>
+
+                <p>
+                    The goals are bigger, the vision is clearer,
+                    and the ambition continues to grow.
+                </p>
+
+                <p class="ending-final">
+                    Not the finish line. Not the final chapter.
+                    <strong>Just another milestone in a journey that has only begun.</strong>
+                </p>
+
             </div>
 
         </section>
@@ -546,58 +706,75 @@
 
         <!-- 5. SKILLS -->
         <section id="skills">
+
             <p class="lbl">03 — SKILLS</p>
+
             <div class="portfolio-filter" id="skillFilters">
-    <div class="filter-search">
-        <span>⌕</span>
-        <input
-            type="search"
-            id="skillSearch"
-            placeholder="Search skills..."
-            aria-label="Search skills"
-        >
-    </div>
 
-    <select id="skillCategory" aria-label="Filter skills by category">
-        <option value="all">All Categories</option>
-    </select>
-</div>
+                <div class="filter-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="skillSearch"
+                        placeholder="Search skills..."
+                        aria-label="Search skills"
+                    >
+                </div>
 
-<div id="skillGrid"></div>
-<p class="filter-empty" id="skillEmpty" hidden>
-    No skills found. Try another search.
-</p>
+                <select id="skillCategory"
+                    aria-label="Filter skills by category">
+                    <option value="all">All Categories</option>
+                </select>
+
+            </div>
+
+            <div id="skillGrid"></div>
+
+            <p class="filter-empty" id="skillEmpty" hidden>
+                No skills found. Try another search.
+            </p>
+
         </section>
 
         <!-- 6. EXPERIENCE -->
         <section id="experience">
+
             <p class="lbl">04 — EXPERIENCE</p>
+
             <div id="expList"></div>
+
         </section>
 
         <!-- 7. PROJECTS -->
         <section id="projects">
+
             <p class="lbl">05 — PROJECTS</p>
+
             <div class="portfolio-filter" id="projectFilters">
-    <div class="filter-search">
-        <span>⌕</span>
-        <input
-            type="search"
-            id="projectSearch"
-            placeholder="Search projects or technologies..."
-            aria-label="Search projects"
-        >
-    </div>
 
-    <select id="projectCategory" aria-label="Filter projects by category">
-        <option value="all">All Categories</option>
-    </select>
-</div>
+                <div class="filter-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="projectSearch"
+                        placeholder="Search projects or technologies..."
+                        aria-label="Search projects"
+                    >
+                </div>
 
-<div id="projList"></div>
-<p class="filter-empty" id="projectEmpty" hidden>
-    No projects found. Try another search.
-</p>
+                <select id="projectCategory"
+                    aria-label="Filter projects by category">
+                    <option value="all">All Categories</option>
+                </select>
+
+            </div>
+
+            <div id="projList"></div>
+
+            <p class="filter-empty" id="projectEmpty" hidden>
+                No projects found. Try another search.
+            </p>
+
         </section>
 
         <!-- 8. CERTIFICATIONS -->
@@ -610,7 +787,10 @@
                     <h2>My Certificate Collection</h2>
                     <p>Explore the knowledge gathered along my learning journey.</p>
                 </div>
-                <span class="cert-total-note">A collection of learning milestones</span>
+
+                <span class="cert-total-note">
+                    A collection of learning milestones
+                </span>
             </div>
 
             <div class="cert-category-grid"
@@ -618,25 +798,35 @@
                 aria-label="Certificate categories">
             </div>
 
-            <div class="cert-collection-view" id="certCollectionView" hidden>
+            <div class="cert-collection-view"
+                id="certCollectionView" hidden>
 
-                <button class="cert-back-button" id="certBack" type="button">
+                <button class="cert-back-button"
+                    id="certBack" type="button">
                     <span aria-hidden="true">←</span> All collections
                 </button>
 
                 <div class="cert-collection-heading">
+
                     <div>
-                        <p class="cert-collection-kicker">SELECTED COLLECTION</p>
+                        <p class="cert-collection-kicker">
+                            SELECTED COLLECTION
+                        </p>
+
                         <h3 id="certCollectionTitle"></h3>
+
                         <p id="certCollectionDescription"></p>
                     </div>
 
-                    <span class="cert-collection-count" id="certCollectionCount"></span>
+                    <span class="cert-collection-count"
+                        id="certCollectionCount"></span>
+
                 </div>
 
                 <div class="cards sm cert-grid" id="certList"></div>
 
             </div>
+
         </section>
 
         <!-- 9. GITHUB -->
@@ -654,6 +844,7 @@
                         loading="lazy" hidden>
 
                     <div>
+
                         <a id="ghName"
                             href="https://github.com/LeelaPrasath008"
                             target="_blank"
@@ -664,6 +855,7 @@
                         <p id="ghMeta" class="mut">
                             Loading GitHub profile…
                         </p>
+
                     </div>
 
                 </div>
@@ -678,6 +870,7 @@
                     src="https://ghchart.rshah.org/ff7a3d/LeelaPrasath008">
 
             </div>
+
         </section>
 
         <!-- 10. CONTACT -->
@@ -694,6 +887,7 @@
 
                 <label for="contactName">
                     Name
+
                     <input id="contactName"
                         type="text"
                         name="n"
@@ -703,6 +897,7 @@
 
                 <label for="contactEmail">
                     Email
+
                     <input id="contactEmail"
                         type="email"
                         name="e"
@@ -712,6 +907,7 @@
 
                 <label for="contactMessage">
                     Message
+
                     <textarea id="contactMessage"
                         name="m"
                         rows="4"
@@ -727,6 +923,7 @@
                     aria-live="polite"></p>
 
             </form>
+
         </section>
 
     </main>

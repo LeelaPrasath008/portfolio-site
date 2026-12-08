@@ -866,26 +866,71 @@ h1:hover .o{
     cursor: zoom-in;
 }
 
-/* 17. PROJECTS AND CERTIFICATES
---------------------------------------------------------- */
+/* COMPACT PROJECT CARDS ONLY */
 
-.cards{
+#projList {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
 }
 
-.cards.sm{
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(250px, 1fr)
-    );
+#projList .card {
+    border-radius: 20px;
 }
 
-.card{
+#projList .card .img {
+    aspect-ratio: 16 / 8;
+}
+
+#projList .card .body {
+    gap: .4rem;
+    padding: .9rem 1.1rem 1rem;
+}
+
+#projList .card h3 {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+#projList .card p {
+    font-size: .84rem;
+    line-height: 1.5;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+#projList .card .chips span {
+    padding: .16rem .5rem;
+    font-size: .7rem;
+}
+
+#projList .card .row {
+    gap: .45rem;
+    padding-top: .5rem;
+}
+
+#projList .card .row .btn {
+    padding: .4rem .85rem;
+    font-size: .8rem;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+    #projList {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Compact Project Cards */
+
+.card {
     position: relative;
     overflow: hidden;
-
     display: flex;
     flex-direction: column;
 
@@ -897,8 +942,7 @@ h1:hover .o{
     );
 
     border: 1px solid var(--bd);
-    border-radius: 24px;
-
+    border-radius: 20px;
     text-decoration: none;
 
     transition:
@@ -907,22 +951,20 @@ h1:hover .o{
         box-shadow .3s;
 }
 
-.card:hover{
-    transform: translateY(-7px);
-
+.card:hover {
+    transform: translateY(-5px);
     border-color: var(--a);
 
     box-shadow:
-        0 24px 60px -25px rgba(67, 157, 88, .5),
-        0 0 25px rgba(91, 174, 111, .08);
+        0 18px 45px -25px rgba(67, 157, 88, .5),
+        0 0 20px rgba(91, 174, 111, .08);
 }
 
-.card .img{
-    aspect-ratio: 16 / 9;
-
+/* Smaller project image */
+.card .img {
+    aspect-ratio: 16 / 8;
     display: grid;
     place-items: center;
-
     overflow: hidden;
 
     color: rgba(220, 238, 210, .2);
@@ -934,68 +976,92 @@ h1:hover .o{
         #254d32
     );
 
-    font: 800 3rem "Unbounded", sans-serif;
+    font: 800 2.5rem "Unbounded", sans-serif;
 }
 
-.card .img img{
+.card .img img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
-
     transition: transform .6s;
     cursor: zoom-in;
 }
 
-.card:hover .img img{
-    transform: scale(1.06);
+.card:hover .img img {
+    transform: scale(1.05);
 }
 
-.card .body{
+/* Reduced internal spacing */
+.card .body {
     display: flex;
     flex-direction: column;
     flex: 1;
-    gap: .6rem;
-
-    padding: 1.3rem 1.5rem 1.6rem;
+    gap: .45rem;
+    padding: 1rem 1.15rem 1.1rem;
 }
 
-.card h3{
-    font: 800 1.1rem "Unbounded", sans-serif;
+/* Project title */
+.card h3 {
+    font: 800 1rem "Unbounded", sans-serif;
+    line-height: 1.4;
 }
 
-.card p{
+/* Project description */
+.card p {
     color: var(--mut);
-    font-size: .93rem;
-}
-
-.card .chips span{
-    padding: .2rem .7rem;
-    font-size: .75rem;
-}
-
-.row{
-    display: flex;
-    gap: .6rem;
-
-    margin-top: auto;
-    padding-top: .8rem;
-}
-
-.row .btn{
-    padding: .5rem 1.1rem;
     font-size: .85rem;
+    line-height: 1.5;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Technology chips */
+.card .chips span {
+    padding: .18rem .55rem;
+    font-size: .7rem;
+}
+
+/* Project buttons */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: auto;
+    padding-top: .55rem;
+}
+
+.row .btn {
+    padding: .4rem .9rem;
+    font-size: .8rem;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card .img {
+        aspect-ratio: 16 / 8;
+    }
+
+    .card .body {
+        padding: .9rem 1rem 1rem;
+    }
 }
 
 /* Certificate images */
-
-.cert{
+.cert {
     background: #0b2117 !important;
 }
 
-.cert img{
+.cert img {
     object-fit: contain !important;
 }
+
 
 /* 18. GITHUB
 --------------------------------------------------------- */
@@ -3520,34 +3586,80 @@ section > .lbl{
 }
 
 /* ABOUT SECTION — MOBILE LAYOUT FIX */
+
+/* ABOUT SECTION — IMPROVED MOBILE LAYOUT */
+
 @media (max-width: 768px) {
 
-  #about {
-    height: auto !important;
-    min-height: auto !important;
-    overflow: visible !important;
-    padding: 70px 20px !important;
-  }
+    #about {
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        padding: 65px 18px !important;
+    }
 
-  #about .container,
-  #about .about-content,
-  #about .about-card {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
+    #about .container,
+    #about .about-content,
+    #about .about-card,
+    #about .forest-board-content {
+        width: 100%;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-sizing: border-box;
+    }
 
-  #about p {
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    white-space: normal !important;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-  }
+    /* About text container */
+    #about .forest-board-content {
+        padding: 22px 18px !important;
+    }
+
+    /* Readable paragraphs */
+    #about p {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        white-space: normal !important;
+        overflow-wrap: break-word;
+
+        font-size: 15px !important;
+        line-height: 1.85 !important;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    /* Headings */
+    #about h2 {
+        font-size: clamp(25px, 7vw, 32px) !important;
+        line-height: 1.3;
+    }
+
+    #about h3 {
+        font-size: 19px !important;
+        line-height: 1.4;
+    }
 
 }
+
+/* Smaller phones */
+@media (max-width: 400px) {
+
+    #about {
+        padding: 50px 14px !important;
+    }
+
+    #about .forest-board-content {
+        padding: 18px 14px !important;
+    }
+
+    #about p {
+        font-size: 14.5px !important;
+        line-height: 1.8 !important;
+    }
+
+}
+
 
 /* =========================================
    PORTFOLIO SEARCH & FILTER
@@ -3650,4 +3762,47 @@ section > .lbl{
 /* Ensure search and category filters can hide elements */
 [hidden] {
     display: none !important;
+}
+
+
+/* ABOUT SECTION — ALIGNMENT FIX */
+
+#about {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 24px;
+    box-sizing: border-box;
+}
+
+/* Keep the section heading aligned with the content box */
+#about > .lbl {
+    width: min(900px, 100%);
+    margin-inline: auto;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+/* Center the About box */
+#about .about-container {
+    width: min(900px, 100%);
+    margin: 25px auto 0;
+    box-sizing: border-box;
+}
+
+/* Mobile alignment */
+@media (max-width: 768px) {
+    #about {
+        padding-inline: 18px;
+    }
+
+    #about > .lbl {
+        width: 100%;
+    }
+
+    #about .about-container {
+        width: 100%;
+        margin: 20px auto 0;
+    }
 }

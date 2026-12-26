@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -6,8 +5,7 @@
   // 1. HELPERS
   // =========================================================
 
-  const $ = (selector, root = document) =>
-    root.querySelector(selector);
+  const $ = (selector, root = document) => root.querySelector(selector);
 
   const $$ = (selector, root = document) =>
     [...root.querySelectorAll(selector)];
@@ -77,121 +75,7 @@
 
 
   // =========================================================
-  // 3. SKILLS AND PROJECT SEARCH FILTERS
-  // =========================================================
-
-  function initializePortfolioFilters() {
-
-    function setupFilter(config) {
-      const container = document.getElementById(config.container);
-      const searchInput = document.getElementById(config.search);
-      const categorySelect = document.getElementById(config.category);
-      const emptyMessage = document.getElementById(config.empty);
-
-      if (!container || !searchInput || !categorySelect) return;
-
-      function getCards() {
-        return Array.from(container.children).filter(
-          element => element.nodeType === 1
-        );
-      }
-
-      function populateCategories() {
-        const categories = [
-          ...new Set(
-            getCards()
-              .map(card => card.dataset.category?.trim())
-              .filter(Boolean)
-          )
-        ].sort((a, b) => a.localeCompare(b));
-
-        categorySelect.innerHTML =
-          '<option value="all">All Categories</option>';
-
-        categories.forEach(category => {
-          const option = document.createElement("option");
-          option.value = category.toLowerCase();
-          option.textContent = category;
-          categorySelect.appendChild(option);
-        });
-      }
-
-      function applyFilters() {
-        const query = searchInput.value.trim().toLowerCase();
-        const selectedCategory = categorySelect.value.toLowerCase();
-
-        let visibleCount = 0;
-
-        getCards().forEach(card => {
-          const searchableText = card.textContent.toLowerCase();
-
-          const cardCategory =
-            (card.dataset.category || "").toLowerCase();
-
-          const matchesSearch = searchableText.includes(query);
-
-          const matchesCategory =
-            selectedCategory === "all" ||
-            cardCategory === selectedCategory;
-
-          const visible = matchesSearch && matchesCategory;
-
-          card.hidden = !visible;
-
-          if (visible) visibleCount++;
-        });
-
-        if (emptyMessage) {
-          emptyMessage.hidden = visibleCount !== 0;
-        }
-      }
-
-      searchInput.addEventListener("input", applyFilters);
-      categorySelect.addEventListener("change", applyFilters);
-
-      populateCategories();
-      applyFilters();
-
-      // Update category options when the JSON renderer creates cards.
-      const observer = new MutationObserver(() => {
-        const previousValue = categorySelect.value;
-
-        populateCategories();
-
-        if (
-          [...categorySelect.options].some(
-            option => option.value === previousValue
-          )
-        ) {
-          categorySelect.value = previousValue;
-        }
-
-        applyFilters();
-      });
-
-      observer.observe(container, {
-        childList: true
-      });
-    }
-
-    setupFilter({
-      container: "skillGrid",
-      search: "skillSearch",
-      category: "skillCategory",
-      empty: "skillEmpty"
-    });
-
-    setupFilter({
-      container: "projList",
-      search: "projectSearch",
-      category: "projectCategory",
-      empty: "projectEmpty"
-    });
-  }
-
-
-  // =========================================================
-  // 4. LOAD PORTFOLIO DATA
+  // 3. LOAD PORTFOLIO DATA
   // =========================================================
 
   async function loadPortfolioData() {
@@ -211,20 +95,23 @@
 
     if (skills && $("#skillGrid")) {
 
-      $("#skillGrid").innerHTML =
-        Object.entries(skills).map(([category, items]) => `
-          <div class="sk rv" data-category="${esc(category)}">
-            <h3>${esc(category)}</h3>
+     
+$("#skillGrid").innerHTML =
+    Object.entries(skills).map(([category, items]) => `
+      <div class="sk rv" data-category="${esc(category)}">
+        <h3>${esc(category)}</h3>
 
-            <div class="chips">
-              ${items.map((skill, index) => `
-                <span style="--i:${index}">
-                  ${esc(skill)}
-                </span>
-              `).join("")}
-            </div>
-          </div>
-        `).join("");
+        <div class="chips">
+          ${items.map((skill, index) => `
+            <span style="--i:${index}">
+              ${esc(skill)}
+            </span>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+
+
 
       const technologies = [
         ...new Set(Object.values(skills).flat())
@@ -280,6 +167,7 @@
           </article>
         `).join("");
 
+
       $$(".im").forEach(element => {
 
         findImg("internships", element.dataset.id)
@@ -293,6 +181,7 @@
               img.loading = "lazy";
 
               element.replaceWith(img);
+
             } else {
               element.remove();
             }
@@ -311,9 +200,7 @@
 
       $("#projList").innerHTML =
         projects.map(project => `
-          <article
-            class="card rv"
-            data-category="${esc(project.category || "Other")}">
+  <article class="card rv" data-category="${esc(project.category || "Other")}">
 
             <div
               class="img"
@@ -371,6 +258,7 @@
     // CERTIFICATES — FOREST COLLECTION
     // -------------------------------------------------------
 
+    const certificateSection = $("#certs");
     const categoryGrid = $("#certCategories");
     const certificateGrid = $("#certList");
     const collectionView = $("#certCollectionView");
@@ -418,73 +306,72 @@
       }
     };
 
+    
+async function loadCertificateImages(root = certificateGrid) {
+  if (!root) return;
 
-    // Load certificate images.
-    async function loadCertificateImages(root = certificateGrid) {
-      if (!root) return;
+  const elements = $$(".cert-image", root);
 
-      const elements = $$(".cert-image", root);
+  for (const element of elements) {
+    if (element.dataset.imageLoading === "true") continue;
 
-      for (const element of elements) {
-        if (element.dataset.imageLoading === "true") continue;
+    element.dataset.imageLoading = "true";
 
-        element.dataset.imageLoading = "true";
+    const id = element.dataset.id;
+    const title = element.dataset.a || "Certificate";
 
-        const id = element.dataset.id;
-        const title = element.dataset.a || "Certificate";
+    if (!id) continue;
 
-        if (!id) continue;
+    const url = await findImg("certificates", id);
 
-        const url = await findImg("certificates", id);
+    // The card may have been removed while the image was loading.
+    if (!element.isConnected) continue;
 
-        if (!element.isConnected) continue;
+    if (!url) {
+      element.classList.add("cert-image-missing");
+      element.setAttribute(
+        "aria-label",
+        `${title} image is unavailable`
+      );
 
-        if (!url) {
-          element.classList.add("cert-image-missing");
-          element.setAttribute(
-            "aria-label",
-            `${title} image is unavailable`
-          );
+      element.replaceChildren();
 
-          element.replaceChildren();
+      const placeholder = document.createElement("span");
+      placeholder.className = "cert-placeholder";
+      placeholder.textContent = "Image unavailable";
 
-          const placeholder = document.createElement("span");
-          placeholder.className = "cert-placeholder";
-          placeholder.textContent = "Image unavailable";
-
-          element.append(placeholder);
-          continue;
-        }
-
-        const img = document.createElement("img");
-
-        img.src = url;
-        img.alt = title;
-        img.loading = "lazy";
-        img.decoding = "async";
-
-        img.onerror = () => {
-          if (!element.isConnected) return;
-
-          element.classList.add("cert-image-missing");
-          element.replaceChildren();
-
-          const placeholder = document.createElement("span");
-          placeholder.className = "cert-placeholder";
-          placeholder.textContent = "Image unavailable";
-
-          element.append(placeholder);
-        };
-
-        element.replaceChildren(img);
-        element.classList.add("cert-image-loaded");
-      }
+      element.append(placeholder);
+      continue;
     }
+
+    const img = document.createElement("img");
+
+    img.src = url;
+    img.alt = title;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    img.onerror = () => {
+      if (!element.isConnected) return;
+
+      element.classList.add("cert-image-missing");
+      element.replaceChildren();
+
+      const placeholder = document.createElement("span");
+      placeholder.className = "cert-placeholder";
+      placeholder.textContent = "Image unavailable";
+
+      element.append(placeholder);
+    };
+
+    element.replaceChildren(img);
+    element.classList.add("cert-image-loaded");
+  }
+}
 
 
     function showCertificateCategory(categoryKey) {
       const category = certificateCategories[categoryKey];
-
       if (!category || !Array.isArray(certificates)) return;
 
       const items = certificates.filter(item =>
@@ -493,23 +380,11 @@
 
       if (!items.length) return;
 
-      if (categoryGrid) categoryGrid.hidden = true;
-      if (collectionView) collectionView.hidden = false;
-
-      if (collectionTitle) {
-        collectionTitle.textContent = category.title;
-      }
-
-      if (collectionDescription) {
-        collectionDescription.textContent = category.description;
-      }
-
-      if (collectionCount) {
-        collectionCount.textContent =
-          `${items.length} ${items.length === 1 ? "certificate" : "certificates"}`;
-      }
-
-      if (!certificateGrid) return;
+      categoryGrid.hidden = true;
+      collectionView.hidden = false;
+      collectionTitle.textContent = category.title;
+      collectionDescription.textContent = category.description;
+      collectionCount.textContent = `${items.length} ${items.length === 1 ? "certificate" : "certificates"}`;
 
       certificateGrid.innerHTML = items.map(certificate => `
         <article class="card cert-card rv">
@@ -521,105 +396,60 @@
             role="button"
             tabindex="0"
             aria-label="Enlarge ${esc(certificate.title)}">
-
             <span class="cert-placeholder">✦</span>
-
           </div>
-
           <div class="body">
-            <span class="cert-issuer">
-              ${esc(certificate.issuer || "Certificate")}
-            </span>
-
+            <span class="cert-issuer">${esc(certificate.issuer || "Certificate")}</span>
             <h3>${esc(certificate.title)}</h3>
-
-            <p class="cert-view-hint">
-              Select the certificate image to view it larger
-            </p>
+            <p class="cert-view-hint">Select the certificate image to view it larger</p>
           </div>
         </article>
       `).join("");
 
       loadCertificateImages();
-
-      $$(".rv", certificateGrid).forEach(element => {
-        revealObserver.observe(element);
-      });
+      $$(".rv", certificateGrid).forEach(element => revealObserver.observe(element));
     }
 
-
-    if (
-      Array.isArray(certificates) &&
-      categoryGrid &&
-      collectionView &&
-      certificateGrid
-    ) {
-
+    if (Array.isArray(certificates) && categoryGrid && collectionView && certificateGrid) {
       const availableCategories = Object.keys(certificateCategories)
         .map(key => ({
           key,
           ...certificateCategories[key],
-          items: certificates.filter(
-            item => (item.category || "professional") === key
-          )
+          items: certificates.filter(item => (item.category || "professional") === key)
         }))
         .filter(category => category.items.length > 0);
 
       categoryGrid.innerHTML = availableCategories.map(category => `
-        <button
-          class="cert-category-card ${category.tone}"
-          type="button"
-          data-category="${category.key}">
-
-          <span class="cert-category-icon" aria-hidden="true">
-            ${category.icon}
-          </span>
-
+        <button class="cert-category-card ${category.tone}" type="button" data-category="${category.key}">
+          <span class="cert-category-icon" aria-hidden="true">${category.icon}</span>
           <span class="cert-category-copy">
             <strong>${esc(category.title)}</strong>
             <span>${esc(category.description)}</span>
           </span>
-
-          <span class="cert-category-count">
-            ${category.items.length}
-            ${category.items.length === 1 ? "certificate" : "certificates"}
-          </span>
-
+          <span class="cert-category-count">${category.items.length} ${category.items.length === 1 ? "certificate" : "certificates"}</span>
           <span class="cert-category-arrow" aria-hidden="true">↗</span>
-
         </button>
       `).join("");
 
       categoryGrid.addEventListener("click", event => {
         const button = event.target.closest("[data-category]");
-
-        if (button) {
-          showCertificateCategory(button.dataset.category);
-        }
+        if (button) showCertificateCategory(button.dataset.category);
       });
 
       backButton?.addEventListener("click", () => {
         collectionView.hidden = true;
         categoryGrid.hidden = false;
         certificateGrid.innerHTML = "";
-
-        categoryGrid.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
+        categoryGrid.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
+      // Keep the collection overview as the initial state.
       categoryGrid.hidden = false;
       collectionView.hidden = true;
-
     } else if (categoryGrid) {
-
-      categoryGrid.innerHTML =
-        '<p class="mut">Certificates are temporarily unavailable.</p>';
+      categoryGrid.innerHTML = '<p class="mut">Certificates are temporarily unavailable.</p>';
     }
-
-
-    // -------------------------------------------------------
+        // -------------------------------------------------------
     // PROJECT AND CERTIFICATE IMAGES
     // -------------------------------------------------------
 
@@ -630,7 +460,7 @@
         element.dataset.id
       );
 
-      if (!url || !element.isConnected) return;
+      if (!url) return;
 
       const img = document.createElement("img");
 
@@ -659,6 +489,7 @@
     ];
 
     if ($("#statList")) {
+
       $("#statList").innerHTML =
         stats.map(([label, number]) => `
           <div class="stat rv">
@@ -669,7 +500,8 @@
     }
 
 
-    // Observe newly generated reveal elements.
+    // Observe all newly generated reveal elements.
+
     $$(".rv").forEach(element => {
       revealObserver.observe(element);
     });
@@ -709,12 +541,14 @@
         }
 
         requestAnimationFrame(animateCounter);
+
         counterObserver.unobserve(entry.target);
       });
 
     }, {
       threshold: 0.6
     });
+
 
     $$(".stat").forEach(element => {
       counterObserver.observe(element);
@@ -724,7 +558,7 @@
 
 
   // =========================================================
-  // 5. HERO TYPING EFFECT
+  // 4. HERO TYPING EFFECT
   // =========================================================
 
   function initializeTyping() {
@@ -775,7 +609,7 @@
 
 
   // =========================================================
-  // 6. FLOATING TECHNOLOGY CHIPS
+  // 5. FLOATING TECHNOLOGY CHIPS
   // =========================================================
 
   function initializeFloaters() {
@@ -812,262 +646,222 @@
 
 
   // =========================================================
-  // 7. FIRELY BACKGROUND
+  // 6. CAREER JOURNEY - GROWING VINE
   // =========================================================
 
-  function initializeFireflies() {
+function initializeFireflies() {
+  if (document.querySelector('#fireflyField')) return;
 
-    if ($("#fireflyField")) return;
+  const field = document.createElement('div');
 
-    const field = document.createElement("div");
+  field.id = 'fireflyField';
+  field.setAttribute('aria-hidden', 'true');
 
-    field.id = "fireflyField";
-    field.setAttribute("aria-hidden", "true");
+  document.body.append(field);
 
-    // The firefly field is decorative and must not block content.
-    field.style.position = "fixed";
-    field.style.inset = "0";
-    field.style.pointerEvents = "none";
-    field.style.zIndex = "0";
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
-    document.body.append(field);
+  const count = reducedMotion ? 10 : 34;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  for (let i = 0; i < count; i++) {
+    const fly = document.createElement('span');
 
-    const count = reducedMotion ? 10 : 34;
+    fly.className = 'firefly';
 
-    for (let i = 0; i < count; i++) {
+    fly.style.setProperty(
+      '--x',
+      `${(Math.random() * 96 + 2).toFixed(2)}%`
+    );
 
-      const fly = document.createElement("span");
+    fly.style.setProperty(
+      '--y',
+      `${(Math.random() * 96 + 2).toFixed(2)}%`
+    );
 
-      fly.className = "firefly";
+    fly.style.setProperty(
+      '--size',
+      `${(Math.random() * 3.5 + 2).toFixed(1)}px`
+    );
 
-      fly.style.setProperty(
-        "--x",
-        `${(Math.random() * 96 + 2).toFixed(2)}%`
-      );
+    fly.style.setProperty(
+      '--dx',
+      `${(Math.random() * 130 - 65).toFixed(0)}px`
+    );
 
-      fly.style.setProperty(
-        "--y",
-        `${(Math.random() * 96 + 2).toFixed(2)}%`
-      );
+    fly.style.setProperty(
+      '--dy',
+      `${(Math.random() * 150 - 75).toFixed(0)}px`
+    );
 
-      fly.style.setProperty(
-        "--size",
-        `${(Math.random() * 3.5 + 2).toFixed(1)}px`
-      );
+    fly.style.setProperty(
+      '--duration',
+      `${(Math.random() * 9 + 8).toFixed(1)}s`
+    );
 
-      fly.style.setProperty(
-        "--dx",
-        `${(Math.random() * 130 - 65).toFixed(0)}px`
-      );
+    fly.style.setProperty(
+      '--delay',
+      `${(-Math.random() * 18).toFixed(1)}s`
+    );
 
-      fly.style.setProperty(
-        "--dy",
-        `${(Math.random() * 150 - 75).toFixed(0)}px`
-      );
-
-      fly.style.setProperty(
-        "--duration",
-        `${(Math.random() * 9 + 8).toFixed(1)}s`
-      );
-
-      fly.style.setProperty(
-        "--delay",
-        `${(-Math.random() * 18).toFixed(1)}s`
-      );
-
-      field.append(fly);
-    }
+    field.append(fly);
   }
+}
 
 
-  // =========================================================
-  // 8. CAREER JOURNEY — RESPONSIVE TIMELINE
-  // =========================================================
 
-  function initializeJourney() {
 
-    const scene = $(".growth-scene");
+function initializeJourney() {
+  const scene = document.querySelector(".growth-scene");
+  const path = scene?.querySelector(".journey-path-progress");
+  const cards = [...(scene?.querySelectorAll(".journey-card") || [])];
+  const markers = [...(scene?.querySelectorAll("[data-marker]") || [])];
 
-    const cards = [
-      ...(scene?.querySelectorAll(".journey-card") || [])
+  if (!scene || !path || !cards.length) return;
+
+  // The milestone count comes from the actual HTML cards. This keeps
+  // every card inside the scene, whether there are 4, 7, or 12 items.
+  const totalLength = path.getTotalLength();
+  const count = cards.length;
+  const firstProgress = count === 1 ? 0.5 : 0.045;
+  const lastProgress = count === 1 ? 0.5 : 0.955;
+  const positions = cards.map((_, index) =>
+    count === 1
+      ? 0.5
+      : firstProgress + (index / (count - 1)) * (lastProgress - firstProgress)
+  );
+
+  // Place cards in alternating rails and distribute them evenly from
+  // the top to the bottom of the existing winding path.
+  cards.forEach((card, index) => {
+    const verticalPosition = count === 1
+      ? 50
+      : 5 + (index / (count - 1)) * 90;
+
+    card.style.left = index % 2 === 0 ? "25%" : "75%";
+    card.style.top = `${verticalPosition}%`;
+    card.style.zIndex = String(10 + index);
+  });
+
+  // The stylesheet currently hides the small SVG markers. If they are
+  // enabled later, position as many as are actually present.
+  markers.forEach((marker, index) => {
+    const progressPosition = positions[
+      Math.min(index, positions.length - 1)
     ];
+    const point = path.getPointAtLength(totalLength * progressPosition);
+    marker.setAttribute("cx", point.x);
+    marker.setAttribute("cy", point.y);
+  });
 
-    if (!scene || !cards.length) {
-      console.warn("Career timeline: no journey cards found.");
-      return;
-    }
+  path.style.strokeDasharray = String(totalLength);
+  path.style.strokeDashoffset = String(totalLength);
 
-    /*
-      IMPORTANT:
-      The old S-curve JavaScript positioned cards using left/top.
-      The new timeline must use normal CSS Grid/Flexbox positioning.
-    */
+  const clamp = (value, min = 0, max = 1) =>
+    Math.max(min, Math.min(max, value));
 
-    cards.forEach(card => {
+  let ticking = false;
 
-      // Remove old inline S-curve positioning.
-      card.style.removeProperty("left");
-      card.style.removeProperty("top");
-      card.style.removeProperty("right");
-      card.style.removeProperty("bottom");
+  function updateJourney() {
+    ticking = false;
 
-      // Keep cards in the normal document layout.
-      card.style.position = "relative";
-      card.style.zIndex = "1";
+    const rect = scene.getBoundingClientRect();
+    const availableDistance = Math.max(
+      1,
+      rect.height - window.innerHeight * 0.25
+    );
 
-      // Remove old collapsed/reveal state.
-      card.classList.remove("in");
+    const progress = clamp(
+      (window.innerHeight * 0.75 - rect.top) / availableDistance
+    );
 
-      // Ensure all timeline cards are visible immediately.
-      card.classList.add("visible");
+    path.style.strokeDashoffset = String(totalLength * (1 - progress));
 
-      card.style.opacity = "1";
-      card.style.visibility = "visible";
+    cards.forEach((card, index) => {
+      const active = progress >= positions[index];
+      const isCurrent = active && (
+        index === cards.length - 1 ||
+        progress < positions[index + 1]
+      );
 
+      card.classList.toggle("visible", active);
+      card.classList.toggle("active", isCurrent);
     });
 
-    let ticking = false;
-
-    function updateJourney() {
-
-      ticking = false;
-
-      const triggerLine = window.innerHeight * 0.82;
-
-      let currentActiveCard = -1;
-
-      cards.forEach((card, index) => {
-
-        const rect = card.getBoundingClientRect();
-
-        // Cards remain visible; this only controls active highlighting.
-        const visible = rect.top < triggerLine;
-
-        if (visible) {
-          currentActiveCard = index;
-        }
-
-      });
-
-      cards.forEach((card, index) => {
-
-        card.classList.add("visible");
-
-        card.classList.toggle(
-          "active",
-          index === currentActiveCard
-        );
-
-      });
-    }
-
-    function requestUpdate() {
-
-      if (ticking) return;
-
-      ticking = true;
-
-      requestAnimationFrame(updateJourney);
-    }
-
-    window.addEventListener("scroll", requestUpdate, {
-      passive: true
+    markers.forEach((marker, index) => {
+      marker.classList.toggle(
+        "active",
+        progress >= positions[Math.min(index, positions.length - 1)]
+      );
     });
-
-    window.addEventListener("resize", requestUpdate);
-
-    requestUpdate();
   }
+
+  function requestUpdate() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateJourney);
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  requestUpdate();
+}
 
 
   // =========================================================
-  // 9. IMAGE LIGHTBOX
+  // 7. IMAGE LIGHTBOX
   // =========================================================
 
   function initializeLightbox() {
 
     function openLightbox(image) {
-
       if (!image) return;
 
       $(".lb")?.remove();
-
       const overlay = document.createElement("div");
-
       overlay.className = "lb";
       overlay.setAttribute("role", "dialog");
       overlay.setAttribute("aria-modal", "true");
-      overlay.setAttribute(
-        "aria-label",
-        "Certificate image preview"
-      );
+      overlay.setAttribute("aria-label", "Certificate image preview");
 
       const enlargedImage = document.createElement("img");
-
       enlargedImage.src = image.src;
       enlargedImage.alt = image.alt;
-
       overlay.append(enlargedImage);
 
-      overlay.addEventListener("click", () => {
-        overlay.remove();
-      });
-
+      overlay.addEventListener("click", () => overlay.remove());
       document.body.append(overlay);
     }
 
-
     document.addEventListener("click", event => {
-
-      const image = event.target.closest(
-        ".card .img img, .tl img"
-      );
-
+      const image = event.target.closest(".card .img img, .tl img");
       if (image) {
         openLightbox(image);
         return;
       }
 
-      const certificateTrigger = event.target.closest(
-        ".cert-image[role='button']"
-      );
-
+      const certificateTrigger = event.target.closest(".cert-image[role='button']");
       if (certificateTrigger) {
         openLightbox($("img", certificateTrigger));
       }
-
     });
 
-
     document.addEventListener("keydown", event => {
-
-      if (event.key === "Escape") {
-        $(".lb")?.remove();
-      }
+      if (event.key === "Escape") $(".lb")?.remove();
 
       if (event.key === "Enter" || event.key === " ") {
-
-        const trigger = event.target.closest?.(
-          ".cert-image[role='button']"
-        );
-
+        const trigger = event.target.closest?.(".cert-image[role='button']");
         if (!trigger) return;
-
         event.preventDefault();
-
         openLightbox($("img", trigger));
       }
-
     });
   }
 
 
   // =========================================================
-  // 10. MOBILE NAVIGATION
+  // 8. MOBILE NAVIGATION
   // =========================================================
 
   function initializeMobileMenu() {
@@ -1103,11 +897,12 @@
       }
 
     });
+
   }
 
 
   // =========================================================
-  // 11. CURSOR GLOW AND CARD SPOTLIGHT
+  // 9. CURSOR GLOW AND CARD SPOTLIGHT
   // =========================================================
 
   function initializeCursorEffects() {
@@ -1119,13 +914,13 @@
       const glow = $("#glow");
 
       if (glow) {
+
         glow.style.transform =
           `translate(${event.clientX}px, ${event.clientY}px)`;
       }
 
-      const card = event.target.closest(
-        ".box, .card, .sk"
-      );
+
+      const card = event.target.closest(".box, .card, .sk");
 
       if (!card) return;
 
@@ -1142,11 +937,12 @@
       );
 
     });
+
   }
 
 
   // =========================================================
-  // 12. GITHUB PROFILE AND REPOSITORIES
+  // 10. GITHUB PROFILE AND REPOSITORIES
   // =========================================================
 
   async function initializeGitHub() {
@@ -1174,18 +970,21 @@
 
 
     if ($("#ghAvatar")) {
+
       $("#ghAvatar").src = profile.avatar_url;
       $("#ghAvatar").hidden = false;
     }
 
 
     if ($("#ghName")) {
+
       $("#ghName").textContent =
         profile.name || `@${username}`;
     }
 
 
     if ($("#ghMeta")) {
+
       $("#ghMeta").textContent =
         `${profile.public_repos} public repositories · ${profile.followers} followers`;
     }
@@ -1198,6 +997,7 @@
       repositories.forEach(repository => {
 
         if (repository.language) {
+
           languages[repository.language] =
             (languages[repository.language] || 0) + 1;
         }
@@ -1246,11 +1046,10 @@
       }
 
     }
+
   }
-
-
-  // =========================================================
-  // 13. CONTACT FORM
+    // =========================================================
+  // 11. CONTACT FORM
   // =========================================================
 
   function initializeContactForm() {
@@ -1281,16 +1080,18 @@
       window.location.href = mailto;
 
       if ($("#formMsg")) {
+
         $("#formMsg").textContent =
           "Opening your email app to send the message.";
       }
 
     });
+
   }
 
 
   // =========================================================
-  // 14. FOOTER YEAR
+  // 12. FOOTER YEAR
   // =========================================================
 
   function initializeYear() {
@@ -1300,11 +1101,12 @@
     if (year) {
       year.textContent = new Date().getFullYear();
     }
+
   }
 
 
   // =========================================================
-  // 15. PAGE SCROLL PROGRESS BAR
+  // 13. PAGE SCROLL PROGRESS BAR
   // =========================================================
 
   function initializeScrollProgress() {
@@ -1335,32 +1137,40 @@
     window.addEventListener("resize", updateProgress);
 
     updateProgress();
+
   }
 
 
   // =========================================================
-  // 16. INITIALIZE EVERYTHING
+  // 14. INITIALIZE EVERYTHING
   // =========================================================
 
   async function initializePortfolio() {
 
-    // Initialize filters before JSON cards are rendered.
-    initializePortfolioFilters();
-
     initializeTyping();
+
     initializeFloaters();
+
     initializeLightbox();
+
     initializeMobileMenu();
+
     initializeCursorEffects();
+
     initializeFireflies();
+
     initializeJourney();
+
     initializeContactForm();
+
     initializeYear();
+
     initializeScrollProgress();
 
     await loadPortfolioData();
 
     initializeGitHub();
+
   }
 
 
@@ -1381,3 +1191,116 @@
   }
 
 })();
+
+/* =========================================
+   SKILLS & PROJECTS SEARCH AND FILTER
+========================================= */
+
+function initializePortfolioFilters() {
+
+    function setupFilter(config) {
+        const container = document.getElementById(config.container);
+        const searchInput = document.getElementById(config.search);
+        const categorySelect = document.getElementById(config.category);
+        const emptyMessage = document.getElementById(config.empty);
+
+        if (!container || !searchInput || !categorySelect) return;
+
+        function getCards() {
+            return Array.from(container.children).filter(
+                element => element.nodeType === 1
+            );
+        }
+
+        function populateCategories() {
+            const categories = [
+                ...new Set(
+                    getCards()
+                        .map(card => card.dataset.category?.trim())
+                        .filter(Boolean)
+                )
+            ].sort((a, b) => a.localeCompare(b));
+
+            categorySelect.innerHTML =
+                '<option value="all">All Categories</option>';
+
+            categories.forEach(category => {
+                const option = document.createElement("option");
+                option.value = category.toLowerCase();
+                option.textContent = category;
+                categorySelect.appendChild(option);
+            });
+        }
+
+        function applyFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            const selectedCategory = categorySelect.value.toLowerCase();
+
+            let visibleCount = 0;
+
+            getCards().forEach(card => {
+                const searchableText = card.textContent.toLowerCase();
+                const cardCategory =
+                    (card.dataset.category || "").toLowerCase();
+
+                const matchesSearch = searchableText.includes(query);
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    cardCategory === selectedCategory;
+
+                const visible = matchesSearch && matchesCategory;
+
+                card.hidden = !visible;
+
+                if (visible) visibleCount++;
+            });
+
+            if (emptyMessage) {
+                emptyMessage.hidden = visibleCount !== 0;
+            }
+        }
+
+        searchInput.addEventListener("input", applyFilters);
+        categorySelect.addEventListener("change", applyFilters);
+
+        // Rebuild categories after the existing renderer loads cards.
+        populateCategories();
+        applyFilters();
+
+        // Refresh filters when the existing section renders new cards.
+        const observer = new MutationObserver(() => {
+            const previousValue = categorySelect.value;
+            populateCategories();
+
+            if (
+                [...categorySelect.options].some(
+                    option => option.value === previousValue
+                )
+            ) {
+                categorySelect.value = previousValue;
+            }
+
+            applyFilters();
+        });
+
+        observer.observe(container, { childList: true });
+    }
+
+    setupFilter({
+        container: "skillGrid",
+        search: "skillSearch",
+        category: "skillCategory",
+        empty: "skillEmpty"
+    });
+
+    setupFilter({
+        container: "projList",
+        search: "projectSearch",
+        category: "projectCategory",
+        empty: "projectEmpty"
+    });
+}
+
+// Your main.js uses defer, so the HTML is already parsed here.
+initializePortfolioFilters();

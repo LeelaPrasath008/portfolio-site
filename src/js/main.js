@@ -241,117 +241,65 @@
 
 
     // -------------------------------------------------------
-    // EXPERIENCE — INTERACTIVE INTERNSHIP DOSSIER CONSOLE
+    // EXPERIENCE
     // -------------------------------------------------------
 
-    if (Array.isArray(experience) && experience.length && $("#expList")) {
-      const expContainer = $("#expList");
-      const consoleWrap = document.createElement("div");
-      consoleWrap.className = "exp-console";
+    if (experience && $("#expList")) {
 
-      const rail = document.createElement("div");
-      rail.className = "exp-rail";
-      rail.setAttribute("role", "tablist");
-      rail.setAttribute("aria-label", "Internship roles");
+      $("#expList").innerHTML =
+        experience.map((item, index) => `
+          <article class="tl rv">
 
-      const stage = document.createElement("div");
-      stage.className = "exp-stage";
-      stage.setAttribute("role", "tabpanel");
-
-      let activeIdx = 0;
-
-      function renderExpStage(index) {
-        activeIdx = (index + experience.length) % experience.length;
-        const item = experience[activeIdx];
-        const num = String(activeIdx + 1).padStart(2, "0");
-
-        rail.querySelectorAll(".exp-tab").forEach((btn, i) => {
-          const isAct = i === activeIdx;
-          btn.classList.toggle("is-active", isAct);
-          btn.setAttribute("aria-selected", String(isAct));
-        });
-
-        stage.innerHTML = `
-          <div>
-            <div class="exp-stage-meta">
-              <span class="exp-badge"><i></i> Dossier ${num} · Internship</span>
-              <span class="exp-period-pill">${esc(item.period)}</span>
+            <div class="n">
+              ${String(index + 1).padStart(2, "0")}
             </div>
-            <div class="exp-stage-grid">
-              <div>
-                <h3 class="exp-stage-title">${esc(item.role)}</h3>
-                <p class="exp-stage-company">${esc(item.company)}</p>
-                <ul class="exp-stage-points">
-                  ${(item.points || []).map(p => `<li>${esc(p)}</li>`).join("")}
-                </ul>
-              </div>
-              <div class="exp-cert-slot"></div>
-            </div>
-          </div>
-          <div class="exp-stage-footer">
-            <span class="exp-counter">${num} / ${String(experience.length).padStart(2, "0")}</span>
-            <div class="exp-nav-btns">
-              <button type="button" class="exp-nav-btn" data-dir="-1">← Prev</button>
-              <button type="button" class="exp-nav-btn" data-dir="1">Next →</button>
-            </div>
-          </div>
-        `;
 
-        const slot = stage.querySelector(".exp-cert-slot");
-        const grid = stage.querySelector(".exp-stage-grid");
+            <div>
+              <h3>${esc(item.role)}</h3>
 
-        if (item.id && slot) {
-          findImg("internships", item.id).then(url => {
-            if (!slot.isConnected) return;
+              <p class="co">
+                ${esc(item.company)}
+              </p>
+
+              <ul>
+                ${(item.points || []).map(point => `
+                  <li>${esc(point)}</li>
+                `).join("")}
+              </ul>
+
+              <span
+                class="im"
+                data-id="${esc(item.id)}">
+              </span>
+            </div>
+
+            <small>
+              ${esc(item.period)}
+            </small>
+
+          </article>
+        `).join("");
+
+      $$(".im").forEach(element => {
+
+        findImg("internships", element.dataset.id)
+          .then(url => {
+
             if (url) {
-              slot.innerHTML = `
-                <div class="exp-cert-frame tl" title="Click to enlarge certificate">
-                  <img src="${url}" alt="${esc(item.company)} internship certificate" loading="lazy">
-                  <div class="exp-cert-caption">
-                    <span>Certificate</span>
-                    <span>Zoom ↗</span>
-                  </div>
-                </div>
-              `;
+              const img = document.createElement("img");
+
+              img.src = url;
+              img.alt = element.dataset.id;
+              img.loading = "lazy";
+
+              element.replaceWith(img);
             } else {
-              grid?.classList.add("no-media");
-              slot.remove();
+              element.remove();
             }
-          });
-        } else {
-          grid?.classList.add("no-media");
-          slot?.remove();
-        }
 
-        stage.querySelectorAll(".exp-nav-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            renderExpStage(activeIdx + Number(btn.dataset.dir));
           });
-        });
-      }
 
-      experience.forEach((item, i) => {
-        const num = String(i + 1).padStart(2, "0");
-        const tab = document.createElement("button");
-        tab.type = "button";
-        tab.className = "exp-tab";
-        tab.setAttribute("role", "tab");
-        tab.innerHTML = `
-          <div class="exp-tab-top">
-            <span>${num}</span>
-            <span>${esc(item.period)}</span>
-          </div>
-          <div class="exp-tab-role">${esc(item.role)}</div>
-          <div class="exp-tab-co">${esc(item.company)}</div>
-        `;
-        tab.addEventListener("click", () => renderExpStage(i));
-        rail.appendChild(tab);
       });
-
-      consoleWrap.appendChild(rail);
-      consoleWrap.appendChild(stage);
-      expContainer.replaceChildren(consoleWrap);
-      renderExpStage(0);
     }
 
 

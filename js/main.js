@@ -82,10 +82,10 @@
 
     const [projects, certificates, experience, skills] =
       await Promise.all([
-        J("src/data/projects.json"),
-        J("src/data/certifications.json"),
-        J("src/data/experience.json"),
-        J("src/data/skills.json")
+        J("data/projects.json"),
+        J("data/certifications.json"),
+        J("data/experience.json"),
+        J("data/skills.json")
       ]);
 
 

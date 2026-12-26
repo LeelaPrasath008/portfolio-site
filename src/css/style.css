@@ -6,7 +6,12 @@
 
 /* 01. COLOR SYSTEM
 --------------------------------------------------------- */
-
+#journey .particle,
+#journey .particles,
+#journey .floating-particles {
+    z-index: 0 !important;
+    pointer-events: none;
+}
 :root{
     --bg: #071a12;
     --bg2: #0b2117;
@@ -866,71 +871,26 @@ h1:hover .o{
     cursor: zoom-in;
 }
 
-/* COMPACT PROJECT CARDS ONLY */
+/* 17. PROJECTS AND CERTIFICATES
+--------------------------------------------------------- */
 
-#projList {
+.cards{
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    align-items: stretch;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
 }
 
-#projList .card {
-    border-radius: 20px;
+.cards.sm{
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(250px, 1fr)
+    );
 }
 
-#projList .card .img {
-    aspect-ratio: 16 / 8;
-}
-
-#projList .card .body {
-    gap: .4rem;
-    padding: .9rem 1.1rem 1rem;
-}
-
-#projList .card h3 {
-    font-size: 1rem;
-    line-height: 1.4;
-}
-
-#projList .card p {
-    font-size: .84rem;
-    line-height: 1.5;
-
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-#projList .card .chips span {
-    padding: .16rem .5rem;
-    font-size: .7rem;
-}
-
-#projList .card .row {
-    gap: .45rem;
-    padding-top: .5rem;
-}
-
-#projList .card .row .btn {
-    padding: .4rem .85rem;
-    font-size: .8rem;
-}
-
-/* Responsive layout */
-@media (max-width: 700px) {
-    #projList {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* Compact Project Cards */
-
-.card {
+.card{
     position: relative;
     overflow: hidden;
+
     display: flex;
     flex-direction: column;
 
@@ -942,7 +902,8 @@ h1:hover .o{
     );
 
     border: 1px solid var(--bd);
-    border-radius: 20px;
+    border-radius: 24px;
+
     text-decoration: none;
 
     transition:
@@ -951,20 +912,22 @@ h1:hover .o{
         box-shadow .3s;
 }
 
-.card:hover {
-    transform: translateY(-5px);
+.card:hover{
+    transform: translateY(-7px);
+
     border-color: var(--a);
 
     box-shadow:
-        0 18px 45px -25px rgba(67, 157, 88, .5),
-        0 0 20px rgba(91, 174, 111, .08);
+        0 24px 60px -25px rgba(67, 157, 88, .5),
+        0 0 25px rgba(91, 174, 111, .08);
 }
 
-/* Smaller project image */
-.card .img {
-    aspect-ratio: 16 / 8;
+.card .img{
+    aspect-ratio: 16 / 9;
+
     display: grid;
     place-items: center;
+
     overflow: hidden;
 
     color: rgba(220, 238, 210, .2);
@@ -976,92 +939,68 @@ h1:hover .o{
         #254d32
     );
 
-    font: 800 2.5rem "Unbounded", sans-serif;
+    font: 800 3rem "Unbounded", sans-serif;
 }
 
-.card .img img {
+.card .img img{
     width: 100%;
     height: 100%;
+
     object-fit: cover;
+
     transition: transform .6s;
     cursor: zoom-in;
 }
 
-.card:hover .img img {
-    transform: scale(1.05);
+.card:hover .img img{
+    transform: scale(1.06);
 }
 
-/* Reduced internal spacing */
-.card .body {
+.card .body{
     display: flex;
     flex-direction: column;
     flex: 1;
-    gap: .45rem;
-    padding: 1rem 1.15rem 1.1rem;
+    gap: .6rem;
+
+    padding: 1.3rem 1.5rem 1.6rem;
 }
 
-/* Project title */
-.card h3 {
-    font: 800 1rem "Unbounded", sans-serif;
-    line-height: 1.4;
+.card h3{
+    font: 800 1.1rem "Unbounded", sans-serif;
 }
 
-/* Project description */
-.card p {
+.card p{
     color: var(--mut);
-    font-size: .85rem;
-    line-height: 1.5;
-
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-size: .93rem;
 }
 
-/* Technology chips */
-.card .chips span {
-    padding: .18rem .55rem;
-    font-size: .7rem;
+.card .chips span{
+    padding: .2rem .7rem;
+    font-size: .75rem;
 }
 
-/* Project buttons */
-.row {
+.row{
     display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
+    gap: .6rem;
+
     margin-top: auto;
-    padding-top: .55rem;
+    padding-top: .8rem;
 }
 
-.row .btn {
-    padding: .4rem .9rem;
-    font-size: .8rem;
-}
-
-/* Mobile adjustments */
-@media (max-width: 600px) {
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .card .img {
-        aspect-ratio: 16 / 8;
-    }
-
-    .card .body {
-        padding: .9rem 1rem 1rem;
-    }
+.row .btn{
+    padding: .5rem 1.1rem;
+    font-size: .85rem;
 }
 
 /* Certificate images */
-.cert {
+
+.cert{
     background: #0b2117 !important;
 }
 
-.cert img {
+.cert img{
     object-fit: contain !important;
 }
-
 
 /* 18. GITHUB
 --------------------------------------------------------- */
@@ -1417,7 +1356,7 @@ body::before{
             rgba(3, 12, 7, .85),
             transparent 55%
         ),
-        url("../assets/images/bg.jpg");
+        url("../../assets/images/bg.jpg");
 
     background-size: cover;
     background-position: center;
@@ -3586,80 +3525,34 @@ section > .lbl{
 }
 
 /* ABOUT SECTION — MOBILE LAYOUT FIX */
-
-/* ABOUT SECTION — IMPROVED MOBILE LAYOUT */
-
 @media (max-width: 768px) {
 
-    #about {
-        height: auto !important;
-        min-height: auto !important;
-        overflow: visible !important;
-        padding: 65px 18px !important;
-    }
+  #about {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    padding: 70px 20px !important;
+  }
 
-    #about .container,
-    #about .about-content,
-    #about .about-card,
-    #about .forest-board-content {
-        width: 100%;
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow: visible !important;
-        box-sizing: border-box;
-    }
+  #about .container,
+  #about .about-content,
+  #about .about-card {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
 
-    /* About text container */
-    #about .forest-board-content {
-        padding: 22px 18px !important;
-    }
-
-    /* Readable paragraphs */
-    #about p {
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
-        white-space: normal !important;
-        overflow-wrap: break-word;
-
-        font-size: 15px !important;
-        line-height: 1.85 !important;
-        margin-bottom: 16px;
-        text-align: left;
-    }
-
-    /* Headings */
-    #about h2 {
-        font-size: clamp(25px, 7vw, 32px) !important;
-        line-height: 1.3;
-    }
-
-    #about h3 {
-        font-size: 19px !important;
-        line-height: 1.4;
-    }
+  #about p {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
 
 }
-
-/* Smaller phones */
-@media (max-width: 400px) {
-
-    #about {
-        padding: 50px 14px !important;
-    }
-
-    #about .forest-board-content {
-        padding: 18px 14px !important;
-    }
-
-    #about p {
-        font-size: 14.5px !important;
-        line-height: 1.8 !important;
-    }
-
-}
-
 
 /* =========================================
    PORTFOLIO SEARCH & FILTER
@@ -3764,90 +3657,441 @@ section > .lbl{
     display: none !important;
 }
 
+/* =========================================
+   CAREER TIMELINE — RESPONSIVE GLASS DESIGN
+   Scoped to #journey only
+========================================= */
 
-/* ABOUT SECTION — ALIGNMENT FIX */
-
-#about {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-inline: 24px;
-    box-sizing: border-box;
+#journey {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
 }
 
-/* Keep the section heading aligned with the content box */
-#about > .lbl {
-    width: min(900px, 100%);
-    margin-inline: auto;
-    text-align: left;
-    box-sizing: border-box;
+/* Keep decorative particles and old path behind content */
+#journey .growth-scene {
+    position: relative;
+    isolation: isolate;
+    z-index: 1;
 }
 
-/* Center the About box */
-#about .about-container {
-    width: min(900px, 100%);
-    margin: 25px auto 0;
-    box-sizing: border-box;
+#journey .journey-heading,
+#journey .journey-ending {
+    position: relative;
+    z-index: 3;
 }
 
-/* Mobile alignment */
-@media (max-width: 768px) {
-    #about {
-        padding-inline: 18px;
-    }
-
-    #about > .lbl {
-        width: 100%;
-    }
-
-    #about .about-container {
-        width: 100%;
-        margin: 20px auto 0;
-    }
+/* Disable the old winding SVG path */
+#journey .journey-path-layer {
+    display: none !important;
 }
-/* CERTIFICATES — 4 CARDS PER ROW */
 
-#certList {
+/* Timeline layout */
+#journey .journey-timeline {
+    --timeline-line: #4ade80;
+
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(35px, 8vw, 110px);
+    row-gap: 38px;
+    width: min(100%, 1100px);
+    margin: 70px auto 0;
+    padding: 20px 0;
+    isolation: isolate;
 }
 
-#certList .card {
-    width: 100%;
+/* Central glowing line on desktop */
+#journey .journey-timeline::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(74, 222, 128, 0.35) 5%,
+        rgba(74, 222, 128, 0.9) 50%,
+        rgba(74, 222, 128, 0.35) 95%,
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.4);
+}
+
+/* Glass cards */
+#journey .journey-card {
+    position: relative;
+    z-index: 1;
     min-width: 0;
-    max-width: none;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    box-sizing: border-box;
+
+    padding: 25px;
+    border-radius: 18px;
+
+    background: rgba(12, 24, 20, 0.78);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow: visible;
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-#certList .card .img {
+/* Alternate cards around the desktop center line */
+#journey .journey-card:nth-child(odd) {
+    grid-column: 1;
+}
+
+#journey .journey-card:nth-child(even) {
+    grid-column: 2;
+    margin-top: 55px;
+}
+
+/* Small connector from card to central line */
+#journey .journey-card::after {
+    content: "";
+    position: absolute;
+    top: 39px;
+    width: 35px;
+    height: 1px;
+    background: rgba(74, 222, 128, 0.65);
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.35);
+}
+
+#journey .journey-card:nth-child(odd)::after {
+    right: -35px;
+}
+
+#journey .journey-card:nth-child(even)::after {
+    left: -35px;
+}
+
+/* Header: number and date */
+#journey .journey-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 135px;
+    margin-bottom: 20px;
+}
+
+#journey .journey-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 42px;
+    min-height: 30px;
+    padding: 5px 10px;
+    box-sizing: border-box;
+
+    border-radius: 8px;
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    background: rgba(74, 222, 128, 0.09);
+
+    color: #4ade80;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+#journey .journey-date {
+    color: #a6c9b3;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    text-align: right;
+}
+
+/* Monochrome neon SVG icon */
+#journey .journey-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+    margin-bottom: 17px;
+
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 12px;
+    background: rgba(74, 222, 128, 0.07);
+
+    color: #4ade80;
+}
+
+#journey .journey-icon svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Card typography */
+#journey .journey-card h3 {
+    margin: 0 0 9px;
+    color: #f0fff5;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#journey .journey-category {
+    margin-bottom: 13px;
+    color: #4ade80;
+    font-size: 0.87rem;
+    font-weight: 650;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+#journey .journey-card p {
+    margin: 0 0 17px;
+    color: rgba(231, 242, 235, 0.78);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+#journey .journey-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 15px;
+}
+
+#journey .journey-tags span {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 6px 10px;
+
+    border: 1px solid rgba(74, 222, 128, 0.17);
+    border-radius: 7px;
+    background: rgba(74, 222, 128, 0.065);
+
+    color: #c4e8d0;
+    font-size: 0.73rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+#journey .journey-detail {
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+
+    color: rgba(200, 224, 208, 0.7);
+    font-size: 0.78rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+/* Hover effect */
+@media (hover: hover) and (pointer: fine) {
+    #journey .journey-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(74, 222, 128, 0.55);
+        box-shadow:
+            0 16px 42px rgba(0, 0, 0, 0.3),
+            0 0 22px rgba(74, 222, 128, 0.08);
+    }
+}
+
+/* =========================================
+   MOBILE — LEFT LINE + STACKED GLASS CARDS
+========================================= */
+
+@media (max-width: 700px) {
+    #journey .growth-scene {
+        padding: 0;
+        overflow: visible;
+    }
+
+    #journey .journey-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+
+        width: 100%;
+        margin: 38px 0 0;
+        padding: 5px 0 5px 27px;
+        box-sizing: border-box;
+    }
+
+    /* Vertical neon line on the left */
+    #journey .journey-timeline::before {
+        top: 0;
+        bottom: 0;
+        left: 7px;
+        width: 2px;
+        transform: none;
+
+        background: linear-gradient(
+            to bottom,
+            transparent,
+            rgba(74, 222, 128, 0.65) 4%,
+            #4ade80 50%,
+            rgba(74, 222, 128, 0.65) 96%,
+            transparent
+        );
+
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.55);
+    }
+
+    #journey .journey-card,
+    #journey .journey-card:nth-child(odd),
+    #journey .journey-card:nth-child(even) {
+        grid-column: auto;
+        margin: 0;
+        width: 100%;
+        min-width: 0;
+        padding: 19px;
+        border-radius: 18px;
+        box-sizing: border-box;
+    }
+
+    /* Timeline node */
+    #journey .journey-card::before {
+        content: "";
+        position: absolute;
+        top: 32px;
+        left: -27px;
+
+        width: 12px;
+        height: 12px;
+        box-sizing: border-box;
+
+        border: 2px solid #4ade80;
+        border-radius: 50%;
+        background: #0b1711;
+        box-shadow:
+            0 0 7px #4ade80,
+            0 0 15px rgba(74, 222, 128, 0.55);
+    }
+
+    /* No horizontal desktop connectors on mobile */
+    #journey .journey-card::after {
+        display: none;
+    }
+
+    #journey .journey-card-header {
+        margin-bottom: 16px;
+        gap: 8px;
+    }
+
+    #journey .journey-number {
+        min-width: 40px;
+        min-height: 29px;
+        font-size: 0.78rem;
+    }
+
+    #journey .journey-date {
+        font-size: 0.74rem;
+    }
+
+    #journey .journey-icon {
+        width: 39px;
+        height: 39px;
+        margin-bottom: 13px;
+    }
+
+    #journey .journey-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    #journey .journey-card h3 {
+        font-size: 1.05rem;
+    }
+
+    #journey .journey-card p {
+        font-size: 0.86rem;
+        line-height: 1.7;
+    }
+
+    #journey .journey-tags span {
+        font-size: 0.7rem;
+    }
+}
+
+/* Very narrow screens */
+@media (max-width: 360px) {
+    #journey .journey-timeline {
+        padding-left: 23px;
+    }
+
+    #journey .journey-card,
+    #journey .journey-card:nth-child(odd),
+    #journey .journey-card:nth-child(even) {
+        padding: 16px;
+    }
+
+    #journey .journey-card::before {
+        left: -23px;
+    }
+
+    #journey .journey-date {
+        font-size: 0.69rem;
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    #journey .journey-card {
+        transition: none;
+    }
+}
+
+
+/* Global firefly background layer */
+#fireflyField {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
     overflow: hidden;
 }
 
-#certList .card .img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+/* Keep website content above the decorative background */
+#journey {
+    position: relative;
+    isolation: isolate;
 }
 
-#certList .card .body {
-    padding: 12px;
+#journey .journey-heading,
+#journey .growth-scene,
+#journey .journey-ending {
+    position: relative;
+    z-index: 1;
 }
 
-/* Tablet: 2 per row */
-@media (max-width: 900px) {
-    #certList {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* Mobile: 1 per row */
-@media (max-width: 520px) {
-    #certList {
-        grid-template-columns: 1fr;
-    }
+/* Fireflies must never capture clicks */
+#fireflyField .firefly {
+    pointer-events: none;
 }

@@ -1,535 +1,15 @@
 /* ==========================================================================
-   CREATIVE SECTION-SPECIFIC UI & MOBILE CAREER PATH OPTIMIZATION
+   UNIQUE EXPERIENCE SECTION DESIGN (#experience ONLY)
+   Interactive Internship Dossier Console — Scoped strictly to #experience
    ========================================================================== */
 
-:root {
-  --cr-emerald: #34d399;
-  --cr-emerald-soft: rgba(52, 211, 153, 0.16);
-  --cr-gold: #e5c47b;
-  --cr-gold-soft: rgba(229, 196, 123, 0.16);
-  --cr-cyan: #38bdf8;
-  --cr-cyan-soft: rgba(56, 189, 248, 0.15);
-  --cr-violet: #a78bfa;
-  --cr-surface: rgba(7, 22, 17, 0.72);
-  --cr-surface-strong: rgba(8, 26, 20, 0.88);
-  --cr-border: rgba(167, 243, 208, 0.16);
-  --cr-border-strong: rgba(167, 243, 208, 0.34);
-}
-
-/* --------------------------------------------------------------------------
-   1. HERO — Bioluminescent Editorial Canopy
-   -------------------------------------------------------------------------- */
-.hero {
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 18% 22%, rgba(52, 211, 153, 0.14), transparent 42%),
-    radial-gradient(circle at 82% 72%, rgba(229, 196, 123, 0.11), transparent 44%),
-    linear-gradient(rgba(167, 243, 208, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(167, 243, 208, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* --------------------------------------------------------------------------
-   2. ABOUT — Obsidian Bento Showcase
-   -------------------------------------------------------------------------- */
-#about.about-section {
-  position: relative;
-  background: linear-gradient(180deg, rgba(4, 15, 11, 0.35) 0%, rgba(6, 22, 16, 0.72) 50%, rgba(4, 15, 11, 0.35) 100%);
-  border-top: 1px solid rgba(52, 211, 153, 0.12);
-  border-bottom: 1px solid rgba(52, 211, 153, 0.12);
-}
-
-#about .bento-card,
-#about .glass,
-#about .about-card,
-#about .stat-card {
-  position: relative;
-  background: linear-gradient(145deg, rgba(10, 31, 24, 0.84), rgba(5, 17, 13, 0.92)) !important;
-  border: 1px solid var(--cr-border) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-  overflow: hidden;
-}
-
-#about .bento-card::after,
-#about .glass::after,
-#about .about-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 24px;
-  right: 24px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cr-emerald), var(--cr-gold), transparent);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-#about .bento-card:hover,
-#about .glass:hover,
-#about .about-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--cr-border-strong) !important;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42), 0 0 28px rgba(52, 211, 153, 0.12);
-}
-
-/* --------------------------------------------------------------------------
-   3. CAREER PATH (#journey) — Chronicle Trail & Mobile Accordion Optimization
-   -------------------------------------------------------------------------- */
-#journey.journey-section {
-  position: relative;
-  padding-top: clamp(4.5rem, 8vw, 7rem);
-  padding-bottom: clamp(4rem, 7vw, 6.5rem);
-}
-
-/* Filter bar injected by creative-ui.js */
-.journey-filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 1.5rem auto 0;
-  max-width: 560px;
-}
-
-.journey-filter-btn {
-  appearance: none;
-  border: 1px solid rgba(167, 243, 208, 0.22);
-  background: rgba(8, 25, 19, 0.75);
-  color: #cbd5e1;
-  font: 600 0.78rem/1 'JetBrains Mono', monospace;
-  letter-spacing: 0.04em;
-  padding: 9px 15px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  backdrop-filter: blur(10px);
-}
-
-.journey-filter-btn:hover {
-  border-color: rgba(52, 211, 153, 0.55);
-  color: #f0fdf4;
-  transform: translateY(-1px);
-}
-
-.journey-filter-btn.is-active {
-  background: linear-gradient(135deg, rgba(52, 211, 153, 0.24), rgba(229, 196, 123, 0.18));
-  border-color: var(--cr-emerald);
-  color: #ecfdf5;
-  box-shadow: 0 0 18px rgba(52, 211, 153, 0.24);
-}
-
-/* Desktop & General Card Polish */
-#journey .journey-card {
-  border: 1px solid rgba(167, 243, 208, 0.18) !important;
-  background: linear-gradient(155deg, rgba(10, 32, 24, 0.88), rgba(5, 16, 12, 0.94)) !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-#journey .journey-card[data-kind="education"] {
-  border-top: 2px solid var(--cr-gold) !important;
-}
-
-#journey .journey-card[data-kind="internship"] {
-  border-top: 2px solid var(--cr-emerald) !important;
-}
-
-#journey .journey-card[data-kind="training"] {
-  border-top: 2px solid var(--cr-cyan) !important;
-}
-
-#journey .journey-card.is-hidden-filter {
-  display: none !important;
-}
-
-/* Expand/Collapse button (hidden on desktop, shown on mobile) */
-.journey-mobile-toggle {
-  display: none;
-}
-
-/* MOBILE OPTIMIZATION: Spacious, Decluttered Accordion Timeline */
-@media (max-width: 768px) {
-  #journey.journey-section {
-    padding-top: 4rem;
-    padding-bottom: 3.5rem;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  #journey .journey-heading {
-    margin-bottom: 1.75rem !important;
-  }
-
-  #journey .journey-heading h2 {
-    font-size: clamp(1.7rem, 7vw, 2.2rem);
-    line-height: 1.18;
-  }
-
-  #journey .journey-heading p {
-    font-size: 0.92rem;
-    line-height: 1.55;
-    max-width: 34ch;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  #journey .journey-hint {
-    display: none;
-  }
-
-  .journey-filter-bar {
-    gap: 6px;
-    margin-top: 1.2rem;
-    justify-content: center;
-  }
-
-  .journey-filter-btn {
-    padding: 7px 12px;
-    font-size: 0.72rem;
-  }
-
-  #journey .growth-scene {
-    min-height: auto !important;
-    padding: 0 !important;
-  }
-
-  #journey .journey-timeline {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-    margin-top: 24px !important;
-    padding: 4px 0 4px 22px !important;
-    position: relative !important;
-    width: 100% !important;
-  }
-
-  #journey .journey-timeline::before {
-    left: 6px !important;
-    width: 2px !important;
-  }
-
-  #journey .journey-card,
-  #journey .journey-card:nth-child(odd),
-  #journey .journey-card:nth-child(even) {
-    position: relative !important;
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: auto !important;
-    border-radius: 16px !important;
-    padding: 16px 16px 14px !important;
-    margin: 0 !important;
-    text-align: left !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    transform: none !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    gap: 0 !important;
-  }
-
-  #journey .journey-card::before {
-    top: 22px !important;
-    left: -22px !important;
-    width: 10px !important;
-    height: 10px !important;
-  }
-
-  /* Compact single-row header: number + date + kind badge */
-  #journey .journey-card-header {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    margin-bottom: 10px !important;
-    gap: 8px !important;
-  }
-
-  #journey .journey-number {
-    min-width: auto !important;
-    min-height: auto !important;
-    padding: 3px 9px !important;
-    font-size: 0.7rem !important;
-    letter-spacing: 1.5px !important;
-    border-radius: 999px !important;
-    background: rgba(52, 211, 153, 0.14) !important;
-    border: 1px solid rgba(52, 211, 153, 0.28) !important;
-    margin: 0 !important;
-  }
-
-  #journey .journey-date {
-    font-size: 0.72rem !important;
-    letter-spacing: 0.05em !important;
-    margin: 0 !important;
-    color: var(--cr-gold) !important;
-  }
-
-  /* Hide oversized standalone icon box on mobile to save vertical space */
-  #journey .journey-icon {
-    display: none !important;
-  }
-
-  #journey .journey-card h3 {
-    max-width: none !important;
-    font-size: 1.02rem !important;
-    line-height: 1.32 !important;
-    margin: 0 0 4px !important;
-    text-align: left !important;
-  }
-
-  #journey .journey-category {
-    max-width: none !important;
-    font-size: 0.78rem !important;
-    line-height: 1.4 !important;
-    margin: 0 !important;
-    color: #9ae6b4 !important;
-    text-align: left !important;
-  }
-
-  /* Collapsible body container on mobile */
-  .journey-card-body {
-    overflow: hidden;
-    max-height: 0;
-    opacity: 0;
-    margin-top: 0;
-    transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
-  }
-
-  #journey .journey-card.is-expanded .journey-card-body {
-    max-height: 420px;
-    opacity: 1;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(167, 243, 208, 0.12);
-  }
-
-  #journey .journey-card .journey-card-body p {
-    display: block !important;
-    font-size: 0.84rem !important;
-    line-height: 1.58 !important;
-    color: #cbd5e1 !important;
-    margin: 0 0 10px !important;
-    text-align: left !important;
-  }
-
-  #journey .journey-card .journey-tags {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
-    margin: 0 0 10px !important;
-    justify-content: flex-start !important;
-  }
-
-  #journey .journey-card .journey-tags span {
-    font-size: 0.68rem !important;
-    padding: 4px 9px !important;
-    border-radius: 999px !important;
-    background: rgba(52, 211, 153, 0.1) !important;
-    border: 1px solid rgba(52, 211, 153, 0.24) !important;
-    color: #d1fae5 !important;
-  }
-
-  #journey .journey-card .journey-detail {
-    max-width: none !important;
-    font-size: 0.76rem !important;
-    line-height: 1.45 !important;
-    color: #e5c47b !important;
-    text-align: left !important;
-    margin: 0 !important;
-  }
-
-  /* Toggle button */
-  .journey-mobile-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 10px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid rgba(167, 243, 208, 0.2);
-    background: rgba(255, 255, 255, 0.03);
-    color: #a7f3d0;
-    font: 600 0.72rem/1 'JetBrains Mono', monospace;
-    cursor: pointer;
-    align-self: flex-start;
-    transition: background 0.2s ease, border-color 0.2s ease;
-  }
-
-  .journey-mobile-toggle:active,
-  #journey .journey-card.is-expanded .journey-mobile-toggle {
-    background: rgba(52, 211, 153, 0.14);
-    border-color: rgba(52, 211, 153, 0.45);
-  }
-
-  .journey-mobile-toggle .chev {
-    display: inline-block;
-    transition: transform 0.25s ease;
-  }
-
-  #journey .journey-card.is-expanded .journey-mobile-toggle .chev {
-    transform: rotate(180deg);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   4. SKILLS (#skills) — Interactive Tech Matrix
-   -------------------------------------------------------------------------- */
-#skills {
-  position: relative;
-  background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.07), transparent 60%);
-}
-
-#skills .skill-card,
-#skills .sk-card,
-#skills .card,
-#skills [class*="skill"] > article {
-  background: linear-gradient(160deg, rgba(11, 29, 34, 0.84), rgba(6, 17, 20, 0.92)) !important;
-  border: 1px solid rgba(56, 189, 248, 0.2) !important;
-  border-top: 3px solid var(--cr-cyan) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-#skills .skill-card:hover,
-#skills .sk-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(56, 189, 248, 0.48) !important;
-  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42), 0 0 24px rgba(56, 189, 248, 0.14);
-}
-
-/* --------------------------------------------------------------------------
-   5. EXPERIENCE (#experience) — Spotlight Dossier Cards
-   -------------------------------------------------------------------------- */
 #experience {
-  position: relative;
-  background: linear-gradient(180deg, rgba(10, 24, 18, 0.25), rgba(14, 28, 20, 0.65), rgba(10, 24, 18, 0.25));
+  --exp-emerald: #34d399;
+  --exp-gold: #e5c47b;
+  --exp-border: rgba(167, 243, 208, 0.16);
 }
 
-#experience .exp-card,
-#experience .experience-card,
-#experience article {
-  border-left: 3px solid var(--cr-gold) !important;
-  background: linear-gradient(135deg, rgba(16, 29, 23, 0.88), rgba(7, 16, 13, 0.94)) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-#experience .exp-card:hover,
-#experience .experience-card:hover,
-#experience article:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45), 0 0 24px rgba(229, 196, 123, 0.14);
-}
-
-/* --------------------------------------------------------------------------
-   6. PROJECTS (#projects) — Cinema Showcase Gallery
-   -------------------------------------------------------------------------- */
-#projects {
-  position: relative;
-  background: radial-gradient(circle at 80% 15%, rgba(52, 211, 153, 0.08), transparent 48%),
-              radial-gradient(circle at 15% 85%, rgba(167, 139, 250, 0.08), transparent 48%);
-}
-
-#projects .proj-card,
-#projects .project-card,
-#projects article {
-  background: linear-gradient(165deg, rgba(10, 25, 22, 0.9), rgba(5, 13, 12, 0.96)) !important;
-  border: 1px solid rgba(167, 243, 208, 0.16) !important;
-  border-radius: 22px !important;
-  overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-#projects .proj-card:hover,
-#projects .project-card:hover,
-#projects article:hover {
-  transform: translateY(-6px);
-  border-color: rgba(52, 211, 153, 0.45) !important;
-  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.5), 0 0 30px rgba(52, 211, 153, 0.15);
-}
-
-/* --------------------------------------------------------------------------
-   7. CERTIFICATIONS (#certs) — Credential Vault
-   -------------------------------------------------------------------------- */
-#certs.certifications-section {
-  position: relative;
-  background: linear-gradient(180deg, rgba(18, 22, 15, 0.2), rgba(22, 24, 16, 0.55), rgba(18, 22, 15, 0.2));
-}
-
-#certs .cert-card,
-#certs article {
-  background: linear-gradient(150deg, rgba(18, 27, 21, 0.9), rgba(9, 15, 12, 0.95)) !important;
-  border: 1px solid rgba(229, 196, 123, 0.24) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-#certs .cert-card:hover,
-#certs article:hover {
-  transform: translateY(-5px);
-  border-color: rgba(229, 196, 123, 0.58) !important;
-  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.46), 0 0 24px rgba(229, 196, 123, 0.16);
-}
-
-/* --------------------------------------------------------------------------
-   8. GITHUB (#github) — Terminal Telemetry Panel
-   -------------------------------------------------------------------------- */
-#github {
-  position: relative;
-}
-
-#github .gh-card,
-#github .github-card,
-#github .glass {
-  background: linear-gradient(180deg, rgba(8, 20, 17, 0.92), rgba(4, 12, 10, 0.96)) !important;
-  border: 1px solid rgba(52, 211, 153, 0.24) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(52, 211, 153, 0.12);
-}
-
-/* --------------------------------------------------------------------------
-   9. CONTACT (#contact) — Concierge Signal Deck
-   -------------------------------------------------------------------------- */
-#contact {
-  position: relative;
-  background: radial-gradient(ellipse at 50% 100%, rgba(52, 211, 153, 0.12), transparent 62%);
-}
-
-#contact .contact-card,
-#contact .glass,
-#contact form {
-  background: linear-gradient(155deg, rgba(10, 30, 23, 0.88), rgba(5, 16, 13, 0.95)) !important;
-  border: 1px solid rgba(167, 243, 208, 0.2) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.42);
-}
-
-/* --------------------------------------------------------------------------
-   5B. EXPERIENCE (#experience) — Interactive Mission Dossier Console
-   -------------------------------------------------------------------------- */
-#experience {
-  position: relative;
-}
-
-.exp-console {
+#experience .exp-console {
   display: grid;
   grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
   gap: 22px;
@@ -537,13 +17,13 @@
   margin-top: 1.4rem;
 }
 
-.exp-rail {
+#experience .exp-rail {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.exp-tab {
+#experience .exp-tab {
   position: relative;
   appearance: none;
   width: 100%;
@@ -561,7 +41,7 @@
   overflow: hidden;
 }
 
-.exp-tab::before {
+#experience .exp-tab::before {
   content: "";
   position: absolute;
   left: 0;
@@ -573,45 +53,45 @@
   transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 
-.exp-tab:hover {
+#experience .exp-tab:hover {
   border-color: rgba(229, 196, 123, 0.42);
   transform: translateX(3px);
 }
 
-.exp-tab.is-active {
+#experience .exp-tab.is-active {
   border-color: rgba(229, 196, 123, 0.65);
   background: linear-gradient(135deg, rgba(20, 48, 35, 0.94), rgba(8, 23, 17, 0.96));
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), 0 0 22px rgba(229, 196, 123, 0.12);
 }
 
-.exp-tab.is-active::before {
-  background: linear-gradient(180deg, var(--cr-gold), var(--cr-emerald));
+#experience .exp-tab.is-active::before {
+  background: linear-gradient(180deg, var(--exp-gold), var(--exp-emerald));
   box-shadow: 0 0 12px rgba(229, 196, 123, 0.7);
 }
 
-.exp-tab-top {
+#experience .exp-tab-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   font: 600 0.7rem/1 'JetBrains Mono', monospace;
   letter-spacing: 0.08em;
-  color: var(--cr-gold);
+  color: var(--exp-gold);
 }
 
-.exp-tab-role {
+#experience .exp-tab-role {
   font: 700 0.96rem/1.3 'DM Sans', sans-serif;
   color: #f0fdf4;
 }
 
-.exp-tab-co {
+#experience .exp-tab-co {
   font-size: 0.8rem;
   color: #9ae6b4;
   opacity: 0.9;
 }
 
 /* Main Dossier Stage */
-.exp-stage {
+#experience .exp-stage {
   position: relative;
   border-radius: 22px;
   border: 1px solid rgba(229, 196, 123, 0.28);
@@ -634,7 +114,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.exp-stage-meta {
+#experience .exp-stage-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -644,7 +124,7 @@
   border-bottom: 1px solid rgba(167, 243, 208, 0.14);
 }
 
-.exp-badge {
+#experience .exp-badge {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -658,47 +138,47 @@
   text-transform: uppercase;
 }
 
-.exp-badge i {
+#experience .exp-badge i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--cr-emerald);
-  box-shadow: 0 0 8px var(--cr-emerald);
+  background: var(--exp-emerald);
+  box-shadow: 0 0 8px var(--exp-emerald);
 }
 
-.exp-period-pill {
+#experience .exp-period-pill {
   padding: 5px 12px;
   border-radius: 999px;
   background: rgba(229, 196, 123, 0.14);
   border: 1px solid rgba(229, 196, 123, 0.34);
-  color: var(--cr-gold);
+  color: var(--exp-gold);
   font: 600 0.74rem/1 'JetBrains Mono', monospace;
 }
 
-.exp-stage-grid {
+#experience .exp-stage-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(180px, 0.85fr);
   gap: 22px;
   align-items: start;
 }
 
-.exp-stage-grid.no-media {
+#experience .exp-stage-grid.no-media {
   grid-template-columns: 1fr;
 }
 
-.exp-stage-title {
+#experience .exp-stage-title {
   font: 800 clamp(1.25rem, 2.3vw, 1.75rem)/1.22 'Unbounded', sans-serif;
   color: #f8fafc;
   margin: 0 0 6px;
 }
 
-.exp-stage-company {
+#experience .exp-stage-company {
   font: 600 0.95rem/1.4 'DM Sans', sans-serif;
-  color: var(--cr-gold);
+  color: var(--exp-gold);
   margin: 0 0 16px;
 }
 
-.exp-stage-points {
+#experience .exp-stage-points {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -707,7 +187,7 @@
   gap: 11px;
 }
 
-.exp-stage-points li {
+#experience .exp-stage-points li {
   position: relative;
   padding-left: 20px;
   color: #d1fae5;
@@ -715,17 +195,17 @@
   line-height: 1.6;
 }
 
-.exp-stage-points li::before {
+#experience .exp-stage-points li::before {
   content: "✦";
   position: absolute;
   left: 0;
   top: 1px;
-  color: var(--cr-emerald);
+  color: var(--exp-emerald);
   font-size: 0.78rem;
 }
 
 /* Certificate Preview Frame */
-.exp-cert-frame {
+#experience .exp-cert-frame {
   position: relative;
   border-radius: 16px;
   border: 1px solid rgba(229, 196, 123, 0.3);
@@ -738,12 +218,12 @@
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.exp-cert-frame:hover {
+#experience .exp-cert-frame:hover {
   transform: translateY(-3px);
-  border-color: var(--cr-gold);
+  border-color: var(--exp-gold);
 }
 
-.exp-cert-frame img {
+#experience .exp-cert-frame img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -751,7 +231,7 @@
   display: block;
 }
 
-.exp-cert-caption {
+#experience .exp-cert-caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -761,7 +241,7 @@
 }
 
 /* Footer Controls */
-.exp-stage-footer {
+#experience .exp-stage-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -770,18 +250,18 @@
   border-top: 1px solid rgba(167, 243, 208, 0.12);
 }
 
-.exp-counter {
+#experience .exp-counter {
   font: 600 0.78rem/1 'JetBrains Mono', monospace;
   color: #94a3b8;
   letter-spacing: 0.08em;
 }
 
-.exp-nav-btns {
+#experience .exp-nav-btns {
   display: flex;
   gap: 8px;
 }
 
-.exp-nav-btn {
+#experience .exp-nav-btn {
   appearance: none;
   border: 1px solid rgba(167, 243, 208, 0.24);
   background: rgba(9, 28, 21, 0.82);
@@ -793,20 +273,20 @@
   transition: all 0.2s ease;
 }
 
-.exp-nav-btn:hover {
-  border-color: var(--cr-emerald);
+#experience .exp-nav-btn:hover {
+  border-color: var(--exp-emerald);
   background: rgba(52, 211, 153, 0.16);
   color: #f0fdf4;
 }
 
 /* Mobile Responsive Experience Console */
 @media (max-width: 820px) {
-  .exp-console {
+  #experience .exp-console {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
-  .exp-rail {
+  #experience .exp-rail {
     flex-direction: row;
     overflow-x: auto;
     padding-bottom: 6px;
@@ -815,11 +295,11 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .exp-rail::-webkit-scrollbar {
+  #experience .exp-rail::-webkit-scrollbar {
     display: none;
   }
 
-  .exp-tab {
+  #experience .exp-tab {
     flex: 0 0 auto;
     width: auto;
     min-width: 175px;
@@ -827,16 +307,16 @@
     border-radius: 14px;
   }
 
-  .exp-tab:hover {
+  #experience .exp-tab:hover {
     transform: none;
   }
 
-  .exp-stage-grid {
+  #experience .exp-stage-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .exp-stage {
+  #experience .exp-stage {
     padding: 18px;
   }
 }

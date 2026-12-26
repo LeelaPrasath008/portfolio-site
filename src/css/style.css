@@ -6,7 +6,12 @@
 
 /* 01. COLOR SYSTEM
 --------------------------------------------------------- */
-
+#journey .particle,
+#journey .particles,
+#journey .floating-particles {
+    z-index: 0 !important;
+    pointer-events: none;
+}
 :root{
     --bg: #071a12;
     --bg2: #0b2117;
@@ -1417,7 +1422,7 @@ body::before{
             rgba(3, 12, 7, .85),
             transparent 55%
         ),
-        url("../assets/images/bg.jpg");
+        url("../../assets/images/bg.jpg");
 
     background-size: cover;
     background-position: center;
@@ -3764,6 +3769,7 @@ section > .lbl{
     display: none !important;
 }
 
+<<<<<<< HEAD:css/style.css
 
 /* ABOUT SECTION — ALIGNMENT FIX */
 
@@ -3851,3 +3857,443 @@ section > .lbl{
         grid-template-columns: 1fr;
     }
 }
+=======
+/* =========================================
+   CAREER TIMELINE — RESPONSIVE GLASS DESIGN
+   Scoped to #journey only
+========================================= */
+
+#journey {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+}
+
+/* Keep decorative particles and old path behind content */
+#journey .growth-scene {
+    position: relative;
+    isolation: isolate;
+    z-index: 1;
+}
+
+#journey .journey-heading,
+#journey .journey-ending {
+    position: relative;
+    z-index: 3;
+}
+
+/* Disable the old winding SVG path */
+#journey .journey-path-layer {
+    display: none !important;
+}
+
+/* Timeline layout */
+#journey .journey-timeline {
+    --timeline-line: #4ade80;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(35px, 8vw, 110px);
+    row-gap: 38px;
+    width: min(100%, 1100px);
+    margin: 70px auto 0;
+    padding: 20px 0;
+    isolation: isolate;
+}
+
+/* Central glowing line on desktop */
+#journey .journey-timeline::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(74, 222, 128, 0.35) 5%,
+        rgba(74, 222, 128, 0.9) 50%,
+        rgba(74, 222, 128, 0.35) 95%,
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.4);
+}
+
+/* Glass cards */
+#journey .journey-card {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    box-sizing: border-box;
+
+    padding: 25px;
+    border-radius: 18px;
+
+    background: rgba(12, 24, 20, 0.78);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow: visible;
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Alternate cards around the desktop center line */
+#journey .journey-card:nth-child(odd) {
+    grid-column: 1;
+}
+
+#journey .journey-card:nth-child(even) {
+    grid-column: 2;
+    margin-top: 55px;
+}
+
+/* Small connector from card to central line */
+#journey .journey-card::after {
+    content: "";
+    position: absolute;
+    top: 39px;
+    width: 35px;
+    height: 1px;
+    background: rgba(74, 222, 128, 0.65);
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.35);
+}
+
+#journey .journey-card:nth-child(odd)::after {
+    right: -35px;
+}
+
+#journey .journey-card:nth-child(even)::after {
+    left: -35px;
+}
+
+/* Header: number and date */
+#journey .journey-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#journey .journey-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 42px;
+    min-height: 30px;
+    padding: 5px 10px;
+    box-sizing: border-box;
+
+    border-radius: 8px;
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    background: rgba(74, 222, 128, 0.09);
+
+    color: #4ade80;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+#journey .journey-date {
+    color: #a6c9b3;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    text-align: right;
+}
+
+/* Monochrome neon SVG icon */
+#journey .journey-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+    margin-bottom: 17px;
+
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 12px;
+    background: rgba(74, 222, 128, 0.07);
+
+    color: #4ade80;
+}
+
+#journey .journey-icon svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Card typography */
+#journey .journey-card h3 {
+    margin: 0 0 9px;
+    color: #f0fff5;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#journey .journey-category {
+    margin-bottom: 13px;
+    color: #4ade80;
+    font-size: 0.87rem;
+    font-weight: 650;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+#journey .journey-card p {
+    margin: 0 0 17px;
+    color: rgba(231, 242, 235, 0.78);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+#journey .journey-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 15px;
+}
+
+#journey .journey-tags span {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 6px 10px;
+
+    border: 1px solid rgba(74, 222, 128, 0.17);
+    border-radius: 7px;
+    background: rgba(74, 222, 128, 0.065);
+
+    color: #c4e8d0;
+    font-size: 0.73rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+#journey .journey-detail {
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+
+    color: rgba(200, 224, 208, 0.7);
+    font-size: 0.78rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+/* Hover effect */
+@media (hover: hover) and (pointer: fine) {
+    #journey .journey-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(74, 222, 128, 0.55);
+        box-shadow:
+            0 16px 42px rgba(0, 0, 0, 0.3),
+            0 0 22px rgba(74, 222, 128, 0.08);
+    }
+}
+
+/* =========================================
+   MOBILE — LEFT LINE + STACKED GLASS CARDS
+========================================= */
+
+@media (max-width: 700px) {
+    #journey .growth-scene {
+        padding: 0;
+        overflow: visible;
+    }
+
+    #journey .journey-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+
+        width: 100%;
+        margin: 38px 0 0;
+        padding: 5px 0 5px 27px;
+        box-sizing: border-box;
+    }
+
+    /* Vertical neon line on the left */
+    #journey .journey-timeline::before {
+        top: 0;
+        bottom: 0;
+        left: 7px;
+        width: 2px;
+        transform: none;
+
+        background: linear-gradient(
+            to bottom,
+            transparent,
+            rgba(74, 222, 128, 0.65) 4%,
+            #4ade80 50%,
+            rgba(74, 222, 128, 0.65) 96%,
+            transparent
+        );
+
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.55);
+    }
+
+    #journey .journey-card,
+    #journey .journey-card:nth-child(odd),
+    #journey .journey-card:nth-child(even) {
+        grid-column: auto;
+        margin: 0;
+        width: 100%;
+        min-width: 0;
+        padding: 19px;
+        border-radius: 18px;
+        box-sizing: border-box;
+    }
+
+    /* Timeline node */
+    #journey .journey-card::before {
+        content: "";
+        position: absolute;
+        top: 32px;
+        left: -27px;
+
+        width: 12px;
+        height: 12px;
+        box-sizing: border-box;
+
+        border: 2px solid #4ade80;
+        border-radius: 50%;
+        background: #0b1711;
+        box-shadow:
+            0 0 7px #4ade80,
+            0 0 15px rgba(74, 222, 128, 0.55);
+    }
+
+    /* No horizontal desktop connectors on mobile */
+    #journey .journey-card::after {
+        display: none;
+    }
+
+    #journey .journey-card-header {
+        margin-bottom: 16px;
+        gap: 8px;
+    }
+
+    #journey .journey-number {
+        min-width: 40px;
+        min-height: 29px;
+        font-size: 0.78rem;
+    }
+
+    #journey .journey-date {
+        font-size: 0.74rem;
+    }
+
+    #journey .journey-icon {
+        width: 39px;
+        height: 39px;
+        margin-bottom: 13px;
+    }
+
+    #journey .journey-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    #journey .journey-card h3 {
+        font-size: 1.05rem;
+    }
+
+    #journey .journey-card p {
+        font-size: 0.86rem;
+        line-height: 1.7;
+    }
+
+    #journey .journey-tags span {
+        font-size: 0.7rem;
+    }
+}
+
+/* Very narrow screens */
+@media (max-width: 360px) {
+    #journey .journey-timeline {
+        padding-left: 23px;
+    }
+
+    #journey .journey-card,
+    #journey .journey-card:nth-child(odd),
+    #journey .journey-card:nth-child(even) {
+        padding: 16px;
+    }
+
+    #journey .journey-card::before {
+        left: -23px;
+    }
+
+    #journey .journey-date {
+        font-size: 0.69rem;
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    #journey .journey-card {
+        transition: none;
+    }
+}
+
+
+/* Global firefly background layer */
+#fireflyField {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Keep website content above the decorative background */
+#journey {
+    position: relative;
+    isolation: isolate;
+}
+
+#journey .journey-heading,
+#journey .growth-scene,
+#journey .journey-ending {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fireflies must never capture clicks */
+#fireflyField .firefly {
+    pointer-events: none;
+}
+>>>>>>> 8e28fa00d1487a5f8b39b96cfbe3c290e797a032:src/css/style.css

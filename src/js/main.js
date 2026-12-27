@@ -1494,17 +1494,41 @@
     const pins = document.querySelectorAll(".road-pin");
     if (!pins.length) return;
 
+    let backdrop = document.querySelector(".roadmap-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.className = "roadmap-backdrop";
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.appendChild(backdrop);
+    }
+
+    function closeAllPins() {
+      pins.forEach(p => p.classList.remove("is-open"));
+      backdrop.classList.remove("is-visible");
+    }
+
     pins.forEach(pin => {
       pin.addEventListener("click", (e) => {
+        if (e.target.closest(".pin-popover")) {
+          e.stopPropagation();
+          return;
+        }
         e.stopPropagation();
         const wasOpen = pin.classList.contains("is-open");
-        pins.forEach(p => p.classList.remove("is-open"));
-        if (!wasOpen) pin.classList.add("is-open");
+        closeAllPins();
+        if (!wasOpen) {
+          pin.classList.add("is-open");
+          if (window.innerWidth <= 820) {
+            backdrop.classList.add("is-visible");
+          }
+        }
       });
     });
 
-    document.addEventListener("click", () => {
-      pins.forEach(p => p.classList.remove("is-open"));
+    backdrop.addEventListener("click", closeAllPins);
+    document.addEventListener("click", closeAllPins);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllPins();
     });
   })();
 

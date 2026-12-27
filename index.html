@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Unbounded:wght@500;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="src/css/style.css">
@@ -496,167 +496,251 @@
                 </p>
 
                 <span class="journey-hint">
-                    ↓ FOLLOW THE LIGHTS TO EXPLORE MY JOURNEY
+                    ✦ HOVER OR TAP ANY PIN ALONG THE ROAD TO VIEW DETAILS
                 </span>
 
             </div>
 
-            <div class="growth-scene">
+<div class="forest-roadmap" id="forestRoadmap" aria-label="Interactive magical forest career path">
 
-                <!-- Existing Winding Career Path -->
-                <div class="journey-path-layer" aria-hidden="true">
+                <!-- Enchanted Forest Magical Path SVG -->
+                <svg class="roadmap-svg" viewBox="0 0 1000 1050" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="magicTrailGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#4ade80" stop-opacity="0.9"/>
+                            <stop offset="50%" stop-color="#d9f99d" stop-opacity="0.95"/>
+                            <stop offset="100%" stop-color="#f3d689" stop-opacity="0.95"/>
+                        </linearGradient>
+                        <linearGradient id="magicAuraGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+                            <stop offset="50%" stop-color="#34d399" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#e5c47b" stop-opacity="0.26"/>
+                        </linearGradient>
+                        <filter id="magicGlow" x="-25%" y="-25%" width="150%" height="150%">
+                            <feGaussianBlur stdDeviation="14" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
 
-                    <svg class="journey-path-svg"
-                        viewBox="0 0 1000 1600"
-                        preserveAspectRatio="none">
+                    <!-- Ethereal forest mist aura -->
+                    <path class="magic-mist"
+                        d="M 110 960 C 310 940, 560 945, 760 880 C 900 835, 920 715, 780 650 C 610 570, 320 600, 175 510 C 65 440, 95 315, 260 265 C 440 210, 680 235, 865 130"/>
 
-                        <defs>
-                            <linearGradient id="journeyPathGradient"
-                                x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#b6e6a0"/>
-                                <stop offset="48%" stop-color="#62d8b0"/>
-                                <stop offset="100%" stop-color="#e5c77e"/>
-                            </linearGradient>
+                    <!-- Woodland moss trail bed -->
+                    <path class="magic-bed"
+                        d="M 110 960 C 310 940, 560 945, 760 880 C 900 835, 920 715, 780 650 C 610 570, 320 600, 175 510 C 65 440, 95 315, 260 265 C 440 210, 680 235, 865 130"/>
 
-                            <filter id="journeyPathGlow"
-                                x="-80%" y="-30%" width="260%" height="160%">
-                                <feGaussianBlur stdDeviation="12" result="blur"/>
-                                <feMerge>
-                                    <feMergeNode in="blur"/>
-                                    <feMergeNode in="SourceGraphic"/>
-                                </feMerge>
-                            </filter>
-                        </defs>
+                    <!-- Glowing enchanted filament -->
+                    <path class="magic-stream"
+                        d="M 110 960 C 310 940, 560 945, 760 880 C 900 835, 920 715, 780 650 C 610 570, 320 600, 175 510 C 65 440, 95 315, 260 265 C 440 210, 680 235, 865 130"/>
 
-                        <path class="journey-path-halo"
-                            d="M500 0 C500 120 330 120 330 260 S670 400 670 540 S330 680 330 820 S670 960 670 1100 S330 1240 330 1380 S500 1480 500 1600"/>
+                    <!-- Drifting golden firefly dust -->
+                    <path class="magic-spores"
+                        d="M 110 960 C 310 940, 560 945, 760 880 C 900 835, 920 715, 780 650 C 610 570, 320 600, 175 510 C 65 440, 95 315, 260 265 C 440 210, 680 235, 865 130"/>
+                </svg>
 
-                        <path class="journey-path-base"
-                            d="M500 0 C500 120 330 120 330 260 S670 400 670 540 S330 680 330 820 S670 960 670 1100 S330 1240 330 1380 S500 1480 500 1600"/>
+                <!-- Magical Teardrop Pin Points along the Forest Path -->
+                <div class="roadmap-pins" id="roadmapPins">
 
-                        <path class="journey-path-progress"
-                            d="M500 0 C500 120 330 120 330 260 S670 400 670 540 S330 680 330 820 S670 960 670 1100 S330 1240 330 1380 S500 1480 500 1600"/>
+                    <!-- 01: School Education -->
+                    <div class="road-pin" data-stage="1" style="--x: 20%; --y: 90%; --pin-color: #4ade80;" tabindex="0">
+                        <div class="pin-marker" aria-hidden="true">
+                            <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
+                            <span class="pin-num">1</span>
+                        </div>
+                        <div class="pin-mini-label">
+                            <strong>STAGE 01 · 2023–2025</strong>
+                            <span>School Education</span>
+                        </div>
+                        <article class="pin-popover pop-right">
+                            <div class="board-flourish" aria-hidden="true">✦ ─── ❀ ─── ✦</div>
+                            <div class="pop-head">
+                                <span class="pop-stage">STAGE 01 · EDUCATION</span>
+                                <span class="pop-date">2023 – 2025</span>
+                            </div>
+                            <h3>School Education</h3>
+                            <div class="pop-org">T.J.S. Public School [CBSE]</div>
+                            <p>Completed higher secondary education with strong academic performance.</p>
+                            <div class="pop-tags">
+                                <span>Class 10 · 96.4%</span>
+                                <span>Class 12 · 92.2%</span>
+                            </div>
+                            <div class="pop-foot">✦ Class 10: 2023 · Class 12: 2025</div>
+                        </article>
+                    </div>
 
-                        <g class="journey-path-markers">
-                            <circle cx="500" cy="110" r="35" data-marker="1"/>
-                            <circle cx="500" cy="380" r="35" data-marker="2"/>
-                            <circle cx="500" cy="650" r="35" data-marker="3"/>
-                            <circle cx="500" cy="920" r="35" data-marker="4"/>
-                            <circle cx="500" cy="1190" r="35" data-marker="5"/>
-                            <circle cx="500" cy="1480" r="35" data-marker="6"/>
-                        </g>
+                    <!-- 02: Undergraduate Education -->
+                    <div class="road-pin" data-stage="2" style="--x: 78%; --y: 83%; --pin-color: #e5c47b;" tabindex="0">
+                        <div class="pin-marker" aria-hidden="true">
+                            <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
+                            <span class="pin-num">2</span>
+                        </div>
+                        <div class="pin-mini-label label-left">
+                            <strong>STAGE 02 · 2025–2029</strong>
+                            <span>B.E. CSE · UCEK</span>
+                        </div>
+                        <article class="pin-popover pop-left">
+                            <div class="board-flourish" aria-hidden="true">✦ ─── ❀ ─── ✦</div>
+                            <div class="pop-head">
+                                <span class="pop-stage">STAGE 02 · EDUCATION</span>
+                                <span class="pop-date">2025 – 2029</span>
+                            </div>
+                            <h3>Undergraduate Education</h3>
+                            <div class="pop-org">University College of Engineering, Kancheepuram</div>
+                            <p>B.E. Computer Science and Engineering. Currently pursuing second year.</p>
+                            <div class="pop-tags">
+                                <span>Computer Science</span>
+                                <span>Undergraduate</span>
+                            </div>
+                            <div class="pop-foot">✦ Expected graduation: 2029</div>
+                        </article>
+                    </div>
 
-                    </svg>
+                    <!-- 03: Backend Development Intern -->
+                    <div class="road-pin" data-stage="3" style="--x: 82%; --y: 63%; --pin-color: #34d399;" tabindex="0">
+                        <div class="pin-marker" aria-hidden="true">
+                            <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
+                            <span class="pin-num">3</span>
+                        </div>
+                        <div class="pin-mini-label label-left">
+                            <strong>STAGE 03 · 2026</strong>
+                            <span>Backend Intern · CodeAlpha</span>
+                        </div>
+                        <article class="pin-popover pop-left">
+                            <div class="board-flourish" aria-hidden="true">✦ ─── ❀ ─── ✦</div>
+                            <div class="pop-head">
+                                <span class="pop-stage">STAGE 03 · INTERNSHIP</span>
+                                <span class="pop-date">2026</span>
+                            </div>
+                            <h3>Backend Development Intern</h3>
+                            <div class="pop-org">CodeAlpha</div>
+                            <p>Worked on backend development using Python, Flask, Django, REST APIs and SQLite.</p>
+                            <div class="pop-tags">
+                                <span>Python</span>
+                                <span>Flask</span>
+                                <span>Django</span>
+                            </div>
+                            <div class="pop-foot">✦ Practical backend application development</div>
+                        </article>
+                    </div>
+
+                    <!-- 04: Full Stack Development Intern -->
+                    <div class="road-pin" data-stage="4" style="--x: 42%; --y: 55%; --pin-color: #2dd4bf;" tabindex="0">
+                        <div class="pin-marker" aria-hidden="true">
+                            <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
+                            <span class="pin-num">4</span>
+                        </div>
+                        <div class="pin-mini-label">
+                            <strong>STAGE 04 · 2026</strong>
+                            <span>Full Stack · Elevance Skills</span>
+                        </div>
+                        <article class="pin-popover pop-top">
+                            <div class="board-flourish" aria-hidden="true">✦ ─── ❀ ─── ✦</div>
+                            <div class="pop-head">
+                                <span class="pop-stage">STAGE 04 · INTERNSHIP</span>
+                                <span class="pop-date">2026</span>
+                            </div>
+                            <h3>Full Stack Development Intern</h3>
+                            <div class="pop-org">Elevance Skills</div>
+                            <p>Completed practical full stack development tasks involving web development and database management.</p>
+                            <div class="pop-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>Django</span>
+                            </div>
+                            <div class="pop-foot">✦ Built Book My Show Application using Django and SQLite</div>
+                        </article>
+                    </div>
+
+                    <!-- 05: MERN Stack Development Intern -->
+                    <div class="road-pin" data-stage="5" style="--x: 15%; --y: 36%; --pin-color: #6ee7b7;" tabindex="0">
+                        <div class="pin-marker" aria-hidden="true">
+                            <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
+                            <span class="pin-num">5</span>
+                        </div>
+                        <div class="pin-mini-label">
+                            <strong>STAGE 05 · 2026</strong>
+                            <span>MERN Stack · Emertxe</span>
+                        </div>
+                        <article class="pin-popover pop-right">
+                            <div class="board-flourish" aria-hidden="true">✦ ─── ❀ ─── ✦</div>
+                            <div class="pop-head">
+                                <span class="pop-stage">STAGE 05 · INTERNSHIP</span>
+                                <span class="pop-date">2026</span>
+                            </div>
+                            <h3>MERN Stack Development Intern</h3>
+                            <div class="pop-org">Emertxe Information Technologies</div>
+                            <p>Built Homely Hub, a MERN Stack accommodation booking application using React, Node.js, Express, and MongoDB.</p>
+                            <div class="pop-tags">
+                                <span>React</span>
+                                <span>Node.js</span>
+                                <span>MongoDB</span>
+                            </div>
+                            <div class="pop-foot">✦ Full-stack MERN architecture &amp; deployment</div>
+                        </article>
+                    </div>
+
+                    <!-- 06: Agentic AI Training -->
+                    <div class="road-pin" data-stage="6" style="--x: 52%; --y: 22%; --pin-color: #a3e635;" tabindex="0">
+                        <div class="pin-marker" aria-hidden="true">
+                            <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
+                            <span class="pin-num">6</span>
+                        </div>
+                        <div class="pin-mini-label label-left">
+                            <strong>STAGE 06 · 2026</strong>
+                            <span>Agentic AI · Future Agents</span>
+                        </div>
+                        <article class="pin-popover pop-bottom">
+                            <div class="board-flourish" aria-hidden="true">✦ ─── ❀ ─── ✦</div>
+                            <div class="pop-head">
+                                <span class="pop-stage">STAGE 06 · AI TRAINING</span>
+                                <span class="pop-date">2026</span>
+                            </div>
+                            <h3>Agentic AI Training</h3>
+                            <div class="pop-org">Future Agents</div>
+                            <p>Explored AI automation and built practical agents for email and LinkedIn workflows.</p>
+                            <div class="pop-tags">
+                                <span>AI Agents</span>
+                                <span>Automation</span>
+                                <span>Voice AI</span>
+                            </div>
+                            <div class="pop-foot">✦ Explored email, LinkedIn, WhatsApp and voice agents</div>
+                        </article>
+                    </div>
+
+                    <!-- 07: Data Science & AI Intern -->
+                    <div class="road-pin" data-stage="7" style="--x: 84%; --y: 13%; --pin-color: #f3d689;" tabindex="0">
+                        <div class="pin-marker" aria-hidden="true">
+                            <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
+                            <span class="pin-num">7</span>
+                        </div>
+                        <div class="pin-mini-label label-left">
+                            <strong>STAGE 07 · 2026</strong>
+                            <span>Data Science &amp; AI · InternCircle</span>
+                        </div>
+                        <article class="pin-popover pop-left">
+                            <div class="board-flourish" aria-hidden="true">✦ ─── ❀ ─── ✦</div>
+                            <div class="pop-head">
+                                <span class="pop-stage">STAGE 07 · CURRENT</span>
+                                <span class="pop-date">2026</span>
+                            </div>
+                            <h3>Data Science &amp; AI Intern</h3>
+                            <div class="pop-org">InternCircle</div>
+                            <p>Working on practical data science and AI projects, beginning with exploratory data analysis.</p>
+                            <div class="pop-tags">
+                                <span>Data Science</span>
+                                <span>AI</span>
+                                <span>Google Colab</span>
+                            </div>
+                            <div class="pop-foot">✦ Project-based learning and implementation</div>
+                        </article>
+                    </div>
 
                 </div>
-
-                <!-- Career Milestones Container -->
-                <div class="journey-timeline" id="journeyTimeline">
-
-                    <article class="journey-card" data-stage="1">
-                        <div class="journey-number">01</div>
-                        <div class="journey-date">2023 – 2025</div>
-                        <div class="journey-icon">🎓</div>
-                        <h3>School Education</h3>
-                        <div class="journey-category">T.J.S. Public School [CBSE]</div>
-                        <p>Completed higher secondary education with strong academic performance.</p>
-                        <div class="journey-tags">
-                            <span>Class 10 · 96.4%</span>
-                            <span>Class 12 · 92.2%</span>
-                        </div>
-                        <div class="journey-detail">Class 10: 2023 · Class 12: 2025</div>
-                    </article>
-
-                    <article class="journey-card" data-stage="2">
-                        <div class="journey-number">02</div>
-                        <div class="journey-date">2025 – 2029</div>
-                        <div class="journey-icon">🏛️</div>
-                        <h3>Undergraduate Education</h3>
-                        <div class="journey-category">University College of Engineering, Kancheepuram</div>
-                        <p>B.E. Computer Science and Engineering. Currently pursuing second year.</p>
-                        <div class="journey-tags">
-                            <span>Computer Science</span>
-                            <span>Undergraduate</span>
-                        </div>
-                        <div class="journey-detail">Expected graduation: 2029</div>
-                    </article>
-
-                    <article class="journey-card" data-stage="3">
-                        <div class="journey-number">03</div>
-                        <div class="journey-date">2026</div>
-                        <div class="journey-icon">💻</div>
-                        <h3>Backend Development Intern</h3>
-                        <div class="journey-category">CodeAlpha</div>
-                        <p>Worked on backend development using Python, Flask, Django, REST APIs and SQLite.</p>
-                        <div class="journey-tags">
-                            <span>Python</span>
-                            <span>Flask</span>
-                            <span>Django</span>
-                        </div>
-                        <div class="journey-detail">Practical backend <br>application development</div>
-                    </article>
-
-                    <article class="journey-card" data-stage="4">
-                        <div class="journey-number">04</div>
-                        <div class="journey-date">2026</div>
-                        <div class="journey-icon">📊</div>
-                        <h3>Full Stack Development Intern</h3>
-                        <div class="journey-category">Elevance Skills</div>
-                        <p>Completed practical full stack development tasks involving web development and database management.</p>
-                        <div class="journey-tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>Django</span>
-                        </div>
-                        <div class="journey-detail">Built Book My Show Application <br>using Django and SQLite</div>
-                    </article>
-
-                    <article class="journey-card" data-stage="5">
-                        <div class="journey-number">05</div>
-                        <div class="journey-date">2026</div>
-                        <div class="journey-icon">🤖</div>
-                        <h3>MERN Stack Development Intern</h3>
-                        <div class="journey-category">Emertxe Information Technologies</div>
-                        <div class="journey-detail">Built Homely Hub, a MERN Stack <br>application using <br>React, Node.js, Express, and<br> MongoDB.</div>
-                        <div class="journey-tags">
-                            <span>React</span>
-                            <span>Node.js</span>
-                            <span>MongoDB</span>
-                        </div>
-                    </article>
-
-                    <article class="journey-card" data-stage="6">
-                        <div class="journey-number">06</div>
-                        <div class="journey-date">2026</div>
-                        <div class="journey-icon">🤖</div>
-                        <h3>Agentic AI Training</h3>
-                        <div class="journey-category">Future Agents</div>
-                        <p>Explored AI automation and built practical agents for email and LinkedIn workflows.</p>
-                        <div class="journey-tags">
-                            <span>AI Agents</span>
-                            <span>Automation</span>
-                            <span>Voice AI</span>
-                        </div>
-                        <div class="journey-detail">Explored email, LinkedIn, WhatsApp and<br> voice agents</div>
-                    </article>
-
-                    <article class="journey-card" data-stage="7">
-                        <div class="journey-number">07</div>
-                        <div class="journey-date">2026</div>
-                        <div class="journey-icon">🧠</div>
-                        <h3>Data Science & AI Intern</h3>
-                        <div class="journey-category">InternCircle</div>
-                        <div class="journey-detail">Working on practical data science and AI projects, beginning with exploratory <br>data analysis.</div>
-                        <div class="journey-tags">
-                            <span>Data Science</span>
-                            <span>AI</span>
-                            <span>Google Colab</span>
-                        </div>
-                    </article>
-
-                </div>
-
             </div>
 
             <!-- Journey Ending -->
@@ -769,7 +853,7 @@
 
             </div>
 
-            <div id="projList"></div>
+            <div id="projList" class="cards"></div>
 
             <p class="filter-empty" id="projectEmpty" hidden>
                 No projects found. Try another search.

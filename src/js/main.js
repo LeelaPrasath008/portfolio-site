@@ -1380,4 +1380,24 @@
 
   }
 
+
+  // Interactive Forest Roadmap Pin Tap/Click Support (for mobile & keyboard)
+  (function initializeRoadmapPins() {
+    const pins = document.querySelectorAll(".road-pin");
+    if (!pins.length) return;
+
+    pins.forEach(pin => {
+      pin.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = pin.classList.contains("is-open");
+        pins.forEach(p => p.classList.remove("is-open"));
+        if (!wasOpen) pin.classList.add("is-open");
+      });
+    });
+
+    document.addEventListener("click", () => {
+      pins.forEach(p => p.classList.remove("is-open"));
+    });
+  })();
+
 })();

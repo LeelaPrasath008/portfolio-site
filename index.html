@@ -503,50 +503,14 @@
 
 <div class="forest-roadmap" id="forestRoadmap" aria-label="Interactive magical forest career path">
 
-                <!-- Enchanted Forest Magical Path SVG -->
-                <svg class="roadmap-svg" viewBox="0 0 1000 1050" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="magicTrailGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#4ade80" stop-opacity="0.9"/>
-                            <stop offset="50%" stop-color="#d9f99d" stop-opacity="0.95"/>
-                            <stop offset="100%" stop-color="#f3d689" stop-opacity="0.95"/>
-                        </linearGradient>
-                        <linearGradient id="magicAuraGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
-                            <stop offset="50%" stop-color="#34d399" stop-opacity="0.22"/>
-                            <stop offset="100%" stop-color="#e5c47b" stop-opacity="0.26"/>
-                        </linearGradient>
-                        <filter id="magicGlow" x="-25%" y="-25%" width="150%" height="150%">
-                            <feGaussianBlur stdDeviation="14" result="blur"/>
-                            <feMerge>
-                                <feMergeNode in="blur"/>
-                                <feMergeNode in="SourceGraphic"/>
-                            </feMerge>
-                        </filter>
-                    </defs>
-
-                    <!-- Ethereal forest mist aura -->
-                    <path class="magic-mist"
-                        d="M 110 960 C 310 940, 560 945, 760 880 C 900 835, 920 715, 780 650 C 610 570, 320 600, 175 510 C 65 440, 95 315, 260 265 C 440 210, 680 235, 865 130"/>
-
-                    <!-- Woodland moss trail bed -->
-                    <path class="magic-bed"
-                        d="M 110 960 C 310 940, 560 945, 760 880 C 900 835, 920 715, 780 650 C 610 570, 320 600, 175 510 C 65 440, 95 315, 260 265 C 440 210, 680 235, 865 130"/>
-
-                    <!-- Glowing enchanted filament -->
-                    <path class="magic-stream"
-                        d="M 110 960 C 310 940, 560 945, 760 880 C 900 835, 920 715, 780 650 C 610 570, 320 600, 175 510 C 65 440, 95 315, 260 265 C 440 210, 680 235, 865 130"/>
-
-                    <!-- Drifting golden firefly dust -->
-                    <path class="magic-spores"
-                        d="M 110 960 C 310 940, 560 945, 760 880 C 900 835, 920 715, 780 650 C 610 570, 320 600, 175 510 C 65 440, 95 315, 260 265 C 440 210, 680 235, 865 130"/>
-                </svg>
+                <!-- Enchanted Cobblestone Forest Path Image -->
+                <img class="roadmap-path-img" src="assets/images/career-path.png" alt="" aria-hidden="true">
 
                 <!-- Magical Teardrop Pin Points along the Forest Path -->
                 <div class="roadmap-pins" id="roadmapPins">
 
                     <!-- 01: School Education -->
-                    <div class="road-pin" data-stage="1" style="--x: 20%; --y: 90%; --pin-color: #4ade80;" tabindex="0">
+                    <div class="road-pin" data-stage="1" style="--x: 24%; --y: 86%; --pin-color: #4ade80;" tabindex="0">
                         <div class="pin-marker" aria-hidden="true">
                             <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
                             <span class="pin-num">1</span>
@@ -573,7 +537,7 @@
                     </div>
 
                     <!-- 02: Undergraduate Education -->
-                    <div class="road-pin" data-stage="2" style="--x: 78%; --y: 83%; --pin-color: #e5c47b;" tabindex="0">
+                    <div class="road-pin" data-stage="2" style="--x: 68%; --y: 78%; --pin-color: #e5c47b;" tabindex="0">
                         <div class="pin-marker" aria-hidden="true">
                             <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
                             <span class="pin-num">2</span>
@@ -600,7 +564,7 @@
                     </div>
 
                     <!-- 03: Backend Development Intern -->
-                    <div class="road-pin" data-stage="3" style="--x: 82%; --y: 63%; --pin-color: #34d399;" tabindex="0">
+                    <div class="road-pin" data-stage="3" style="--x: 78%; --y: 63%; --pin-color: #34d399;" tabindex="0">
                         <div class="pin-marker" aria-hidden="true">
                             <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
                             <span class="pin-num">3</span>
@@ -628,7 +592,7 @@
                     </div>
 
                     <!-- 04: Full Stack Development Intern -->
-                    <div class="road-pin" data-stage="4" style="--x: 42%; --y: 55%; --pin-color: #2dd4bf;" tabindex="0">
+                    <div class="road-pin" data-stage="4" style="--x: 47%; --y: 54%; --pin-color: #2dd4bf;" tabindex="0">
                         <div class="pin-marker" aria-hidden="true">
                             <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
                             <span class="pin-num">4</span>
@@ -657,7 +621,7 @@
                     </div>
 
                     <!-- 05: MERN Stack Development Intern -->
-                    <div class="road-pin" data-stage="5" style="--x: 15%; --y: 36%; --pin-color: #6ee7b7;" tabindex="0">
+                    <div class="road-pin" data-stage="5" style="--x: 22%; --y: 41%; --pin-color: #6ee7b7;" tabindex="0">
                         <div class="pin-marker" aria-hidden="true">
                             <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
                             <span class="pin-num">5</span>
@@ -685,7 +649,7 @@
                     </div>
 
                     <!-- 06: Agentic AI Training -->
-                    <div class="road-pin" data-stage="6" style="--x: 52%; --y: 22%; --pin-color: #a3e635;" tabindex="0">
+                    <div class="road-pin" data-stage="6" style="--x: 52%; --y: 28%; --pin-color: #a3e635;" tabindex="0">
                         <div class="pin-marker" aria-hidden="true">
                             <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
                             <span class="pin-num">6</span>
@@ -713,7 +677,7 @@
                     </div>
 
                     <!-- 07: Data Science & AI Intern -->
-                    <div class="road-pin" data-stage="7" style="--x: 84%; --y: 13%; --pin-color: #f3d689;" tabindex="0">
+                    <div class="road-pin" data-stage="7" style="--x: 76%; --y: 15%; --pin-color: #f3d689;" tabindex="0">
                         <div class="pin-marker" aria-hidden="true">
                             <svg viewBox="0 0 48 62"><path d="M24 2C11.85 2 2 11.85 2 24c0 16 22 36 22 36s22-20 22-36C46 11.85 36.15 2 24 2z" fill="currentColor" stroke="#fef3c7" stroke-width="1.6"/><circle cx="24" cy="23" r="13" fill="#071d14" stroke="rgba(243,214,137,0.55)" stroke-width="1.2"/></svg>
                             <span class="pin-num">7</span>

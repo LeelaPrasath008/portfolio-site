@@ -174,12 +174,92 @@
       });
     }
 
-    setupFilter({
-      container: "skillGrid",
-      search: "skillSearch",
-      category: "skillCategory",
-      empty: "skillEmpty"
-    });
+    function setupSkillTreeFilter() {
+      const grid = document.getElementById("skillGrid");
+      const searchInput = document.getElementById("skillSearch");
+      const categorySelect = document.getElementById("skillCategory");
+      const emptyMessage = document.getElementById("skillEmpty");
+
+      if (!grid || !searchInput || !categorySelect) return;
+
+      function getBranches() {
+        return Array.from(grid.querySelectorAll(".sk-branch"));
+      }
+
+      function populateCategories() {
+        const categories = [
+          ...new Set(
+            getBranches()
+              .map(b => b.dataset.category?.trim())
+              .filter(Boolean)
+          )
+        ].sort((a, b) => a.localeCompare(b));
+
+        const prev = categorySelect.value;
+        categorySelect.innerHTML = '<option value="all">All Categories</option>';
+        categories.forEach(cat => {
+          const opt = document.createElement("option");
+          opt.value = cat.toLowerCase();
+          opt.textContent = cat;
+          categorySelect.appendChild(opt);
+        });
+        if ([...categorySelect.options].some(o => o.value === prev)) {
+          categorySelect.value = prev;
+        }
+      }
+
+      function applySkillFilter() {
+        const query = searchInput.value.trim().toLowerCase();
+        const selectedCategory = categorySelect.value.toLowerCase();
+        const stage = grid.querySelector(".skill-tree-stage");
+        const isFiltering = query.length > 0 || selectedCategory !== "all";
+
+        if (stage) {
+          stage.classList.toggle("is-filtering", isFiltering);
+        }
+
+        let totalVisibleSkills = 0;
+
+        getBranches().forEach(branch => {
+          const branchCat = (branch.dataset.category || "").toLowerCase();
+          const catMatches = selectedCategory === "all" || branchCat === selectedCategory;
+          const catTitleMatches = query && branchCat.includes(query);
+          const leaves = Array.from(branch.querySelectorAll(".sk-leaf"));
+
+          let branchVisibleCount = 0;
+
+          leaves.forEach(leaf => {
+            const skillText = (leaf.dataset.skill || leaf.textContent || "").toLowerCase();
+            const showLeaf = catMatches && (!query || skillText.includes(query) || catTitleMatches);
+            leaf.hidden = !showLeaf;
+            if (showLeaf) {
+              branchVisibleCount++;
+              totalVisibleSkills++;
+            }
+          });
+
+          branch.hidden = branchVisibleCount === 0;
+        });
+
+        if (emptyMessage) {
+          emptyMessage.hidden = totalVisibleSkills !== 0;
+        }
+      }
+
+      searchInput.addEventListener("input", applySkillFilter);
+      categorySelect.addEventListener("change", applySkillFilter);
+
+      const observer = new MutationObserver(() => {
+        populateCategories();
+        applySkillFilter();
+      });
+      observer.observe(grid, { childList: true, subtree: false });
+
+      populateCategories();
+      applySkillFilter();
+    }
+
+    setupSkillTreeFilter();
 
     setupFilter({
       container: "projList",
@@ -206,25 +286,53 @@
 
 
     // -------------------------------------------------------
-    // SKILLS
+    // SKILLS — EXACT MAGICAL TECHNICAL MASTERY TREE
     // -------------------------------------------------------
 
     if (skills && $("#skillGrid")) {
+      const slotMap = {
+        "AI & Data Science": { zone: "crown", accent: "#f5d076" },
+        "Programming Languages": { zone: "upper-left", accent: "#e8c067" },
+        "Cloud & Tools": { zone: "upper-right", accent: "#5eead4" },
+        "Web Development": { zone: "lower-left", accent: "#fbbf24" },
+        "Databases": { zone: "lower-right", accent: "#38bdf8" },
+        "Core Concepts": { zone: "roots", accent: "#d4b46a" }
+      };
 
-      $("#skillGrid").innerHTML =
-        Object.entries(skills).map(([category, items]) => `
-          <div class="sk rv" data-category="${esc(category)}">
-            <h3>${esc(category)}</h3>
+      const fallbackZones = ["crown", "upper-left", "upper-right", "lower-left", "lower-right", "roots"];
+      const entries = Object.entries(skills);
 
-            <div class="chips">
+      const branchesHtml = entries.map(([category, items], idx) => {
+        const meta = slotMap[category] || { zone: fallbackZones[idx % fallbackZones.length], accent: "#4ade80" };
+        return `
+          <div class="sk-branch sk rv" data-category="${esc(category)}" data-zone="${meta.zone}" style="--branch-accent:${meta.accent}">
+            <h3 class="sk-branch-title">${esc(category)}</h3>
+            <div class="chips sk-branch-chips">
               ${items.map((skill, index) => `
-                <span style="--i:${index}">
+                <span class="sk-leaf" data-skill="${esc(skill.toLowerCase())}" style="--i:${index}">
                   ${esc(skill)}
                 </span>
               `).join("")}
             </div>
           </div>
-        `).join("");
+        `;
+      }).join("");
+
+      $("#skillGrid").innerHTML = `
+        <div class="skill-tree-stage" id="skillTreeStage">
+          <div class="skill-tree-bg" aria-hidden="true">
+            <img src="assets/images/skills-tree.png" alt="" loading="lazy">
+          </div>
+
+          <div class="skill-tree-crown" aria-hidden="true">
+            <div class="tree-banner">TECHNICAL MASTERY</div>
+          </div>
+
+          <div class="skill-tree-branches" id="skillTreeBranches">
+            ${branchesHtml}
+          </div>
+        </div>
+      `;
 
       const technologies = [
         ...new Set(Object.values(skills).flat())

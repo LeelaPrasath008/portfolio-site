@@ -333,6 +333,7 @@
           </div>
         </div>
       `;
+      initializeHangingSkills();
 
       const technologies = [
         ...new Set(Object.values(skills).flat())
@@ -1559,5 +1560,75 @@
       if (e.key === "Escape") closeAllPins();
     });
   })();
+
+
+  // Interactive Draggable Hanging Skills (Mouse + Touch / Finger)
+  function initializeHangingSkills() {
+    const leaves = document.querySelectorAll("#skills .sk-leaf");
+    if (!leaves.length) return;
+
+    leaves.forEach((leaf, idx) => {
+      if (leaf.dataset.dragBound === "true") return;
+      leaf.dataset.dragBound = "true";
+
+      // Natural varied sway timing per hanging skill
+      const dur = (3.1 + (idx % 5) * 0.45).toFixed(2);
+      const delay = (-(idx * 0.37) % 3.5).toFixed(2);
+      leaf.style.setProperty("--sway-dur", `${dur}s`);
+      leaf.style.setProperty("--sway-delay", `${delay}s`);
+
+      let startX = 0;
+      let startY = 0;
+      let dragging = false;
+      let returnTimer = null;
+
+      leaf.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        e.preventDefault();
+        clearTimeout(returnTimer);
+
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+
+        leaf.classList.remove("is-returning");
+        leaf.classList.add("is-dragging");
+        leaf.style.transform = "translate3d(0px, 0px, 0) scale(1.08)";
+
+        try {
+          leaf.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      });
+
+      leaf.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const tilt = Math.max(-22, Math.min(22, dx * 0.16));
+        leaf.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${tilt.toFixed(1)}deg) scale(1.08)`;
+      });
+
+      function releaseLeaf(e) {
+        if (!dragging) return;
+        dragging = false;
+
+        try {
+          if (e && e.pointerId !== undefined) leaf.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+
+        leaf.classList.remove("is-dragging");
+        leaf.classList.add("is-returning");
+        leaf.style.transform = "translate3d(0px, 0px, 0) rotate(0deg) scale(1)";
+
+        returnTimer = setTimeout(() => {
+          leaf.classList.remove("is-returning");
+          leaf.style.removeProperty("transform");
+        }, 680);
+      }
+
+      leaf.addEventListener("pointerup", releaseLeaf);
+      leaf.addEventListener("pointercancel", releaseLeaf);
+    });
+  }
 
 })();

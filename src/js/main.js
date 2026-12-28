@@ -1489,7 +1489,7 @@
   }
 
 
-  // Interactive Forest Roadmap Pin Tap/Click Support (for mobile & keyboard)
+  // Interactive Forest Roadmap Pin Tap/Click Support (Desktop + Mobile Modal)
   (function initializeRoadmapPins() {
     const pins = document.querySelectorAll(".road-pin");
     if (!pins.length) return;
@@ -1502,9 +1502,24 @@
       document.body.appendChild(backdrop);
     }
 
+    let modal = document.getElementById("roadmapMobileModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "roadmapMobileModal";
+      modal.className = "roadmap-mobile-modal";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.innerHTML = '<button type="button" class="roadmap-modal-close" aria-label="Close details">&times;</button><div class="roadmap-modal-body"></div>';
+      document.body.appendChild(modal);
+    }
+
+    const modalBody = modal.querySelector(".roadmap-modal-body");
+    const closeBtn = modal.querySelector(".roadmap-modal-close");
+
     function closeAllPins() {
       pins.forEach(p => p.classList.remove("is-open"));
       backdrop.classList.remove("is-visible");
+      modal.classList.remove("is-visible");
     }
 
     pins.forEach(pin => {
@@ -1514,17 +1529,30 @@
           return;
         }
         e.stopPropagation();
-        const wasOpen = pin.classList.contains("is-open");
-        closeAllPins();
-        if (!wasOpen) {
+
+        if (window.innerWidth <= 820) {
+          const popover = pin.querySelector(".pin-popover");
+          if (!popover || !modalBody) return;
+          const accent = getComputedStyle(pin).getPropertyValue("--pin-color").trim() || "#f5d061";
+          modal.style.setProperty("--modal-accent", accent);
+          modalBody.innerHTML = popover.innerHTML;
+          pins.forEach(p => p.classList.remove("is-open"));
           pin.classList.add("is-open");
-          if (window.innerWidth <= 820) {
-            backdrop.classList.add("is-visible");
-          }
+          backdrop.classList.add("is-visible");
+          modal.classList.add("is-visible");
+        } else {
+          const wasOpen = pin.classList.contains("is-open");
+          closeAllPins();
+          if (!wasOpen) pin.classList.add("is-open");
         }
       });
     });
 
+    closeBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeAllPins();
+    });
+    modal.addEventListener("click", (e) => e.stopPropagation());
     backdrop.addEventListener("click", closeAllPins);
     document.addEventListener("click", closeAllPins);
     document.addEventListener("keydown", (e) => {

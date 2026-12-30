@@ -5087,3 +5087,151 @@ section > .lbl{
         font-size: 0.52rem !important;
     }
 }
+
+
+/* ==========================================================================
+   5. INTERACTIVE ROPE-TIED HANGING HERO NAME
+   ========================================================================== */
+
+@keyframes heroNameSway {
+    0%, 100% {
+        transform: rotate(-1.6deg);
+    }
+    50% {
+        transform: rotate(1.6deg);
+    }
+}
+
+.hero-name-hang-wrap {
+    position: relative;
+    padding-top: 42px;
+    margin-bottom: 0.4rem;
+    max-width: 100%;
+    overflow: visible;
+}
+
+.hero-name-rig {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    transform-origin: 50% -42px;
+    animation: heroNameSway 4.8s ease-in-out infinite;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+}
+
+.hero-name-rig.is-dragging {
+    animation: none !important;
+    transition: none !important;
+    cursor: grabbing;
+}
+
+.hero-name-rig.is-returning {
+    animation: none !important;
+    transition: transform 0.85s cubic-bezier(0.28, 1.45, 0.55, 1) !important;
+}
+
+/* Braided jute forest ropes holding the name */
+.name-rope {
+    position: absolute;
+    top: -48px;
+    width: 9px;
+    height: 58px;
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(
+            120deg,
+            #4b311c 0px,
+            #b8915a 2px,
+            #724f2c 4px,
+            #d4b27c 6px,
+            #5e3e22 8px
+        );
+    box-shadow:
+        inset 1px 0 2px rgba(255, 245, 220, 0.35),
+        inset -2px 0 3px rgba(0, 0, 0, 0.5),
+        0 4px 10px rgba(0, 0, 0, 0.45);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.name-rope-left {
+    left: 12%;
+    transform: rotate(-2deg);
+}
+
+.name-rope-right {
+    right: 12%;
+    transform: rotate(2deg);
+}
+
+/* Rope knot tied around the top edge of the name board */
+.name-knot {
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    width: 18px;
+    height: 15px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    border: 3.5px solid #c39a62;
+    background: #5b3c21;
+    box-shadow:
+        inset 0 2px 3px rgba(0, 0, 0, 0.65),
+        0 2px 6px rgba(0, 0, 0, 0.6),
+        0 0 10px rgba(213, 189, 118, 0.35);
+}
+
+/* Subtle enchanted forest hanging nameplate */
+.hero-name-board {
+    position: relative;
+    padding: 18px 28px 20px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(213, 189, 118, 0.14), transparent 50%),
+        linear-gradient(155deg, rgba(16, 44, 29, 0.86), rgba(6, 20, 13, 0.92));
+    border: 1.5px solid rgba(213, 189, 118, 0.5);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.55),
+        0 0 24px rgba(105, 189, 130, 0.18),
+        inset 0 1px 0 rgba(255, 248, 220, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-name-rig:hover .hero-name-board,
+.hero-name-rig.is-dragging .hero-name-board {
+    border-color: rgba(245, 208, 97, 0.88);
+    box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.62),
+        0 0 32px rgba(245, 208, 97, 0.3),
+        inset 0 1px 0 rgba(255, 248, 220, 0.25);
+}
+
+@media (max-width: 680px) {
+    .hero-name-hang-wrap {
+        padding-top: 34px;
+        margin-inline: auto;
+    }
+
+    .name-rope {
+        top: -38px;
+        width: 7px;
+        height: 46px;
+    }
+
+    .name-knot {
+        width: 14px;
+        height: 12px;
+        border-width: 3px;
+    }
+
+    .hero-name-board {
+        padding: 14px 20px 16px;
+        border-radius: 14px;
+    }
+}

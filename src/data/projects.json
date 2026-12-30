@@ -1,5 +1,13 @@
 
-[
+[ {
+    "id": "chatzy",
+    "title": "Chatzy",
+    "category": "Full Stack Development",
+    "desc": "A real-time one-to-one messaging application built with the MERN stack and Socket.IO.",
+    "tech": ["MongoDB", "Express.js", "React", "Node.js"],
+    "github": "https://github.com/LeelaPrasath008/Chatzy.git",
+    "demo": "https://chatzy-rho.vercel.app/"
+  },
   {
     "id": "quiz",
     "title": "Online Quiz System",

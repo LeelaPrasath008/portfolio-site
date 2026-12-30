@@ -1631,4 +1631,67 @@
     });
   }
 
+
+  // Interactive Rope-Tied Hanging Hero Name (Mouse + Touch / Finger)
+  (function initializeHangingHeroName() {
+    const rig = document.getElementById("heroNameRig");
+    if (!rig || rig.dataset.dragBound === "true") return;
+    rig.dataset.dragBound = "true";
+
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+    let returnTimer = null;
+
+    rig.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      e.preventDefault();
+      clearTimeout(returnTimer);
+
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+
+      rig.classList.remove("is-returning");
+      rig.classList.add("is-dragging");
+
+      try {
+        rig.setPointerCapture(e.pointerId);
+      } catch (_) {}
+    });
+
+    rig.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      // Soft resistance so it feels tethered by the two ropes
+      const rawX = e.clientX - startX;
+      const rawY = e.clientY - startY;
+      const dx = Math.max(-75, Math.min(75, rawX * 0.55));
+      const dy = Math.max(-28, Math.min(48, rawY * 0.45));
+      const angle = Math.max(-14, Math.min(14, rawX * 0.09));
+
+      rig.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
+    });
+
+    function releaseName(e) {
+      if (!dragging) return;
+      dragging = false;
+
+      try {
+        if (e && e.pointerId !== undefined) rig.releasePointerCapture(e.pointerId);
+      } catch (_) {}
+
+      rig.classList.remove("is-dragging");
+      rig.classList.add("is-returning");
+      rig.style.transform = "translate3d(0px, 0px, 0) rotate(0deg)";
+
+      returnTimer = setTimeout(() => {
+        rig.classList.remove("is-returning");
+        rig.style.removeProperty("transform");
+      }, 880);
+    }
+
+    rig.addEventListener("pointerup", releaseName);
+    rig.addEventListener("pointercancel", releaseName);
+  })();
+
 })();

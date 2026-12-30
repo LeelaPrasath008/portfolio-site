@@ -1,5 +1,14 @@
 
 [ {
+    "id": "titanic",
+    "title": "Titanic Survival Predictor",
+    "category": "AI & Machine Learning",
+    "desc": "Titanic Survival Prediction using Streamlit and Machine Learning",
+    "tech": ["Machine Learning","Python","Streamlit"],
+    "github": "https://github.com/LeelaPrasath008/titanic-survival-predictor.git",
+    "demo": "https://titanic-survival-predictorx.streamlit.app/"
+  },
+  {
     "id": "chatzy",
     "title": "Chatzy",
     "category": "Full Stack Development",
